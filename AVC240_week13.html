@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVC 240 - Week 13 - Fall 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #0a0a0a; color: #e0e0e0; line-height: 1.7; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #4a9eff; text-decoration: none; font-size: 0.9rem; }
+        .back-link:hover { text-decoration: underline; }
+        .week-header { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #333; }
+        .week-label { font-size: 0.9rem; color: #888; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+        .week-title { font-size: 2.2rem; color: #fff; margin-bottom: 10px; }
+        .week-subtitle { font-size: 1.1rem; color: #FF7A00; margin-bottom: 10px; font-weight: 500; }
+        .week-dates { color: #666; font-size: 1rem; }
+        .week-note { color: #888; font-size: 0.9rem; font-style: italic; margin-top: 8px; }
+        .week-nav { display: flex; justify-content: center; gap: 20px; margin-top: 15px; }
+        .week-nav a { color: #4a9eff; text-decoration: none; font-size: 0.9rem; }
+        .week-nav a:hover { text-decoration: underline; }
+        .week-nav span { color: #444; font-size: 0.9rem; }
+        .overview { background: #111; border-radius: 12px; padding: 25px 30px; margin-bottom: 30px; border-left: 4px solid #FF7A00; }
+        .overview h2 { color: #fff; font-size: 1.2rem; margin-bottom: 12px; }
+        .overview p { color: #aaa; font-size: 0.95rem; line-height: 1.8; }
+        .key-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+        .topic-tag { background: #1a1a1a; color: #FF7A00; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; border: 1px solid #333; }
+        .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        @media (max-width: 1200px) { .columns { grid-template-columns: 1fr; } }
+        .day-column { background: #111; border-radius: 12px; padding: 25px; }
+        .day-header { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #333; }
+        .day-label { display: inline-block; padding: 4px 12px; background: #FF7A00; color: #fff; border-radius: 4px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .day-date { font-size: 0.85rem; color: #888; margin-bottom: 6px; }
+        .day-title { font-size: 1.3rem; color: #fff; margin-bottom: 8px; }
+        .day-summary { color: #999; font-size: 0.9rem; line-height: 1.6; }
+        .video-link { display: inline-block; margin-top: 12px; padding: 8px 16px; background: #FF7A00; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 500; font-size: 0.85rem; }
+        .video-link:hover { opacity: 0.9; }
+        .section-group { margin-bottom: 25px; }
+        .section-group:last-child { margin-bottom: 0; }
+        .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #252525; }
+        .section-icon { background: #FF7A00; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.75rem; flex-shrink: 0; }
+        .section-name { font-size: 1rem; color: #fff; font-weight: 600; }
+        .section-count { color: #666; font-size: 0.8rem; margin-left: auto; }
+        .timestamps { padding-left: 34px; }
+        .timestamp-item { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; }
+        .timestamp-item:hover { background: #1a1a1a; margin: 0 -10px; padding: 5px 10px; border-radius: 4px; }
+        .timestamp-link { font-family: 'SF Mono', 'Consolas', monospace; color: #4a9eff; text-decoration: none; min-width: 52px; font-size: 0.82rem; }
+        .timestamp-link:hover { text-decoration: underline; }
+        .timestamp-title { color: #bbb; flex: 1; font-size: 0.88rem; }
+        .concepts { background: #0d0d0d; border-radius: 8px; padding: 15px 20px; margin-top: 20px; }
+        .concepts h4 { color: #888; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .concepts ul { list-style: none; }
+        .concepts li { color: #999; font-size: 0.85rem; padding: 3px 0; padding-left: 15px; position: relative; }
+        .concepts li::before { content: "\2192"; position: absolute; left: 0; color: #FF7A00; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">&larr; Back to Search</a>
+
+        <div class="week-header">
+            <div class="week-label">AVC 240 &bull; Fall 2026</div>
+            <h1 class="week-title">Week 13</h1>
+            <div class="week-subtitle">Music Video Pre-Production and Blender Tools</div>
+            <div class="week-dates">November 18, 2026</div>
+            <div class="week-note">Monday was a holiday &ndash; No class</div>
+            <div class="week-nav">
+                <a href="AVC240_week12.html">&larr; Week 12</a>
+                <a href="AVC240_week14.html">Week 14 &rarr;</a>
+            </div>
+        </div>
+
+        <div class="overview">
+            <h2>Week Overview</h2>
+            <p>This lecture covers pre-production steps for the music video project, including audio editing and section mapping in Audition, building mood boards, and storyboarding with time codes. It also introduces the new Frame By Plane Blender add-on for integrating 2D image sequences into 3D scenes with mixed frame rates and visual effects.</p>
+            <div class="key-topics">
+                <span class="topic-tag">Music Video</span>
+                <span class="topic-tag">Audio Editing</span>
+                <span class="topic-tag">Mood Boards</span>
+                <span class="topic-tag">Storyboarding</span>
+                <span class="topic-tag">Blender Add-ons</span>
+                <span class="topic-tag">Pre-Production</span>
+            </div>
+        </div>
+
+        
+        <div class="day-column">
+            
+                <div class="day-header">
+                    <div class="day-label">Wednesday</div>
+                    <div class="day-date">November 18, 2026</div>
+                    <h2 class="day-title">Music Video Pre-Production and Blender Tools</h2>
+                    <p class="day-summary">This lecture covers pre-production steps for the music video project, including audio editing and section mapping in Audition, building mood boards, and storyboarding with time codes. It also introduces the new Frame By Plane Blender add-on for integrating 2D image sequences into 3D scenes with mixed frame rates and visual effects.</p>
+                    <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8" target="_blank" class="video-link">Watch Full Lecture &rarr;</a>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">1</div>
+                        <div class="section-name">Introduction and Assignment Overview</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=0s" target="_blank" class="timestamp-link">0:00</a>
+                            <span class="timestamp-title">Class Intro and Technical Issues</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=119s" target="_blank" class="timestamp-link">1:59</a>
+                            <span class="timestamp-title">Pre-Production Assignment Overview</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">2</div>
+                        <div class="section-name">Audio Editing and Mapping</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=305s" target="_blank" class="timestamp-link">5:05</a>
+                            <span class="timestamp-title">Audio Editing in Audition</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=543s" target="_blank" class="timestamp-link">9:03</a>
+                            <span class="timestamp-title">Reading Waveforms and Spectrograms</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=620s" target="_blank" class="timestamp-link">10:20</a>
+                            <span class="timestamp-title">Selecting and Cropping Audio Sections</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=1141s" target="_blank" class="timestamp-link">19:01</a>
+                            <span class="timestamp-title">Building an Audio Map in Miro</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=1256s" target="_blank" class="timestamp-link">20:56</a>
+                            <span class="timestamp-title">Exporting Audio Settings for Blender</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">3</div>
+                        <div class="section-name">Mood Boards and Storyboards</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=1354s" target="_blank" class="timestamp-link">22:34</a>
+                            <span class="timestamp-title">Mood Boards and Style References</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=1519s" target="_blank" class="timestamp-link">25:19</a>
+                            <span class="timestamp-title">Storyboard Time Codes and Next Steps</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=1615s" target="_blank" class="timestamp-link">26:55</a>
+                            <span class="timestamp-title">Content Guidelines Discussion</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">4</div>
+                        <div class="section-name">Music Video Structure and Inspiration</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=1753s" target="_blank" class="timestamp-link">29:13</a>
+                            <span class="timestamp-title">Music Video Structure Approaches</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=2025s" target="_blank" class="timestamp-link">33:45</a>
+                            <span class="timestamp-title">Analyzing Music Video Examples</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">5</div>
+                        <div class="section-name">Frame By Plane Add-on Demo</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=2329s" target="_blank" class="timestamp-link">38:49</a>
+                            <span class="timestamp-title">Introducing Frame By Plane Add-on</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=2676s" target="_blank" class="timestamp-link">44:36</a>
+                            <span class="timestamp-title">Mixing Frame Rates and Particle Tracking</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=3146s" target="_blank" class="timestamp-link">52:26</a>
+                            <span class="timestamp-title">Image Effects and Compositing Demo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">6</div>
+                        <div class="section-name">Wrap-Up and Next Steps</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=-1P0mc10Lb8&t=3534s" target="_blank" class="timestamp-link">58:54</a>
+                            <span class="timestamp-title">Recap and Assignment Reminders</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concepts">
+                    <h4>Key Concepts</h4>
+                    <ul>
+                        <li>Choose a shorter, dynamic section of a song rather than editing the entire track</li>
+                        <li>Use waveform and spectrogram views in Audition to identify song structure and beats</li>
+                        <li>Fade audio in and out after cropping to avoid audible clicks</li>
+                        <li>Export audio as a WAV file at 48kHz/16-bit for easier playback performance in Blender</li>
+                        <li>Build a mood board with at least three frames representing character and background style</li>
+                        <li>Include time codes in storyboards to prepare for the animatic assignment</li>
+                        <li>Structure music videos around multiple Blender scenes per location rather than one large scene</li>
+                        <li>The Frame By Plane add-on allows easy import of 2D image sequences into 3D scenes with mixed frame rates and built-in visual effects</li>
+                    </ul>
+                </div>
+        </div>
+    </div>
+</body>
+</html>

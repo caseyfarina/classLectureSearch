@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVC 185 - Week 13 - Fall 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #0a0a0a; color: #e0e0e0; line-height: 1.7; padding: 40px 20px; }
+        .container { max-width: 1600px; margin: 0 auto; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #4a9eff; text-decoration: none; font-size: 0.9rem; }
+        .back-link:hover { text-decoration: underline; }
+        .week-header { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #333; }
+        .week-label { font-size: 0.9rem; color: #888; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+        .week-title { font-size: 2.2rem; color: #fff; margin-bottom: 10px; }
+        .week-subtitle { font-size: 1.1rem; color: #D904A0; margin-bottom: 10px; font-weight: 500; }
+        .week-dates { color: #666; font-size: 1rem; }
+        .week-note { color: #888; font-size: 0.9rem; font-style: italic; margin-top: 8px; }
+        .week-nav { display: flex; justify-content: center; gap: 20px; margin-top: 15px; }
+        .week-nav a { color: #4a9eff; text-decoration: none; font-size: 0.9rem; }
+        .week-nav a:hover { text-decoration: underline; }
+        .week-nav span { color: #444; font-size: 0.9rem; }
+        .overview { background: #111; border-radius: 12px; padding: 25px 30px; margin-bottom: 30px; border-left: 4px solid #D904A0; }
+        .overview h2 { color: #fff; font-size: 1.2rem; margin-bottom: 12px; }
+        .overview p { color: #aaa; font-size: 0.95rem; line-height: 1.8; }
+        .key-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+        .topic-tag { background: #1a1a1a; color: #D904A0; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; border: 1px solid #333; }
+        .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        @media (max-width: 1200px) { .columns { grid-template-columns: 1fr; } }
+        .day-column { background: #111; border-radius: 12px; padding: 25px; }
+        .day-header { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #333; }
+        .day-label { display: inline-block; padding: 4px 12px; background: #D904A0; color: #fff; border-radius: 4px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .day-date { font-size: 0.85rem; color: #888; margin-bottom: 6px; }
+        .day-title { font-size: 1.3rem; color: #fff; margin-bottom: 8px; }
+        .day-summary { color: #999; font-size: 0.9rem; line-height: 1.6; }
+        .video-link { display: inline-block; margin-top: 12px; padding: 8px 16px; background: #D904A0; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 500; font-size: 0.85rem; }
+        .video-link:hover { opacity: 0.9; }
+        .section-group { margin-bottom: 25px; }
+        .section-group:last-child { margin-bottom: 0; }
+        .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #252525; }
+        .section-icon { background: #D904A0; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.75rem; flex-shrink: 0; }
+        .section-name { font-size: 1rem; color: #fff; font-weight: 600; }
+        .section-count { color: #666; font-size: 0.8rem; margin-left: auto; }
+        .timestamps { padding-left: 34px; }
+        .timestamp-item { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; }
+        .timestamp-item:hover { background: #1a1a1a; margin: 0 -10px; padding: 5px 10px; border-radius: 4px; }
+        .timestamp-link { font-family: 'SF Mono', 'Consolas', monospace; color: #4a9eff; text-decoration: none; min-width: 52px; font-size: 0.82rem; }
+        .timestamp-link:hover { text-decoration: underline; }
+        .timestamp-title { color: #bbb; flex: 1; font-size: 0.88rem; }
+        .concepts { background: #0d0d0d; border-radius: 8px; padding: 15px 20px; margin-top: 20px; }
+        .concepts h4 { color: #888; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .concepts ul { list-style: none; }
+        .concepts li { color: #999; font-size: 0.85rem; padding: 3px 0; padding-left: 15px; position: relative; }
+        .concepts li::before { content: "\2192"; position: absolute; left: 0; color: #D904A0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">&larr; Back to Search</a>
+
+        <div class="week-header">
+            <div class="week-label">AVC 185 &bull; Fall 2026</div>
+            <h1 class="week-title">Week 13</h1>
+            <div class="week-subtitle">Turbine Engine Critiques and UV Troubleshooting &amp; Spaceship Blockout: Hard Surface and Sculpting Workflows</div>
+            <div class="week-dates">November 16 &ndash; 18, 2026</div>
+            
+            <div class="week-nav">
+                <a href="AVC185_week12.html">&larr; Week 12</a>
+                <a href="AVC185_week14.html">Week 14 &rarr;</a>
+            </div>
+        </div>
+
+        <div class="overview">
+            <h2>Week Overview</h2>
+            <p>Monday covers this class session reviewed student turbine engine and spaceship projects created in Blender and Substance Painter, with deep dives into UV unwrapping fixes, modifier cleanup, grid fill techniques, and Boolean tool workflows. The instructor also demonstrated advanced Substance Painter techniques including stylized filters and troubleshooting texture resolution issues. Wednesday focuses on this lecture demonstrates two complementary workflows for blocking out a spaceship model in Blender: a hard-surface box-modeling approach using reference blueprints, and an organic sculpting workflow involving remeshing, QuadriFlow retopology, UV unwrapping, and baking high-poly detail onto a low-poly mesh for use in Substance Painter. The class closes with a discussion of mesh cleanup best practices and plans for the following week.</p>
+            <div class="key-topics">
+                <span class="topic-tag">Blender Modeling</span>
+                <span class="topic-tag">UV Unwrapping</span>
+                <span class="topic-tag">Substance Painter</span>
+                <span class="topic-tag">Hard Surface Modeling</span>
+                <span class="topic-tag">Boolean Modifiers</span>
+                <span class="topic-tag">Spaceship Design</span>
+                <span class="topic-tag">Blender</span>
+                <span class="topic-tag">Sculpting</span>
+                <span class="topic-tag">Retopology</span>
+            </div>
+        </div>
+
+        
+        <div class="columns">
+            <div class="day-column">
+                
+                <div class="day-header">
+                    <div class="day-label">Monday</div>
+                    <div class="day-date">November 16, 2026</div>
+                    <h2 class="day-title">Turbine Engine Critiques and UV Troubleshooting</h2>
+                    <p class="day-summary">This class session reviewed student turbine engine and spaceship projects created in Blender and Substance Painter, with deep dives into UV unwrapping fixes, modifier cleanup, grid fill techniques, and Boolean tool workflows. The instructor also demonstrated advanced Substance Painter techniques including stylized filters and troubleshooting texture resolution issues.</p>
+                    <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ" target="_blank" class="video-link">Watch Full Lecture &rarr;</a>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">1</div>
+                        <div class="section-name">Introduction and Stream Setup</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=0s" target="_blank" class="timestamp-link">0:00</a>
+                            <span class="timestamp-title">Welcome and Stream Setup</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">2</div>
+                        <div class="section-name">Student Project Reviews: Turbines</div>
+                        <span class="section-count">4 projects</span>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=53s" target="_blank" class="timestamp-link">0:53</a>
+                            <span class="timestamp-title">Student Feedback: Butterfly Turbine Ship</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=1026s" target="_blank" class="timestamp-link">17:06</a>
+                            <span class="timestamp-title">Student Feedback: Hard Surface Turbine</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=4033s" target="_blank" class="timestamp-link">1:07:13</a>
+                            <span class="timestamp-title">Student Feedback: Rocket-Style Turbine</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=4861s" target="_blank" class="timestamp-link">1:21:01</a>
+                            <span class="timestamp-title">Student Feedback: Detailed Exhaust Turbine</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">3</div>
+                        <div class="section-name">UV and Topology Technique Demos</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=807s" target="_blank" class="timestamp-link">13:27</a>
+                            <span class="timestamp-title">UV Island Scale and Repacking Demo</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=1244s" target="_blank" class="timestamp-link">20:44</a>
+                            <span class="timestamp-title">Grid Fill for Subdivision Surfaces</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=3468s" target="_blank" class="timestamp-link">57:48</a>
+                            <span class="timestamp-title">Cleaning Up Dense Fan Geometry</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">4</div>
+                        <div class="section-name">Student Project Reviews: Spaceships</div>
+                        <span class="section-count">3 projects</span>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=596s" target="_blank" class="timestamp-link">9:56</a>
+                            <span class="timestamp-title">Student Feedback: Explorer Spaceship Design</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=2209s" target="_blank" class="timestamp-link">36:49</a>
+                            <span class="timestamp-title">Student Feedback: Engine Rebuild Iteration</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=5436s" target="_blank" class="timestamp-link">1:30:36</a>
+                            <span class="timestamp-title">Student Feedback: Space Racing Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">5</div>
+                        <div class="section-name">Boolean and Modifier Troubleshooting</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=2747s" target="_blank" class="timestamp-link">45:47</a>
+                            <span class="timestamp-title">Boolean Tool Modes and F3 Search</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=6158s" target="_blank" class="timestamp-link">1:42:38</a>
+                            <span class="timestamp-title">Fixing Modifier-Based UV Unwraps</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">6</div>
+                        <div class="section-name">UV Fixes and Painting Techniques</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=5776s" target="_blank" class="timestamp-link">1:36:16</a>
+                            <span class="timestamp-title">Student Feedback: Unresolved UV Seams</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=7861s" target="_blank" class="timestamp-link">2:11:01</a>
+                            <span class="timestamp-title">Stylized Painterly Filter Demo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">7</div>
+                        <div class="section-name">Final Student Reviews and Wrap-Up</div>
+                        <span class="section-count">2 projects</span>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=8183s" target="_blank" class="timestamp-link">2:16:23</a>
+                            <span class="timestamp-title">Student Feedback: Bird-Inspired Ship</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=8792s" target="_blank" class="timestamp-link">2:26:32</a>
+                            <span class="timestamp-title">Student Feedback: Space Racing Sponsor Ship</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&t=9051s" target="_blank" class="timestamp-link">2:30:51</a>
+                            <span class="timestamp-title">Wrap-Up and Star Wars Homework</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concepts">
+                    <h4>Key Concepts</h4>
+                    <ul>
+                        <li>Always apply scale (Control A) before UV unwrapping to avoid distorted islands</li>
+                        <li>Use Average Island Scale and Pack Islands together to fix proportional UV layouts</li>
+                        <li>N-gons at cylinder ends should be converted with Grid Fill before using subdivision surface modifiers</li>
+                        <li>UV islands should follow the object&#x27;s basic primitive shape (e.g., cylinders unrolled flat)</li>
+                        <li>Modifiers only exist in Blender; always apply modifiers and unwrap the resulting geometry, not the base mesh</li>
+                        <li>Texel density must be even across a surface; islands centered in UV space get fewer pixels</li>
+                        <li>Substance Painter can re-export textures at higher resolutions without starting over, recalculating smart materials and masks</li>
+                        <li>Iteration (repeating full workflows) is more valuable for skill-building than perfecting a single object</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="day-column">
+                
+                <div class="day-header">
+                    <div class="day-label">Wednesday</div>
+                    <div class="day-date">November 18, 2026</div>
+                    <h2 class="day-title">Spaceship Blockout: Hard Surface and Sculpting Workflows</h2>
+                    <p class="day-summary">This lecture demonstrates two complementary workflows for blocking out a spaceship model in Blender: a hard-surface box-modeling approach using reference blueprints, and an organic sculpting workflow involving remeshing, QuadriFlow retopology, UV unwrapping, and baking high-poly detail onto a low-poly mesh for use in Substance Painter. The class closes with a discussion of mesh cleanup best practices and plans for the following week.</p>
+                    <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI" target="_blank" class="video-link">Watch Full Lecture &rarr;</a>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">1</div>
+                        <div class="section-name">Setup and Reference Images</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=0s" target="_blank" class="timestamp-link">0:00</a>
+                            <span class="timestamp-title">Spaceship Blockout Overview</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=421s" target="_blank" class="timestamp-link">7:01</a>
+                            <span class="timestamp-title">Using Image-to-Plane Add-on</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">2</div>
+                        <div class="section-name">Hard Surface Box Modeling</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=610s" target="_blank" class="timestamp-link">10:10</a>
+                            <span class="timestamp-title">Blocking Out Hard Surface Ship</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=1174s" target="_blank" class="timestamp-link">19:34</a>
+                            <span class="timestamp-title">Modeling the Wing with Mirror</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=1606s" target="_blank" class="timestamp-link">26:46</a>
+                            <span class="timestamp-title">Building the Arm and Cylinder Parts</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=1904s" target="_blank" class="timestamp-link">31:44</a>
+                            <span class="timestamp-title">Cockpit and Separate Panel Pieces</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">3</div>
+                        <div class="section-name">Choosing a Modeling Workflow</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=2390s" target="_blank" class="timestamp-link">39:50</a>
+                            <span class="timestamp-title">Hard Surface vs Organic Design</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=2782s" target="_blank" class="timestamp-link">46:22</a>
+                            <span class="timestamp-title">Starting Organic Whale-Ship Shape</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">4</div>
+                        <div class="section-name">Sculpting and Retopology Pipeline</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=3423s" target="_blank" class="timestamp-link">57:03</a>
+                            <span class="timestamp-title">Preparing Mesh for Sculpting</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=4094s" target="_blank" class="timestamp-link">1:08:14</a>
+                            <span class="timestamp-title">Remeshing with QuadriFlow</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=4984s" target="_blank" class="timestamp-link">1:23:04</a>
+                            <span class="timestamp-title">Creating a Clean Low-Poly Mesh</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=5060s" target="_blank" class="timestamp-link">1:24:20</a>
+                            <span class="timestamp-title">UV Unwrapping the Ship</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=5505s" target="_blank" class="timestamp-link">1:31:45</a>
+                            <span class="timestamp-title">High Poly Detail Sculpting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">5</div>
+                        <div class="section-name">Baking and Wrap-Up</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=6250s" target="_blank" class="timestamp-link">1:44:10</a>
+                            <span class="timestamp-title">Exporting and Baking in Painter</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=2DE_1-hR4tI&t=6619s" target="_blank" class="timestamp-link">1:50:19</a>
+                            <span class="timestamp-title">Workflow Recap and Next Steps</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concepts">
+                    <h4>Key Concepts</h4>
+                    <ul>
+                        <li>Use reference image planes (via add-ons) and aligned sketches as modeling guides, not exact blueprints</li>
+                        <li>Box modeling with loop cuts, insets, and extrusions builds a solid hard-surface base shape</li>
+                        <li>Keep topology density even across a model to make future edits easier</li>
+                        <li>Mirror modifiers require correctly placed object origins and converting generator primitives to mesh first</li>
+                        <li>Sculpting requires sufficient topology density (set via remesh/Ctrl+R) and symmetry settings for clean results</li>
+                        <li>QuadriFlow remeshing converts a dense sculpt into a clean, quad-based, UV-unwrappable low-poly mesh</li>
+                        <li>Merge vertices by distance is a key cleanup step, especially after mirroring or remeshing</li>
+                        <li>High-poly sculpted detail is baked onto the low-poly mesh in Substance Painter rather than painted directly this week</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

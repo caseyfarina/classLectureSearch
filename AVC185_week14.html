@@ -7,7 +7,7 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #0a0a0a; color: #e0e0e0; line-height: 1.7; padding: 40px 20px; }
-        .container { max-width: 900px; margin: 0 auto; }
+        .container { max-width: 1600px; margin: 0 auto; }
         .back-link { display: inline-block; margin-bottom: 20px; color: #4a9eff; text-decoration: none; font-size: 0.9rem; }
         .back-link:hover { text-decoration: underline; }
         .week-header { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #333; }
@@ -61,9 +61,9 @@
         <div class="week-header">
             <div class="week-label">AVC 185 &bull; Fall 2026</div>
             <h1 class="week-title">Week 14</h1>
-            <div class="week-subtitle">Hard Surface Gribble Modeling for Spaceships</div>
-            <div class="week-dates">November 23, 2026</div>
-            <div class="week-note">Wednesday lecture not yet available</div>
+            <div class="week-subtitle">Hard Surface Gribble Modeling for Spaceships &amp; Spaceship Modeling Critique and Techniques</div>
+            <div class="week-dates">November 23 &ndash; 25, 2026</div>
+            
             <div class="week-nav">
                 <a href="AVC185_week13.html">&larr; Week 13</a>
                 <a href="AVC185_week15.html">Week 15 &rarr;</a>
@@ -72,7 +72,7 @@
 
         <div class="overview">
             <h2>Week Overview</h2>
-            <p>This lecture covers hard surface modeling techniques for creating spaceship greebles, focusing on maintaining clean quad topology, using loop tools, booleans, and poke faces for various shapes. It also introduces the Bagapi add-on for procedural cables and trusses, and Substance Modeler for organic gribble shapes, finishing with UV unwrapping and packing strategies for texturing.</p>
+            <p>Monday covers this lecture covers hard surface modeling techniques for creating spaceship greebles, focusing on maintaining clean quad topology, using loop tools, booleans, and poke faces for various shapes. It also introduces the Bagapi add-on for procedural cables and trusses, and Substance Modeler for organic gribble shapes, finishing with UV unwrapping and packing strategies for texturing. Wednesday focuses on this lecture is a hands-on critique session reviewing students&#x27; spaceship modeling projects in Blender, covering UV unwrapping fixes, bevel troubleshooting with the weld modifier, and the double subdivision surface technique for achieving rounded-yet-defined hard-surface shapes. Individual feedback is given on topology, UV layout, hierarchy organization, and design language across many student ships.</p>
             <div class="key-topics">
                 <span class="topic-tag">Hard Surface Modeling</span>
                 <span class="topic-tag">Quad Topology</span>
@@ -80,12 +80,17 @@
                 <span class="topic-tag">UV Unwrapping</span>
                 <span class="topic-tag">Blender Add-ons</span>
                 <span class="topic-tag">Substance Painter</span>
+                <span class="topic-tag">Blender</span>
+                <span class="topic-tag">Subdivision Surface</span>
+                <span class="topic-tag">Bevel Modifier</span>
+                <span class="topic-tag">Spaceship Design</span>
             </div>
         </div>
 
         
-        <div class="day-column">
-            
+        <div class="columns">
+            <div class="day-column">
+                
                 <div class="day-header">
                     <div class="day-label">Monday</div>
                     <div class="day-date">November 23, 2026</div>
@@ -225,6 +230,156 @@
                         <li>The Bagapi add-on provides procedural cable, truss, and architectural tools useful for spaceship detailing</li>
                     </ul>
                 </div>
+            </div>
+            <div class="day-column">
+                
+                <div class="day-header">
+                    <div class="day-label">Wednesday</div>
+                    <div class="day-date">November 25, 2026</div>
+                    <h2 class="day-title">Spaceship Modeling Critique and Techniques</h2>
+                    <p class="day-summary">This lecture is a hands-on critique session reviewing students&#x27; spaceship modeling projects in Blender, covering UV unwrapping fixes, bevel troubleshooting with the weld modifier, and the double subdivision surface technique for achieving rounded-yet-defined hard-surface shapes. Individual feedback is given on topology, UV layout, hierarchy organization, and design language across many student ships.</p>
+                    <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE" target="_blank" class="video-link">Watch Full Lecture &rarr;</a>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">1</div>
+                        <div class="section-name">Setup and Core Techniques</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=0s" target="_blank" class="timestamp-link">0:00</a>
+                            <span class="timestamp-title">Setup and File Troubleshooting</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=174s" target="_blank" class="timestamp-link">2:54</a>
+                            <span class="timestamp-title">UV Unwrapping and Bevel Basics</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=724s" target="_blank" class="timestamp-link">12:04</a>
+                            <span class="timestamp-title">Weld Modifier for Clean UVs</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=940s" target="_blank" class="timestamp-link">15:40</a>
+                            <span class="timestamp-title">Fixing Cylinder UV Unwraps</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">2</div>
+                        <div class="section-name">Early Project Critiques</div>
+                        <span class="section-count">3 projects</span>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=1242s" target="_blank" class="timestamp-link">20:42</a>
+                            <span class="timestamp-title">Student Feedback: Design</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=1498s" target="_blank" class="timestamp-link">24:58</a>
+                            <span class="timestamp-title">Decimate and Unsubdivide Technique</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=1870s" target="_blank" class="timestamp-link">31:10</a>
+                            <span class="timestamp-title">Student Feedback: Space Shuttle Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">3</div>
+                        <div class="section-name">Double Sub-D Deep Dive</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=2166s" target="_blank" class="timestamp-link">36:06</a>
+                            <span class="timestamp-title">Double Sub-D Technique Introduced</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">4</div>
+                        <div class="section-name">Mid-Session Project Critiques</div>
+                        <span class="section-count">4 projects</span>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=2783s" target="_blank" class="timestamp-link">46:23</a>
+                            <span class="timestamp-title">Student Feedback: Mirror Modifier Fix</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=3351s" target="_blank" class="timestamp-link">55:51</a>
+                            <span class="timestamp-title">Student Feedback: Boxy Ship Refinement</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=4219s" target="_blank" class="timestamp-link">1:10:19</a>
+                            <span class="timestamp-title">Double Sub-D Technique Recap</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=4349s" target="_blank" class="timestamp-link">1:12:29</a>
+                            <span class="timestamp-title">Student Feedback: Proportional Editing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">5</div>
+                        <div class="section-name">Final Project Critiques</div>
+                        <span class="section-count">4 projects</span>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=4777s" target="_blank" class="timestamp-link">1:19:37</a>
+                            <span class="timestamp-title">Student Feedback: Space Boat Smoothing</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=5023s" target="_blank" class="timestamp-link">1:23:43</a>
+                            <span class="timestamp-title">Student Feedback: Space Cat Design</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=5482s" target="_blank" class="timestamp-link">1:31:22</a>
+                            <span class="timestamp-title">Student Feedback: Bird-Inspired Ship</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=5953s" target="_blank" class="timestamp-link">1:39:13</a>
+                            <span class="timestamp-title">Student Feedback: Final Ship Details</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">6</div>
+                        <div class="section-name">Closing and Homework</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=rQK3TvnBgeE&t=6186s" target="_blank" class="timestamp-link">1:43:06</a>
+                            <span class="timestamp-title">Wrap-Up and Next Steps</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concepts">
+                    <h4>Key Concepts</h4>
+                    <ul>
+                        <li>Use the Weld modifier before a Bevel modifier to prevent UV map distortion from overlapping vertices</li>
+                        <li>The Bevel modifier only affects edges below a set angle threshold, preserving large rounded surfaces</li>
+                        <li>The double Sub-D technique (Simple subdivision followed by Catmull-Clark subdivision) rounds hard-surface models while retaining defined edges</li>
+                        <li>Always apply scale before UV unwrapping to avoid stretched or disproportionate UV islands</li>
+                        <li>The Mirror modifier mirrors geometry around the object&#x27;s origin/anchor point, so the anchor must be centered and aligned to the correct axis</li>
+                        <li>Decimate&#x27;s Planar/Un-subdivide mode can reduce excessive topology (e.g., from copied turbine models) while preserving shape</li>
+                        <li>Proportional editing (soft select) allows smooth, gradual mesh adjustments instead of abrupt vertex moves</li>
+                        <li>Organize scene hierarchy (parent/child relationships) and join appropriate parts to simplify animation and asset management</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
 </body>

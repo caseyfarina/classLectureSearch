@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVC 240 - Week 16 - Fall 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #0a0a0a; color: #e0e0e0; line-height: 1.7; padding: 40px 20px; }
+        .container { max-width: 1600px; margin: 0 auto; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #4a9eff; text-decoration: none; font-size: 0.9rem; }
+        .back-link:hover { text-decoration: underline; }
+        .week-header { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #333; }
+        .week-label { font-size: 0.9rem; color: #888; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+        .week-title { font-size: 2.2rem; color: #fff; margin-bottom: 10px; }
+        .week-subtitle { font-size: 1.1rem; color: #FF7A00; margin-bottom: 10px; font-weight: 500; }
+        .week-dates { color: #666; font-size: 1rem; }
+        .week-note { color: #888; font-size: 0.9rem; font-style: italic; margin-top: 8px; }
+        .week-nav { display: flex; justify-content: center; gap: 20px; margin-top: 15px; }
+        .week-nav a { color: #4a9eff; text-decoration: none; font-size: 0.9rem; }
+        .week-nav a:hover { text-decoration: underline; }
+        .week-nav span { color: #444; font-size: 0.9rem; }
+        .overview { background: #111; border-radius: 12px; padding: 25px 30px; margin-bottom: 30px; border-left: 4px solid #FF7A00; }
+        .overview h2 { color: #fff; font-size: 1.2rem; margin-bottom: 12px; }
+        .overview p { color: #aaa; font-size: 0.95rem; line-height: 1.8; }
+        .key-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+        .topic-tag { background: #1a1a1a; color: #FF7A00; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; border: 1px solid #333; }
+        .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        @media (max-width: 1200px) { .columns { grid-template-columns: 1fr; } }
+        .day-column { background: #111; border-radius: 12px; padding: 25px; }
+        .day-header { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #333; }
+        .day-label { display: inline-block; padding: 4px 12px; background: #FF7A00; color: #fff; border-radius: 4px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .day-date { font-size: 0.85rem; color: #888; margin-bottom: 6px; }
+        .day-title { font-size: 1.3rem; color: #fff; margin-bottom: 8px; }
+        .day-summary { color: #999; font-size: 0.9rem; line-height: 1.6; }
+        .video-link { display: inline-block; margin-top: 12px; padding: 8px 16px; background: #FF7A00; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 500; font-size: 0.85rem; }
+        .video-link:hover { opacity: 0.9; }
+        .section-group { margin-bottom: 25px; }
+        .section-group:last-child { margin-bottom: 0; }
+        .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #252525; }
+        .section-icon { background: #FF7A00; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.75rem; flex-shrink: 0; }
+        .section-name { font-size: 1rem; color: #fff; font-weight: 600; }
+        .section-count { color: #666; font-size: 0.8rem; margin-left: auto; }
+        .timestamps { padding-left: 34px; }
+        .timestamp-item { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; }
+        .timestamp-item:hover { background: #1a1a1a; margin: 0 -10px; padding: 5px 10px; border-radius: 4px; }
+        .timestamp-link { font-family: 'SF Mono', 'Consolas', monospace; color: #4a9eff; text-decoration: none; min-width: 52px; font-size: 0.82rem; }
+        .timestamp-link:hover { text-decoration: underline; }
+        .timestamp-title { color: #bbb; flex: 1; font-size: 0.88rem; }
+        .concepts { background: #0d0d0d; border-radius: 8px; padding: 15px 20px; margin-top: 20px; }
+        .concepts h4 { color: #888; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .concepts ul { list-style: none; }
+        .concepts li { color: #999; font-size: 0.85rem; padding: 3px 0; padding-left: 15px; position: relative; }
+        .concepts li::before { content: "\2192"; position: absolute; left: 0; color: #FF7A00; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">&larr; Back to Search</a>
+
+        <div class="week-header">
+            <div class="week-label">AVC 240 &bull; Fall 2026</div>
+            <h1 class="week-title">Week 16</h1>
+            <div class="week-subtitle">Shader Techniques, Animation Feedback, and Crowd Simulation &amp; Student Project Critiques and Animation Techniques</div>
+            <div class="week-dates">December 07 &ndash; 9, 2026</div>
+            
+            <div class="week-nav">
+                <a href="AVC240_week15.html">&larr; Week 15</a>
+                <a href="AVC240_week17.html">Week 17 &rarr;</a>
+            </div>
+        </div>
+
+        <div class="overview">
+            <h2>Week Overview</h2>
+            <p>Monday covers this open studio session covered metallic cell-shading in Blender, extensive one-on-one feedback on student animation and game projects (camera work, layering, retro aesthetics), After Effects puppet pin and fake-UI techniques, and a deep-dive into using geometry nodes and the NLA editor to create staggered crowd animations in Blender. Wednesday focuses on this session is a rotating round of student project critiques covering animations, music videos, and short films built in Blender and After Effects, with the instructor giving live feedback on pacing, lighting, camera movement, and compositing techniques. Live demonstrations include building fake volumetric glow effects, sparkly energy orbs with node-based shaders, and troubleshooting slow render times.</p>
+            <div class="key-topics">
+                <span class="topic-tag">Blender Shading</span>
+                <span class="topic-tag">After Effects</span>
+                <span class="topic-tag">Animation Feedback</span>
+                <span class="topic-tag">Geometry Nodes</span>
+                <span class="topic-tag">Retro Game Aesthetics</span>
+                <span class="topic-tag">Crowd Simulation</span>
+                <span class="topic-tag">Blender Animation</span>
+                <span class="topic-tag">Non-Linear Animation</span>
+                <span class="topic-tag">Compositing</span>
+                <span class="topic-tag">Camera Pacing</span>
+                <span class="topic-tag">Render Optimization</span>
+                <span class="topic-tag">Student Critiques</span>
+            </div>
+        </div>
+
+        
+        <div class="columns">
+            <div class="day-column">
+                
+                <div class="day-header">
+                    <div class="day-label">Monday</div>
+                    <div class="day-date">December 07, 2026</div>
+                    <h2 class="day-title">Shader Techniques, Animation Feedback, and Crowd Simulation</h2>
+                    <p class="day-summary">This open studio session covered metallic cell-shading in Blender, extensive one-on-one feedback on student animation and game projects (camera work, layering, retro aesthetics), After Effects puppet pin and fake-UI techniques, and a deep-dive into using geometry nodes and the NLA editor to create staggered crowd animations in Blender.</p>
+                    <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA" target="_blank" class="video-link">Watch Full Lecture &rarr;</a>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">1</div>
+                        <div class="section-name">Intro and Open Questions</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=0s" target="_blank" class="timestamp-link">0:00</a>
+                            <span class="timestamp-title">Class Intro and Open Q&amp;A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">2</div>
+                        <div class="section-name">Shader and Material Techniques</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=574s" target="_blank" class="timestamp-link">9:34</a>
+                            <span class="timestamp-title">Cell Shading with Metallic Shaders</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">3</div>
+                        <div class="section-name">Student Project Feedback</div>
+                        <span class="section-count">5 projects reviewed</span>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=1083s" target="_blank" class="timestamp-link">18:03</a>
+                            <span class="timestamp-title">Feedback: Dynamic Camera and Layering</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=1490s" target="_blank" class="timestamp-link">24:50</a>
+                            <span class="timestamp-title">Procreate Canvas Size Tips</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=1725s" target="_blank" class="timestamp-link">28:45</a>
+                            <span class="timestamp-title">Student Feedback: Background Painting Scene</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=2726s" target="_blank" class="timestamp-link">45:26</a>
+                            <span class="timestamp-title">Student Feedback: Low-Poly Retro Animation</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=2940s" target="_blank" class="timestamp-link">49:00</a>
+                            <span class="timestamp-title">Camera Angles and Staging Feedback</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">4</div>
+                        <div class="section-name">After Effects Tools</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=2195s" target="_blank" class="timestamp-link">36:35</a>
+                            <span class="timestamp-title">After Effects Puppet Pin Tool</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=2532s" target="_blank" class="timestamp-link">42:12</a>
+                            <span class="timestamp-title">Keyframe Easing in After Effects</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=4755s" target="_blank" class="timestamp-link">1:19:15</a>
+                            <span class="timestamp-title">Faking Low-Res UI in After Effects</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">5</div>
+                        <div class="section-name">Blender Deformation Tools</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=2559s" target="_blank" class="timestamp-link">42:39</a>
+                            <span class="timestamp-title">Blender Lattice Deform Technique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">6</div>
+                        <div class="section-name">Retro and Hybrid Aesthetics Discussion</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=3660s" target="_blank" class="timestamp-link">1:01:00</a>
+                            <span class="timestamp-title">Discussing Retro Game Aesthetics</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=4082s" target="_blank" class="timestamp-link">1:08:02</a>
+                            <span class="timestamp-title">Mixing Modern and Archival Styles</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=4241s" target="_blank" class="timestamp-link">1:10:41</a>
+                            <span class="timestamp-title">Tangent: Coyote vs. Acme Film</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">7</div>
+                        <div class="section-name">Logistics and Workflow Tips</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=5260s" target="_blank" class="timestamp-link">1:27:40</a>
+                            <span class="timestamp-title">End of Semester Logistics Reminder</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=5585s" target="_blank" class="timestamp-link">1:33:05</a>
+                            <span class="timestamp-title">Geometry Nodes Crowd Animation</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=WEoeIvHH0aA&t=6686s" target="_blank" class="timestamp-link">1:51:26</a>
+                            <span class="timestamp-title">Shop Talk: Pneumatic Tool Fittings</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concepts">
+                    <h4>Key Concepts</h4>
+                    <ul>
+                        <li>Combining metallic and roughness values with cell-shading ramps requires balancing sharp falloff against shading boundaries, and needs an environment with reflections to read as metallic</li>
+                        <li>Separating character elements (heads, hair, background layers) onto distinct layers enables parallax and subtle secondary motion that adds a two-and-a-half-D dynamic feel</li>
+                        <li>The After Effects Puppet Pin tool can add localized movement (like hair or drapery) but requires anchor pins elsewhere to prevent unwanted distortion, and benefits from easing keyframes</li>
+                        <li>Blender&#x27;s Lattice modifier works like a low-resolution deformation cage, similar in concept to the Puppet Pin tool but in 3D</li>
+                        <li>Authentic retro game aesthetics rely on aspect ratio (4:3), lower render resolution, disabled motion blur, absent shadows, and fake UI (phui) elements</li>
+                        <li>Mixing historical/retro visual styles with modern cinematic techniques (lighting, camera language, shadows) is a valid and intentional artistic choice, as seen in films like the Coyote movie</li>
+                        <li>Geometry Nodes combined with Collection instancing and NLA strip offsets can generate large groups of varied, staggered character animations efficiently</li>
+                        <li>Clear 180-degree line continuity and deliberate camera angle choices are critical for avoiding disorientation in character interaction scenes</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="day-column">
+                
+                <div class="day-header">
+                    <div class="day-label">Wednesday</div>
+                    <div class="day-date">December 09, 2026</div>
+                    <h2 class="day-title">Student Project Critiques and Animation Techniques</h2>
+                    <p class="day-summary">This session is a rotating round of student project critiques covering animations, music videos, and short films built in Blender and After Effects, with the instructor giving live feedback on pacing, lighting, camera movement, and compositing techniques. Live demonstrations include building fake volumetric glow effects, sparkly energy orbs with node-based shaders, and troubleshooting slow render times.</p>
+                    <a href="https://www.youtube.com/watch?v=gqbWqKM6aa4" target="_blank" class="video-link">Watch Full Lecture (part 1) &rarr;</a>
+                    <a href="https://www.youtube.com/watch?v=w2k6tdya3ZU" target="_blank" class="video-link">Watch Full Lecture (part 2) &rarr;</a>
+                    <a href="https://www.youtube.com/watch?v=STV3ny-Vp5w" target="_blank" class="video-link">Watch Full Lecture (part 3) &rarr;</a>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">1</div>
+                        <div class="section-name">Intro and Game Recreation Project</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=gqbWqKM6aa4&t=0s" target="_blank" class="timestamp-link">0:00</a>
+                            <span class="timestamp-title">Stream Setup and Intro</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=gqbWqKM6aa4&t=65s" target="_blank" class="timestamp-link">1:05</a>
+                            <span class="timestamp-title">Non-Linear Animation Walkthrough</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=gqbWqKM6aa4&t=302s" target="_blank" class="timestamp-link">5:02</a>
+                            <span class="timestamp-title">Character Rigs and Chrome Shaders</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=gqbWqKM6aa4&t=520s" target="_blank" class="timestamp-link">8:40</a>
+                            <span class="timestamp-title">Feedback: Adding Secondary Animation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">2</div>
+                        <div class="section-name">Student Feedback: Tron-Inspired Project</div>
+                        <span class="section-count">2 critiques</span>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=gqbWqKM6aa4&t=907s" target="_blank" class="timestamp-link">15:07</a>
+                            <span class="timestamp-title">Student Feedback: Tron-Inspired Scene</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=gqbWqKM6aa4&t=1319s" target="_blank" class="timestamp-link">21:59</a>
+                            <span class="timestamp-title">Fake Volumetric Glow Techniques</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=gqbWqKM6aa4&t=1546s" target="_blank" class="timestamp-link">25:46</a>
+                            <span class="timestamp-title">Improving Keyframe Naturalism</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">3</div>
+                        <div class="section-name">Student Feedback: Music Videos</div>
+                        <span class="section-count">3 critiques</span>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=w2k6tdya3ZU&t=78s" target="_blank" class="timestamp-link">1:18 &middot; pt 2</a>
+                            <span class="timestamp-title">Student Feedback: Music Video Presentation</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=STV3ny-Vp5w&t=378s" target="_blank" class="timestamp-link">6:18 &middot; pt 3</a>
+                            <span class="timestamp-title">Feedback: Camera Pacing and Shot Length</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=STV3ny-Vp5w&t=901s" target="_blank" class="timestamp-link">15:01 &middot; pt 3</a>
+                            <span class="timestamp-title">Simplifying Volumetrics for Render Speed</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=STV3ny-Vp5w&t=1410s" target="_blank" class="timestamp-link">23:30 &middot; pt 3</a>
+                            <span class="timestamp-title">Student Feedback: Canyon Walk Scene</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">4</div>
+                        <div class="section-name">Render Troubleshooting and Shader Techniques</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=STV3ny-Vp5w&t=1724s" target="_blank" class="timestamp-link">28:44 &middot; pt 3</a>
+                            <span class="timestamp-title">Diagnosing Slow Render Times</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=STV3ny-Vp5w&t=2043s" target="_blank" class="timestamp-link">34:03 &middot; pt 3</a>
+                            <span class="timestamp-title">Building a Sparkly Energy Orb</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">5</div>
+                        <div class="section-name">Student Feedback: Narrative Animations</div>
+                        <span class="section-count">4 critiques</span>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=STV3ny-Vp5w&t=2975s" target="_blank" class="timestamp-link">49:35 &middot; pt 3</a>
+                            <span class="timestamp-title">Student Feedback: 2D-3D Hybrid Video</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=STV3ny-Vp5w&t=3721s" target="_blank" class="timestamp-link">1:02:01 &middot; pt 3</a>
+                            <span class="timestamp-title">Student Feedback: Dragon Battle Scene</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=STV3ny-Vp5w&t=5196s" target="_blank" class="timestamp-link">1:26:36 &middot; pt 3</a>
+                            <span class="timestamp-title">Student Feedback: Monster Awakening Scene</span>
+                        </div>
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=STV3ny-Vp5w&t=5947s" target="_blank" class="timestamp-link">1:39:07 &middot; pt 3</a>
+                            <span class="timestamp-title">Student Feedback: Animatic Progress Review</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="section-icon">6</div>
+                        <div class="section-name">3D Printing Wrap-Up</div>
+                    </div>
+                    <div class="timestamps">
+                        <div class="timestamp-item">
+                            <a href="https://www.youtube.com/watch?v=STV3ny-Vp5w&t=6916s" target="_blank" class="timestamp-link">1:55:16 &middot; pt 3</a>
+                            <span class="timestamp-title">3D Printing Fabrication Issues</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concepts">
+                    <h4>Key Concepts</h4>
+                    <ul>
+                        <li>Non-linear animation (NLA) allows reusing and blending existing animation clips across matching armatures/bones</li>
+                        <li>Fake volumetric lighting (sunbeams/glow nodes) can mimic true volumetrics without expensive render overhead</li>
+                        <li>Use Blender&#x27;s record/mocap-style keyframing instead of manual keyframes to get more naturalistic character movement</li>
+                        <li>Never let the camera visibly stop moving on screen—cut away before motion settles for better cinematic flow</li>
+                        <li>Render settings matter: use Eevee, lower resolution, and check frame times (aim for 1-2 sec/frame) to avoid render crunch</li>
+                        <li>Staggering duplicated character animations avoids an obvious &#x27;copy-paste&#x27; look in crowd or background shots</li>
+                        <li>Keeping a task checklist (physical or digital) helps maintain focus and track progress on complex multi-shot projects</li>
+                        <li>3D models that work in simulation may still fail structurally when 3D printed, requiring design adjustments like added supports</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

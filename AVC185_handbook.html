@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVC 185 Handbook &mdash; 3D Modeling and Animation I &mdash; Fall 2026</title>
+<meta name="description" content="A subject-by-subject index of everything covered in AVC 185, Fall 2026, with direct links into the lecture recordings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Martian+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A1714; --paper:#E9E6E0; --card:#F4F2ED; --magenta:#D904A0;
+  --slate:#6E675E; --tint:#F7E3F2; --rule:#CFC9BF;
+  --display:'Martian Mono','Archivo Narrow',system-ui,sans-serif;
+  --head:'Archivo Narrow',system-ui,sans-serif;
+  --body:'Archivo',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+
+/* masthead */
+.masthead{padding:40px 0 0}
+.mast-stage{position:relative;display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:20px;min-height:min(62vh,540px)}
+.mast-3d{position:absolute;inset:-4% 32% -4% -14%;z-index:0}
+.mast-type{grid-column:2;position:relative;z-index:1;text-align:right;
+  justify-self:end}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--magenta);font-weight:700;line-height:1.7}
+.mast-title{font-family:var(--display);font-weight:800;text-transform:lowercase;
+  font-size:clamp(2.1rem,6.6vw,5.1rem);line-height:.98;letter-spacing:-.045em;
+  margin:.22em 0 0}
+.mast-title span{display:block}
+.mast-title .thin{color:var(--magenta);font-weight:600;
+  font-size:.62em;letter-spacing:-.03em;margin-top:.12em}
+.mast-note{position:absolute;left:0;bottom:4%;z-index:1;font-family:var(--mono);
+  font-size:.68rem;line-height:1.8;letter-spacing:.06em;color:var(--slate);
+  text-transform:uppercase}
+.mast-note span{color:var(--magenta);font-weight:700}
+.mast-sub{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;
+  margin-top:26px;padding-top:16px;border-top:3px solid var(--ink)}
+.mast-sub p{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--slate)}
+.mast-sub b{color:var(--ink);font-weight:700;font-size:1.05rem}
+.mast-foot{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:30px}
+@media (max-width:820px){
+  .mast-stage{grid-template-columns:1fr;min-height:0}
+  .mast-3d{position:relative;inset:auto;height:260px;margin-bottom:14px}
+  .mast-type{grid-column:1;text-align:left;justify-self:start}
+  .mast-note{position:static;margin-top:14px}
+  .mast-foot{grid-template-columns:1fr;gap:18px}
+}
+.lede{font-size:1.06rem;line-height:1.6}
+.howto{padding:15px 19px;background:var(--card);
+  border-left:4px solid var(--magenta);font-size:.88rem}
+.howto a{text-decoration-color:var(--magenta);text-underline-offset:2px}
+
+/* contents */
+.contents{margin:56px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
+.sec-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:12px}
+.toc{list-style:none;columns:2;column-gap:48px}
+@media (max-width:760px){.toc{columns:1}}
+.toc-row{break-inside:avoid}
+.toc-row a{display:grid;grid-template-columns:2.4rem 1fr;gap:2px 12px;
+  align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule);
+  text-decoration:none}
+.toc-num{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--fam)}
+.toc-title{font-family:var(--head);font-weight:600;font-size:1.1rem;line-height:1.15}
+.toc-kicker{grid-column:2;font-size:.8rem;color:var(--slate)}
+.toc-row a:hover .toc-title{color:var(--fam)}
+.toc-family{break-inside:avoid;break-after:avoid;display:flex;align-items:center;
+  gap:8px;margin:18px 0 6px;font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.toc-family:first-child{margin-top:0}
+.swatch{width:11px;height:11px;border-radius:50%;background:var(--fam);
+  flex-shrink:0;display:inline-block}
+
+/* chapter */
+.chapters{margin-top:72px}
+.chapter{padding-top:34px;margin-bottom:64px;border-top:3px solid var(--ink)}
+.chapter-head{display:grid;grid-template-columns:auto 1fr auto;gap:24px;
+  align-items:center;margin-bottom:22px}
+.chapter-num{font-family:var(--display);font-weight:800;font-size:3.5rem;
+  line-height:.82;color:var(--fam);letter-spacing:-.06em}
+.chapter-family{display:flex;align-items:center;gap:8px;font-family:var(--mono);
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--slate);white-space:nowrap;align-self:start;padding-top:6px}
+.chapter-kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate)}
+.chapter-title{font-family:var(--head);font-weight:700;
+  font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.0;letter-spacing:-.018em;
+  margin-top:.06em;text-transform:uppercase}
+
+.chapter-body{display:grid;grid-template-columns:1fr 1fr 300px;gap:34px;
+  align-items:start}
+@media (max-width:1040px){.chapter-body{grid-template-columns:1fr 1fr}
+  .side{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:start}}
+@media (max-width:720px){.chapter-body{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr}}
+.blurb{font-size:1.04rem;color:#312a35;max-width:60ch;margin-bottom:26px}
+.col-head{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate);padding-bottom:8px;
+  border-bottom:1px solid var(--ink);margin-bottom:12px}
+.points{list-style:none;display:grid;gap:9px}
+.points li{position:relative;padding-left:20px;font-size:.93rem;line-height:1.5}
+.points li::before{content:"";position:absolute;left:0;top:.52em;width:9px;
+  height:2px;background:var(--fam)}
+.diagram{border:1px solid var(--rule);background:var(--card);padding:22px 24px;
+  margin-bottom:30px;position:relative}
+.dgm{width:100%;height:auto;display:block}
+.fig3d{display:none}
+.fig3d.is-live{display:block;width:100%;height:clamp(300px,42vh,430px);
+  cursor:grab;touch-action:pan-y}
+.fig3d.is-live.no-orbit{cursor:default}
+.fig3d.is-live.grabbing{cursor:grabbing}
+.fig3d canvas{display:block;width:100%;height:100%}
+.diagram.has-live .dgm-svg{display:none}
+/* CSS hex escapes run up to SIX digits, so "\2014\0020DRAG" parses the D as
+   part of the escape. A literal em dash sidesteps the whole problem. */
+.diagram.has-live::after{content:attr(data-badge);position:absolute;
+  top:10px;right:14px;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;
+  color:var(--slate)}
+.v-labels{position:absolute;inset:auto 0 auto 0;top:12px;display:grid;
+  grid-template-columns:1fr 1fr;pointer-events:none}
+.v-labels span{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
+  color:var(--slate);text-align:center}
+.v-labels span+span{border-left:1px solid var(--rule)}
+.fig3d.is-live{position:relative}
+.d3-controls{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;
+  margin-top:14px;padding-top:13px;border-top:1px solid var(--rule)}
+.d3-ctl{display:flex;align-items:center;gap:9px;font-family:var(--mono);
+  font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.d3-ctl b{color:var(--fam);font-weight:700;font-size:.66rem;
+  min-width:11ch;text-transform:none;letter-spacing:.04em}
+.d3-ctl input[type=range]{-webkit-appearance:none;appearance:none;width:150px;
+  height:3px;background:var(--rule);outline:none;border-radius:2px}
+.d3-ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;
+  width:15px;height:15px;border-radius:50%;background:var(--fam);cursor:pointer;
+  border:2px solid var(--card)}
+.d3-ctl input[type=range]::-moz-range-thumb{width:13px;height:13px;border:none;
+  border-radius:50%;background:var(--fam);cursor:pointer}
+.d3-ctl input[type=range]:focus-visible{outline:2px solid var(--fam);
+  outline-offset:4px}
+.d3-ctl.is-toggle input{accent-color:var(--fam);width:14px;height:14px;
+  cursor:pointer}
+
+.topics{list-style:none;margin-top:-8px}
+.topic-link{display:grid;grid-template-columns:4.4rem 1fr 2.4rem;gap:10px;
+  align-items:baseline;padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);
+  text-decoration:none}
+.tc{font-family:var(--mono);font-size:.8rem;color:var(--fam);
+  font-weight:500;text-align:right}
+.tt{font-size:.97rem}
+.wk{font-family:var(--mono);font-size:.68rem;color:var(--slate);text-align:right}
+.topic-link:hover{background:var(--fam-tint)}
+.topic-link:hover .tt{text-decoration:underline;text-underline-offset:2px}
+.topic-link:focus-visible{outline:2px solid var(--fam);outline-offset:2px}
+
+.side{display:grid;gap:18px}
+.still img{border:1px solid var(--rule)}
+.still figcaption{font-family:var(--mono);font-size:.68rem;color:var(--ink);
+  margin-top:7px;line-height:1.45}
+.still figcaption span{color:var(--slate)}
+.resources{border:1px solid var(--rule);background:var(--card);padding:15px 17px}
+.resources h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+.resources ul{list-style:none;display:grid;gap:8px}
+.resources a{font-size:.88rem;text-decoration:none;
+  border-bottom:1px solid var(--fam);padding-bottom:1px}
+.resources a:hover{color:var(--fam)}
+
+/* closing */
+.closing{border-top:3px solid var(--ink);padding-top:36px;margin-bottom:80px}
+.closing h2{font-family:var(--head);font-weight:700;text-transform:uppercase;
+  font-size:clamp(1.7rem,3.8vw,2.4rem);line-height:1.02;margin-bottom:22px}
+.comp{list-style:none;counter-reset:c;display:grid;gap:11px;max-width:70ch}
+.comp li{counter-increment:c;display:grid;grid-template-columns:2rem 1fr;gap:14px;
+  padding-bottom:11px;border-bottom:1px solid var(--rule)}
+.comp li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);
+  font-size:.78rem;font-weight:700;color:var(--magenta)}
+.colophon{margin-top:34px;font-family:var(--mono);font-size:.72rem;
+  color:var(--slate);line-height:1.8;letter-spacing:.04em}
+.colophon a{color:var(--ink)}
+
+/* print */
+@media print{
+  @page{size:letter;margin:13mm 12mm 14mm}
+  body{background:#fff;font-size:9.8pt;line-height:1.38}
+  .wrap{max-width:none;padding:0}
+  .masthead{padding-top:0}
+  /* the live canvases cannot print; fall back to the SVG figures everywhere */
+  .fig3d,.fig3d.is-live,.mast-3d,.d3-controls{display:none!important}
+  .diagram.has-live .dgm-svg{display:block}
+  .diagram.has-live::after{content:none}
+  .mast-stage{display:block;min-height:0}
+  .mast-type{text-align:left}
+  .mast-note{position:static;margin-top:8px}
+  .mast-title{font-size:34pt;letter-spacing:-.04em}
+  .mast-foot{grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+  .lede{font-size:10.4pt}
+  .howto{background:#F7E3F2!important;-webkit-print-color-adjust:exact;
+    print-color-adjust:exact;font-size:8.6pt}
+  .contents{margin-top:26px;break-after:page}
+  .chapters{margin-top:0}
+  .chapter{break-inside:avoid;break-before:page;margin-bottom:0;padding-top:0;
+    border-top:none}
+  .chapter:first-of-type{break-before:auto}
+  .diagram{padding:10pt 12pt;margin-bottom:14pt;break-inside:avoid}
+  .chapter-head{margin-bottom:14px;padding-bottom:10px;
+    border-bottom:2px solid var(--ink)}
+  .chapter-num{font-size:34pt}
+  .chapter-title{font-size:21pt}
+  .chapter-body{grid-template-columns:1fr 1fr 172px;gap:18px}
+  /* the narrow-viewport rules above also match the print page width, so the
+     sidebar has to be put back into its own column explicitly */
+  .side{grid-column:3;grid-template-columns:1fr}
+  .blurb{margin-bottom:12px}
+  .chapter-family{font-size:7pt}
+  .col-head{font-size:7.4pt;padding-bottom:5px;margin-bottom:8px}
+  .side{gap:8px}
+  .diagram{padding:5px}
+  .points{gap:6px;margin-top:12px}
+  .chapter-num{font-size:28pt}
+  .chapter-title{font-size:18pt}
+  .blurb{font-size:9.8pt}
+  .points li{font-size:8.8pt;line-height:1.4}
+  .tt{font-size:9pt} .tc{font-size:8.2pt}
+  .topic-link{padding:3pt 0;grid-template-columns:4rem 1fr 2.1rem}
+  .diagram,.still img,.resources{break-inside:avoid}
+  .still figcaption{font-size:7.4pt}
+  .resources a{font-size:8.4pt}
+  .closing{break-before:page;margin-bottom:0}
+  a{text-decoration:none}
+  .toc-row a:hover,.topic-link:hover{background:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="mast-stage">
+      <div class="fig3d mast-3d" data-fig="hero" aria-hidden="true"></div>
+      <div class="mast-type">
+        <p class="eyebrow">AVC 185 &middot; Fall 2026<br>GCC Digital Media Arts</p>
+        <h1 class="mast-title"><span>3D</span><span>Modeling</span><span class="thin">&amp; Animation</span></h1>
+      </div>
+      <p class="mast-note">A cage, and the surface it defines.<br>
+        <span>Drag it.</span></p>
+    </div>
+
+    <div class="mast-sub">
+      <p><b>30</b> lectures</p>
+      <p><b>~64</b> hours</p>
+      <p><b>14</b> subjects</p>
+      <p><b>83</b> places to start</p>
+    </div>
+
+    <div class="mast-foot">
+      <p class="lede">The whole semester, reorganised by <strong>subject</strong> instead of
+      by week. Each subject gets what it is, what to remember, a figure you can take apart,
+      and a short list of moments worth rewatching.</p>
+
+      <p class="howto">Every timecode opens the lecture at that exact second. Four figures are
+      live 3D &mdash; drag to orbit, pull the sliders. On paper they print as diagrams and the
+      links go dead, so search the same material at
+      <a href="https://caseyfarina.github.io/classLectureSearch/">caseyfarina.github.io/classLectureSearch</a>.</p>
+    </div>
+  </header>
+
+  <nav class="contents" aria-label="Contents">
+    <p class="sec-label">Contents</p>
+    <ol class="toc"><li class="toc-family" style="--fam:#D904A0"><span class="swatch"></span>Making the form</li>
+<li class="toc-row" style="--fam:#D904A0"><a href="#ch01"><span class="toc-num">01</span><span class="toc-title">Navigating 3D Space</span><span class="toc-kicker">Foundations</span></a></li>
+<li class="toc-row" style="--fam:#D904A0"><a href="#ch02"><span class="toc-num">02</span><span class="toc-title">Geometry and Topology</span><span class="toc-kicker">How a mesh is built</span></a></li>
+<li class="toc-row" style="--fam:#D904A0"><a href="#ch03"><span class="toc-num">03</span><span class="toc-title">Modifiers and Procedural Modeling</span><span class="toc-kicker">Build once, change forever</span></a></li>
+<li class="toc-row" style="--fam:#D904A0"><a href="#ch04"><span class="toc-num">04</span><span class="toc-title">Subdivision Surface Modeling</span><span class="toc-kicker">Smooth forms from simple cages</span></a></li>
+<li class="toc-row" style="--fam:#D904A0"><a href="#ch05"><span class="toc-num">05</span><span class="toc-title">Hard Surface Modeling</span><span class="toc-kicker">Bevels, booleans, and greebles</span></a></li>
+<li class="toc-row" style="--fam:#D904A0"><a href="#ch06"><span class="toc-num">06</span><span class="toc-title">Sculpting and Retopology</span><span class="toc-kicker">Organic form, then clean geometry</span></a></li>
+<li class="toc-family" style="--fam:#7A46C9"><span class="swatch"></span>Making the surface</li>
+<li class="toc-row" style="--fam:#7A46C9"><a href="#ch07"><span class="toc-num">07</span><span class="toc-title">UV Unwrapping</span><span class="toc-kicker">Flattening 3D onto a 2D image</span></a></li>
+<li class="toc-row" style="--fam:#7A46C9"><a href="#ch08"><span class="toc-num">08</span><span class="toc-title">Materials and Shader Networks</span><span class="toc-kicker">Describing a surface with data</span></a></li>
+<li class="toc-row" style="--fam:#7A46C9"><a href="#ch09"><span class="toc-num">09</span><span class="toc-title">Texturing in Substance Painter</span><span class="toc-kicker">Painting on the model</span></a></li>
+<li class="toc-family" style="--fam:#1E7FC2"><span class="swatch"></span>Making the image</li>
+<li class="toc-row" style="--fam:#1E7FC2"><a href="#ch10"><span class="toc-num">10</span><span class="toc-title">Lighting, Rendering, and Compositing</span><span class="toc-kicker">Light makes form readable</span></a></li>
+<li class="toc-row" style="--fam:#1E7FC2"><a href="#ch11"><span class="toc-num">11</span><span class="toc-title">Animation, Camera, and Cinematography</span><span class="toc-kicker">Putting it in motion</span></a></li>
+<li class="toc-row" style="--fam:#1E7FC2"><a href="#ch12"><span class="toc-num">12</span><span class="toc-title">3D Printing and Digital Fabrication</span><span class="toc-kicker">From mesh to physical object</span></a></li>
+<li class="toc-row" style="--fam:#1E7FC2"><a href="#ch13"><span class="toc-num">13</span><span class="toc-title">VR, 360, and Publishing</span><span class="toc-kicker">Getting it off your hard drive</span></a></li>
+<li class="toc-row" style="--fam:#1E7FC2"><a href="#ch14"><span class="toc-num">14</span><span class="toc-title">Studio Practice</span><span class="toc-kicker">How the work gets better</span></a></li></ol>
+  </nav>
+
+  <main class="chapters">
+<article class="chapter" id="ch01"
+         style="--fam:#D904A0;--fam-tint:#F7E3F2">
+  <header class="chapter-head">
+    <div class="chapter-num">01</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Foundations</p>
+      <h2 class="chapter-title">Navigating 3D Space</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the form</p>
+  </header>
+
+  <p class="blurb">Everything later assumes you can put a thing exactly where you want it. This is the grammar: axes, transforms, constraints, and units.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="axes" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="Reference card: the axis gizmo and its colours, the transform shortcut grid, numpad view keys, and global versus local orientation"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">THE GIZMO</text>
+<rect x="0" y="20" width="180" height="150" class="panel"/>
+<g transform="translate(90,100)">
+ <line x1="0" y1="0" x2="0" y2="-52" stroke="#4B7BE2" stroke-width="2.6"/>
+ <line x1="0" y1="0" x2="-48" y2="25" stroke="#E2504B" stroke-width="2.6"/>
+ <line x1="0" y1="0" x2="50" y2="26" stroke="#7BB661" stroke-width="2.6"/>
+ <circle cx="0" cy="0" r="3.6" fill="#141018"/>
+ <text x="5" y="-54" class="t" fill="#4B7BE2">Z up</text>
+ <text x="-74" y="30" class="t" fill="#E2504B">X</text>
+ <text x="56" y="32" class="t" fill="#7BB661">Y</text>
+</g>
+<text x="12" y="162" class="l">axis direction varies by program</text>
+
+<text x="200" y="12" class="hd">TRANSFORM = KEY + AXIS</text>
+<rect x="200" y="20" width="240" height="150" class="panel"/>
+<g>
+ <text x="214" y="42" class="k">G</text><text x="238" y="42" class="t">grab / move</text>
+ <text x="214" y="62" class="k">R</text><text x="238" y="62" class="t">rotate</text>
+ <text x="214" y="82" class="k">S</text><text x="238" y="82" class="t">scale</text>
+ <line x1="214" y1="92" x2="426" y2="92" class="d"/>
+ <text x="214" y="110" class="l">then</text>
+ <text x="248" y="110" class="k">X Y Z</text><text x="292" y="110" class="t">lock to one axis</text>
+ <text x="214" y="130" class="l">hold</text>
+ <text x="248" y="130" class="k">CTRL</text><text x="292" y="130" class="t">snap to increments</text>
+ <text x="214" y="150" class="l">hold</text>
+ <text x="248" y="150" class="k">SHIFT</text><text x="292" y="150" class="t">fine adjustment</text>
+</g>
+
+<text x="460" y="12" class="hd">NUMPAD VIEWS</text>
+<rect x="460" y="20" width="180" height="150" class="panel"/>
+<g>
+ <text x="476" y="46" class="k">1</text><text x="500" y="46" class="t">front</text>
+ <text x="476" y="68" class="k">3</text><text x="500" y="68" class="t">right</text>
+ <text x="476" y="90" class="k">7</text><text x="500" y="90" class="t">top</text>
+ <text x="476" y="112" class="k">9</text><text x="500" y="112" class="t">flip view</text>
+ <text x="476" y="140" class="l">orthographic =</text>
+ <text x="476" y="156" class="l">no perspective skew</text>
+</g>
+
+<text x="0" y="206" class="hd">GLOBAL vs LOCAL ORIENTATION &#8212; the same object, two answers to "which way is up"</text>
+<rect x="0" y="214" width="310" height="132" class="panel"/>
+<g transform="translate(120,286)">
+ <g transform="rotate(-28)"><rect x="-38" y="-26" width="76" height="52" class="sf"/></g>
+ <line x1="0" y1="0" x2="0" y2="-44" class="s" marker-end="url(#ar)"/>
+ <line x1="0" y1="0" x2="44" y2="0" class="s" marker-end="url(#ar)"/>
+ <text x="-28" y="-50" class="l">GLOBAL &#8212; world axes</text>
+</g>
+<text x="12" y="336" class="l">moves along the world grid</text>
+
+<rect x="330" y="214" width="310" height="132" class="panel"/>
+<g transform="translate(450,286)">
+ <g transform="rotate(-28)">
+  <rect x="-38" y="-26" width="76" height="52" class="mf"/>
+  <line x1="0" y1="0" x2="0" y2="-44" class="m" marker-end="url(#arm)"/>
+  <line x1="0" y1="0" x2="44" y2="0" class="m" marker-end="url(#arm)"/>
+ </g>
+ <text x="-26" y="-50" class="l">LOCAL &#8212; object axes</text>
+</g>
+<text x="342" y="336" class="l">moves along the object's own tilt</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Blender&#x27;s color-axis convention is blue=Z, red=X, green=Y, but axis direction varies between programs</li><li>Working with a 2D mouse and 2D screen to manipulate 3D space creates inherent imprecision, so manipulate one dimension at a time</li><li>Key shortcuts: G (grab/move), R (rotate), S (scale), combined with X/Y/Z to constrain axes, Control to snap, and Shift for fine adjustments</li><li>Object mode manipulates whole objects while Edit mode (Tab) allows direct manipulation of points, edges, and faces—the atomic building blocks of 3D topology</li><li>Numpad keys (1, 3, 7, 9) control orthographic camera views, useful for precise 2D-style manipulation within 3D space</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=i78v7mKEu7A&amp;t=3900s" target="_blank" rel="noopener"><span class="tc">1:05:00</span><span class="tt">3D Space, Axes, and Colors</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=i78v7mKEu7A&amp;t=4523s" target="_blank" rel="noopener"><span class="tc">1:15:23</span><span class="tt">Move, Rotate, Scale Fundamentals</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=i78v7mKEu7A&amp;t=5009s" target="_blank" rel="noopener"><span class="tc">1:23:29</span><span class="tt">Snapping and Precision Modifiers</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=i78v7mKEu7A&amp;t=5404s" target="_blank" rel="noopener"><span class="tc">1:30:04</span><span class="tt">Metric Units and Measurements</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=i78v7mKEu7A&amp;t=7484s" target="_blank" rel="noopener"><span class="tc">2:04:44</span><span class="tt">Global vs Local Orientation</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=8tzHUQjRtEQ&amp;t=4684s" target="_blank" rel="noopener"><span class="tc">1:18:04</span><span class="tt">Saving, Versioning, and Autosave</span><span class="wk">W01</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch01.jpg" alt="Lecture still: 3D Space, Axes, and Colors" loading="lazy"><figcaption>3D Space, Axes, and Colors <span>&middot; week 1</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://www.blender.org/download/" target="_blank" rel="noopener">Download Blender</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch02"
+         style="--fam:#D904A0;--fam-tint:#F7E3F2">
+  <header class="chapter-head">
+    <div class="chapter-num">02</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">How a mesh is built</p>
+      <h2 class="chapter-title">Geometry and Topology</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the form</p>
+  </header>
+
+  <p class="blurb">Points, edges, and faces are the atoms. Topology is how you arrange them so a model bends, subdivides, shades, and unwraps without fighting you.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="topology" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="Four panels: quad versus triangle versus n-gon, why one face cannot bend, loop cut versus full subdivision, and face normal direction"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">1 &#183; THE THREE FACE TYPES</text>
+<rect x="0" y="20" width="310" height="140" class="panel"/>
+<rect x="26" y="44" width="62" height="62" class="mf"/>
+<g class="v"><circle cx="26" cy="44" r="2.8"/><circle cx="88" cy="44" r="2.8"/>
+<circle cx="26" cy="106" r="2.8"/><circle cx="88" cy="106" r="2.8"/></g>
+<text x="34" y="126" class="t">quad</text><text x="16" y="142" class="l">deforms, subdivides</text>
+<path d="M126 106 L157 46 L188 106 Z" class="sf"/>
+<text x="140" y="126" class="t">tri</text><text x="124" y="142" class="l">always planar</text>
+<path d="M222 106 L218 62 L252 42 L288 64 L282 106 Z" class="sf"/>
+<text x="232" y="126" class="t">n-gon</text><text x="214" y="142" class="l">shades badly</text>
+
+<text x="330" y="12" class="hd">2 &#183; A SINGLE FACE CANNOT BEND</text>
+<rect x="330" y="20" width="310" height="140" class="panel"/>
+<rect x="356" y="48" width="70" height="56" class="sf"/>
+<text x="360" y="122" class="l">1 face &#8212; flat only</text>
+<text x="440" y="80" class="l">subdivide</text>
+<line x1="436" y1="88" x2="470" y2="88" class="s" marker-end="url(#ar)"/>
+<path d="M486 104 Q504 56 540 50 Q578 50 604 70" class="mf" fill="none" stroke-width="2"/>
+<g class="d"><path d="M496 92 Q520 62 548 56 M506 100 L504 86 M540 52 L542 66 M572 54 L570 68"/></g>
+<text x="486" y="122" class="l">4 faces &#8212; curvature possible</text>
+<text x="356" y="142" class="l">subdivision is exponential: 1 &#8594; 4 &#8594; 16 &#8594; 64</text>
+
+<text x="0" y="192" class="hd">3 &#183; LOOP CUT, NOT BLANKET SUBDIVIDE</text>
+<rect x="0" y="200" width="310" height="150" class="panel"/>
+<rect x="26" y="224" width="96" height="78" class="sf"/>
+<g class="d"><path d="M26 250 L122 250 M26 276 L122 276 M58 224 L58 302 M90 224 L90 302"/></g>
+<text x="26" y="320" class="t">subdivide all</text>
+<text x="20" y="336" class="l">density you do not need</text>
+<rect x="186" y="224" width="96" height="78" class="mf"/>
+<line x1="186" y1="258" x2="282" y2="258" class="m"/>
+<line x1="186" y1="268" x2="282" y2="268" class="m"/>
+<text x="186" y="320" class="t">loop cut</text>
+<text x="182" y="336" class="l">density where it bends</text>
+<text x="150" y="266" class="k">CTRL R</text>
+
+<text x="330" y="192" class="hd">4 &#183; NORMALS DECIDE WHICH SIDE RENDERS</text>
+<rect x="330" y="200" width="310" height="150" class="panel"/>
+<rect x="364" y="232" width="78" height="64" class="mf"/>
+<line x1="403" y1="232" x2="403" y2="206" class="m" marker-end="url(#arm)"/>
+<text x="356" y="316" class="t">facing out</text>
+<text x="358" y="332" class="l">renders solid</text>
+<rect x="516" y="232" width="78" height="64" class="badf"/>
+<line x1="555" y1="296" x2="555" y2="322" class="bad" marker-end="url(#ar)"/>
+<text x="508" y="222" class="err">flipped &#8212; invisible</text>
+<text x="500" y="332" class="l">fix: Shift+N recalculate</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>A single face cannot bend; curvature requires additional subdivisions</li><li>Subdivision math is exponential, not linear (one face becomes four, then sixteen, etc.)</li><li>Quads are preferred over triangles and N-gons because they deform smoothly and split cleanly into triangles</li><li>Loop cuts allow targeted, efficient subdivisions instead of generic subdividing everywhere</li><li>Topology should follow the shape you&#x27;re trying to model for easier editing</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=jGS9HEpdfsI&amp;t=2712s" target="_blank" rel="noopener"><span class="tc">45:12</span><span class="tt">Points, Edges, Faces, and Quads</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=jGS9HEpdfsI&amp;t=3299s" target="_blank" rel="noopener"><span class="tc">54:59</span><span class="tt">Bending, Deforming, and Subdivision Basics</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=jGS9HEpdfsI&amp;t=4058s" target="_blank" rel="noopener"><span class="tc">1:07:38</span><span class="tt">Loop Cuts for Efficient Topology</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=wTtmRwjVJxE&amp;t=1083s" target="_blank" rel="noopener"><span class="tc">18:03</span><span class="tt">Tris, Quads, and N-Gons</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=yCL2yst1PBg&amp;t=1880s" target="_blank" rel="noopener"><span class="tc">31:20</span><span class="tt">Understanding Normals and Face Direction</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=yCL2yst1PBg&amp;t=2212s" target="_blank" rel="noopener"><span class="tc">36:52</span><span class="tt">Fixing Flipped Normals</span><span class="wk">W05</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch02.jpg" alt="Lecture still: Loop Cuts for Efficient Topology" loading="lazy"><figcaption>Loop Cuts for Efficient Topology <span>&middot; week 2</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch03"
+         style="--fam:#D904A0;--fam-tint:#F7E3F2">
+  <header class="chapter-head">
+    <div class="chapter-num">03</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Build once, change forever</p>
+      <h2 class="chapter-title">Modifiers and Procedural Modeling</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the form</p>
+  </header>
+
+  <p class="blurb">A modifier stack keeps a model editable. Arrays, scatter, curves, and nodes let you describe a form as a recipe instead of placing every piece by hand.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="array" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="The modifier stack as a pipeline, a demonstration that modifier order changes the result, and the apply-scale warning"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">THE STACK IS A PIPELINE &#8212; THE MESH NEVER CHANGES</text>
+<rect x="0" y="20" width="640" height="118" class="panel"/>
+<rect x="20" y="50" width="62" height="58" class="sf"/>
+<text x="20" y="124" class="l">base mesh</text>
+<line x1="88" y1="79" x2="112" y2="79" class="s" marker-end="url(#ar)"/>
+<rect x="118" y="56" width="92" height="46" rx="3" class="mf"/>
+<text x="130" y="76" class="t">ARRAY</text><text x="130" y="92" class="l">count 5</text>
+<line x1="216" y1="79" x2="240" y2="79" class="s" marker-end="url(#ar)"/>
+<rect x="246" y="56" width="92" height="46" rx="3" class="mf"/>
+<text x="258" y="76" class="t">CURVE</text><text x="258" y="92" class="l">bend along</text>
+<line x1="344" y1="79" x2="368" y2="79" class="s" marker-end="url(#ar)"/>
+<rect x="374" y="56" width="92" height="46" rx="3" class="mf"/>
+<text x="386" y="76" class="t">SUBSURF</text><text x="386" y="92" class="l">smooth</text>
+<line x1="472" y1="79" x2="496" y2="79" class="s" marker-end="url(#ar)"/>
+<path d="M506 96 Q530 56 566 58 Q600 62 618 86" class="mf" fill="none" stroke-width="2.4"/>
+<text x="506" y="124" class="l">result &#8212; still fully editable</text>
+
+<text x="0" y="170" class="hd">ORDER MATTERS &#8212; THE SAME TWO MODIFIERS, SWAPPED</text>
+<rect x="0" y="178" width="400" height="172" class="panel"/>
+<text x="20" y="202" class="l">SOLIDIFY &#8594; SUBSURF</text>
+<rect x="20" y="212" width="150" height="56" class="mf"/>
+<path d="M28 290 Q34 274 52 272 L138 272 Q158 274 162 290 Q160 312 138 314 L52 314 Q30 312 28 290 Z" class="mf"/>
+<text x="20" y="334" class="l">thickness kept &#8212; rounded, solid</text>
+<text x="212" y="202" class="l">SUBSURF &#8594; SOLIDIFY</text>
+<rect x="212" y="212" width="150" height="56" class="sf"/>
+<path d="M220 292 Q250 268 286 272 Q330 276 354 296" class="bad"/>
+<path d="M220 302 Q250 280 286 284 Q330 288 354 306" class="bad"/>
+<text x="212" y="334" class="err">shell follows a smoothed cage</text>
+
+<text x="420" y="170" class="hd">BEFORE ANY MODIFIER</text>
+<rect x="420" y="178" width="220" height="172" class="panel"/>
+<text x="438" y="206" class="t">Apply scale</text>
+<text x="438" y="226" class="k">CTRL A</text>
+<text x="438" y="252" class="l">scale must read</text>
+<text x="438" y="268" class="l">1.0, 1.0, 1.0</text>
+<rect x="438" y="282" width="184" height="30" class="badf"/>
+<text x="448" y="302" class="err">otherwise bevels and arrays</text>
+<text x="448" y="332" class="l">come out distorted</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Objects can be procedural (formula-driven) or editable (raw points/edges/faces), and the switch is one-way</li><li>Modifier order matters because modifiers apply mathematical operations sequentially</li><li>Applying scale (Ctrl+A) sets the current size as the new relative standard, which is critical before using modifiers</li><li>Scatter on Surface modifiers are placed on the surface object, not the object being scattered</li><li>Weight painting stores extra per-vertex data (like density maps) that can control procedural effects such as tree or rock placement</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=8tzHUQjRtEQ&amp;t=3669s" target="_blank" rel="noopener"><span class="tc">1:01:09</span><span class="tt">Procedural vs Editable Geometry</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=8tzHUQjRtEQ&amp;t=4260s" target="_blank" rel="noopener"><span class="tc">1:11:00</span><span class="tt">Array Modifier Fundamentals</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=8tzHUQjRtEQ&amp;t=5719s" target="_blank" rel="noopener"><span class="tc">1:35:19</span><span class="tt">Advanced Array and Randomization</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=jGS9HEpdfsI&amp;t=5416s" target="_blank" rel="noopener"><span class="tc">1:30:16</span><span class="tt">Scatter on Surface Modifier</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=uC3cWrpsH_U&amp;t=6914s" target="_blank" rel="noopener"><span class="tc">1:55:14</span><span class="tt">Introduction to Curve Objects</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=dO9LLqMFArc&amp;t=5644s" target="_blank" rel="noopener"><span class="tc">1:34:04</span><span class="tt">Building Procedural Roof Shingles</span><span class="wk">W03</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch03.jpg" alt="Lecture still: Array Modifier Fundamentals" loading="lazy"><figcaption>Array Modifier Fundamentals <span>&middot; week 1</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://extensions.blender.org/add-ons/noise-nodes/" target="_blank" rel="noopener">Noise Nodes add-on</a></li><li><a href="https://www.blender.org/download/demo-files/" target="_blank" rel="noopener">Blender demo files</a></li><li><a href="https://nickyblender.artstation.com/" target="_blank" rel="noopener">Nicky Blender (ArtStation)</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch04"
+         style="--fam:#D904A0;--fam-tint:#F7E3F2">
+  <header class="chapter-head">
+    <div class="chapter-num">04</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Smooth forms from simple cages</p>
+      <h2 class="chapter-title">Subdivision Surface Modeling</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the form</p>
+  </header>
+
+  <p class="blurb">Sub-D turns a low-poly cage into a smooth surface. The craft is controlling where it stays sharp: support loops, creasing, and clean quads.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="subdivision" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="How subdivision rounds a cage, how support loops and creases hold an edge sharp, and why cylinders and cones subdivide badly"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">CONTROLLING WHERE IT STAYS SHARP</text>
+<rect x="0" y="20" width="640" height="162" class="panel"/>
+<rect x="28" y="50" width="86" height="76" class="sf"/>
+<text x="28" y="146" class="t">bare cage</text>
+<text x="28" y="162" class="l">cube + subsurf</text>
+<line x1="124" y1="88" x2="150" y2="88" class="s" marker-end="url(#ar)"/>
+<circle cx="200" cy="88" r="40" class="mf"/>
+<text x="166" y="146" class="t">&#8594; a blob</text>
+<text x="160" y="162" class="l">every edge rounds</text>
+
+<rect x="286" y="50" width="86" height="76" class="sf"/>
+<line x1="296" y1="50" x2="296" y2="126" class="m"/>
+<line x1="362" y1="50" x2="362" y2="126" class="m"/>
+<text x="286" y="146" class="t">support loops</text>
+<text x="284" y="162" class="l">two loops near the edge</text>
+<line x1="382" y1="88" x2="408" y2="88" class="s" marker-end="url(#ar)"/>
+<path d="M430 126 L430 70 Q430 52 450 50 L500 50 Q520 52 520 70 L520 126 Q476 140 430 126 Z" class="mf"/>
+<text x="430" y="146" class="t">&#8594; rounded, still square</text>
+<text x="548" y="78" class="l">or crease</text>
+<text x="548" y="94" class="k">SHIFT E</text>
+<text x="548" y="112" class="l">no extra</text>
+<text x="548" y="126" class="l">topology</text>
+
+<text x="0" y="214" class="hd">THE MATH</text>
+<rect x="0" y="222" width="200" height="128" class="panel"/>
+<rect x="30" y="246" width="44" height="44" class="sf"/>
+<text x="30" y="306" class="l">1 face</text>
+<line x1="82" y1="268" x2="100" y2="268" class="s" marker-end="url(#ar)"/>
+<rect x="110" y="246" width="44" height="44" class="mf"/>
+<path d="M132 246 L132 290 M110 268 L154 268" class="m"/>
+<text x="110" y="306" class="l">4 faces</text>
+<text x="30" y="332" class="l">each level &#215;4 &#8212; 1, 4, 16, 64</text>
+
+<text x="220" y="214" class="hd">WHAT SUBDIVIDES BADLY</text>
+<rect x="220" y="222" width="420" height="128" class="panel"/>
+<ellipse cx="292" cy="256" rx="40" ry="12" class="badf"/>
+<path d="M252 256 L252 300 Q292 314 332 300 L332 256" class="badf"/>
+<g class="d"><path d="M292 244 L270 256 M292 244 L314 256 M292 244 L292 268"/></g>
+<text x="248" y="330" class="err">cylinder cap &#8212; n-gon</text>
+<text x="244" y="344" class="l">fix: Grid Fill</text>
+<path d="M418 302 L452 240 L486 302 Z" class="badf"/>
+<g class="d"><path d="M452 240 L440 302 M452 240 L464 302"/></g>
+<text x="408" y="330" class="err">cone tip &#8212; tri fan</text>
+<text x="414" y="344" class="l">poor sub-D candidate</text>
+<text x="520" y="256" class="l">sub-D wants</text>
+<text x="520" y="272" class="l">even quads.</text>
+<text x="520" y="292" class="l">Tris and n-gons</text>
+<text x="520" y="308" class="l">pinch and</text>
+<text x="520" y="324" class="l">shade wrong.</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Subdivision surface modeling smooths simple low-poly meshes using the Catmull-Clark algorithm</li><li>Controlling edges (via loop cuts, insets, and extrudes) let you selectively sharpen areas of an otherwise smooth mesh</li><li>Subdivision surface modeling works best with quad topology; triangles and n-gons cause shading problems</li><li>Level of detail (smoothness) should match how much space an object takes up in the camera frame, not its absolute size</li><li>Cones are poor candidates for subdivision surface modeling due to triangle and n-gon topology</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=60SvDoCumJw&amp;t=3481s" target="_blank" rel="noopener"><span class="tc">58:01</span><span class="tt">Subdivision Surface Modeling Basics</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=yCL2yst1PBg&amp;t=363s" target="_blank" rel="noopener"><span class="tc">6:03</span><span class="tt">Subsurface vs Hard Surface Modeling</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=yCL2yst1PBg&amp;t=649s" target="_blank" rel="noopener"><span class="tc">10:49</span><span class="tt">Why Rounded Edges Matter</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=60SvDoCumJw&amp;t=6242s" target="_blank" rel="noopener"><span class="tc">1:44:02</span><span class="tt">Controlling Edges for Mug Shape</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=AmrKVgXUbHQ&amp;t=383s" target="_blank" rel="noopener"><span class="tc">6:23</span><span class="tt">Cylinder Subdivision Issues</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=_f7XgYEmsFQ&amp;t=1244s" target="_blank" rel="noopener"><span class="tc">20:44</span><span class="tt">Grid Fill for Subdivision Surfaces</span><span class="wk">W13</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch04.jpg" alt="Lecture still: Controlling Edges for Mug Shape" loading="lazy"><figcaption>Controlling Edges for Mug Shape <span>&middot; week 4</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch05"
+         style="--fam:#D904A0;--fam-tint:#F7E3F2">
+  <header class="chapter-head">
+    <div class="chapter-num">05</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Bevels, booleans, and greebles</p>
+      <h2 class="chapter-title">Hard Surface Modeling</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the form</p>
+  </header>
+
+  <p class="blurb">Manufactured objects read as real because of rounded edges and dense, purposeful detail. Bevels catch light, booleans cut shapes, kit bashing fills a hull.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="bevel" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="Why bevelled edges catch light, how boolean difference works, the bevel clamp failure, and the three levels of greeble detail"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">1 &#183; REAL EDGES ARE NEVER PERFECTLY SHARP</text>
+<rect x="0" y="20" width="310" height="150" class="panel"/>
+<path d="M40 140 L40 56 L140 56" class="s"/>
+<text x="34" y="160" class="l">sharp &#8212; no highlight</text>
+<path d="M186 140 L186 76 Q186 56 206 56 L288 56" class="s"/>
+<path d="M186 76 Q186 56 206 56" class="m"/>
+<circle cx="194" cy="66" r="9" fill="var(--fam,#D904A0)" opacity=".25"/>
+<g class="d"><path d="M164 34 L190 60 M186 32 L198 54 M210 34 L204 54"/></g>
+<text x="152" y="28" class="l">light</text>
+<text x="180" y="160" class="l">bevel &#8212; catches a highlight</text>
+
+<text x="330" y="12" class="hd">2 &#183; BOOLEAN DIFFERENCE</text>
+<rect x="330" y="20" width="310" height="150" class="panel"/>
+<rect x="356" y="58" width="72" height="66" class="mf"/>
+<text x="356" y="144" class="l">target</text>
+<text x="440" y="96" class="t">&#8722;</text>
+<circle cx="490" cy="91" r="30" class="sf" stroke-dasharray="4 3"/>
+<text x="462" y="144" class="l">cutter</text>
+<text x="534" y="96" class="t">=</text>
+<path d="M556 58 L628 58 L628 124 L556 124 Z M592 70 A22 22 0 0 0 592 112" class="mf" fill-rule="evenodd"/>
+<text x="556" y="144" class="l">result</text>
+<text x="356" y="162" class="l">works best on flat faces, away from existing edges</text>
+
+<text x="0" y="202" class="hd">3 &#183; BEVEL CLAMP OVERLAP</text>
+<rect x="0" y="210" width="240" height="140" class="panel"/>
+<path d="M30 320 L30 244 L110 244" class="s"/>
+<path d="M30 268 Q30 244 54 244" class="m"/>
+<text x="26" y="340" class="l">clamped &#8212; safe</text>
+<path d="M150 320 L150 244 L214 244" class="s"/>
+<path d="M150 310 Q150 244 212 244" class="bad"/>
+<path d="M156 300 L206 252" class="bad"/>
+<text x="146" y="340" class="err">overlaps itself</text>
+
+<text x="260" y="202" class="hd">4 &#183; GREEBLES = THREE LEVELS OF DETAIL</text>
+<rect x="260" y="210" width="380" height="140" class="panel"/>
+<path d="M292 300 L292 250 Q292 238 330 234 L420 234 Q452 240 452 264 L452 300 Q372 316 292 300 Z" class="mf"/>
+<text x="286" y="330" class="t">1 &#183; big form</text>
+<text x="286" y="344" class="l">the silhouette</text>
+<g class="sf"><rect x="476" y="246" width="26" height="20"/><rect x="506" y="246" width="18" height="20"/>
+<rect x="476" y="270" width="48" height="14"/></g>
+<text x="470" y="330" class="t">2 &#183; greebles</text>
+<text x="470" y="344" class="l">modelled</text>
+<g class="v"><circle cx="556" cy="250" r="2.4"/><circle cx="566" cy="250" r="2.4"/>
+<circle cx="576" cy="250" r="2.4"/><circle cx="556" cy="262" r="2.4"/>
+<circle cx="566" cy="262" r="2.4"/><circle cx="576" cy="262" r="2.4"/></g>
+<text x="548" y="330" class="t">3 &#183; rivets</text>
+<text x="540" y="344" class="l">texture only</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Hard surface modeling uses the bevel modifier/tool for static mechanical shapes that don&#x27;t deform well</li><li>Rounded edges are essential in CG because real-world edges always catch light via specular highlights</li><li>The bevel modifier&#x27;s clamp overlap setting prevents destructive over-beveling near close edges</li><li>Boolean operations (Bool Tool) subtract or add shapes, working best on planar faces and away from edges</li><li>Kit bashing is the practice of assembling models from parts of other kits or models, originating from practical effects in films like Star Wars</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=yCL2yst1PBg&amp;t=2950s" target="_blank" rel="noopener"><span class="tc">49:10</span><span class="tt">Bevel Tool for Rounded Features</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=yCL2yst1PBg&amp;t=3480s" target="_blank" rel="noopener"><span class="tc">58:00</span><span class="tt">Bevel Clamp Overlap Explained</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=yCL2yst1PBg&amp;t=3768s" target="_blank" rel="noopener"><span class="tc">1:02:48</span><span class="tt">Introduction to Boolean Modeling</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=5YsJsOgPqbM&amp;t=334s" target="_blank" rel="noopener"><span class="tc">5:34</span><span class="tt">Kit Bashing and Greebling Explained</span><span class="wk">W11</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=5YsJsOgPqbM&amp;t=1020s" target="_blank" rel="noopener"><span class="tc">17:00</span><span class="tt">Analyzing Spaceship Models on SketchFab</span><span class="wk">W11</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=MFMzHDazDzA&amp;t=1400s" target="_blank" rel="noopener"><span class="tc">23:20</span><span class="tt">Building Fan-Shaped Gribbles</span><span class="wk">W14</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch05.jpg" alt="Lecture still: Blocking Out Hard Surface Ship" loading="lazy"><figcaption>Blocking Out Hard Surface Ship <span>&middot; week 13</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://sketchfab.com/" target="_blank" rel="noopener">Sketchfab — reference models</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch06"
+         style="--fam:#D904A0;--fam-tint:#F7E3F2">
+  <header class="chapter-head">
+    <div class="chapter-num">06</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Organic form, then clean geometry</p>
+      <h2 class="chapter-title">Sculpting and Retopology</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the form</p>
+  </header>
+
+  <p class="blurb">Sculpt to find the shape, retopologize to make it usable. This pipeline is how organic detail survives into a model you can texture and animate.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="retopo" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="The five stage sculpt to game-ready pipeline: block out, sculpt, remesh, retopologise, bake"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">SCULPT HIGH, SHIP LOW &#8212; THE DETAIL MOVES INTO A MAP</text>
+<rect x="0" y="20" width="640" height="190" class="panel"/>
+
+<path d="M28 150 L28 76 L92 62 L120 80 L120 150 Z" class="sf"/>
+<text x="28" y="176" class="t">1 &#183; block out</text>
+<text x="24" y="192" class="l">big shapes only</text>
+<line x1="130" y1="110" x2="152" y2="110" class="s" marker-end="url(#ar)"/>
+
+<path d="M166 152 Q158 84 204 66 Q254 76 250 146 Q208 170 166 152 Z" class="sf"/>
+<g class="d"><path d="M172 120 L244 126 M186 70 L198 164 M224 70 L218 162 M168 140 L250 104"/></g>
+<text x="166" y="176" class="t">2 &#183; sculpt</text>
+<text x="162" y="192" class="l">millions of tris</text>
+<text x="166" y="54" class="k">CTRL R remesh</text>
+<line x1="262" y1="110" x2="284" y2="110" class="s" marker-end="url(#ar)"/>
+
+<path d="M298 152 Q290 84 336 66 Q386 76 382 146 Q340 170 298 152 Z" class="mf"/>
+<g class="m" opacity=".8"><path d="M296 112 Q340 100 384 112 M304 134 Q340 124 378 134
+ M318 68 Q314 112 320 160 M356 68 Q352 112 358 158"/></g>
+<text x="298" y="176" class="t">3 &#183; retopologise</text>
+<text x="294" y="192" class="l">QuadriFlow</text>
+<line x1="394" y1="110" x2="416" y2="110" class="s" marker-end="url(#ar)"/>
+
+<rect x="430" y="74" width="74" height="74" class="mf"/>
+<path d="M430 111 L504 111 M467 74 L467 148" class="m" opacity=".55"/>
+<text x="430" y="176" class="t">4 &#183; bake</text>
+<text x="426" y="192" class="l">normal + AO</text>
+<line x1="514" y1="110" x2="536" y2="110" class="s" marker-end="url(#ar)"/>
+
+<path d="M550 150 Q542 86 588 70 Q632 80 628 144 Q590 166 550 150 Z" class="mf"/>
+<text x="550" y="176" class="t">5 &#183; low poly</text>
+<text x="546" y="192" class="l">reads as high poly</text>
+
+<text x="0" y="242" class="hd">WHY IT WORKS</text>
+<rect x="0" y="250" width="310" height="100" class="panel"/>
+<text x="20" y="276" class="t">The silhouette must match.</text>
+<text x="20" y="296" class="l">The bake only transfers surface</text>
+<text x="20" y="312" class="l">detail &#8212; it cannot invent an</text>
+<text x="20" y="328" class="l">outline the low poly does not have.</text>
+
+<text x="330" y="242" class="hd">ONLY THE LOW POLY IS UNWRAPPED</text>
+<rect x="330" y="250" width="310" height="100" class="panel"/>
+<text x="350" y="276" class="t">High poly never needs UVs.</text>
+<text x="350" y="296" class="l">Clean, packed UVs on the low poly</text>
+<text x="350" y="312" class="l">are a precondition of a good bake &#8212;</text>
+<text x="350" y="328" class="l">overlapping islands bake garbage.</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Sculpting requires sufficient topology density (set via remesh/Ctrl+R) and symmetry settings for clean results</li><li>QuadriFlow remeshing converts a dense sculpt into a clean, quad-based, UV-unwrappable low-poly mesh</li><li>Merge vertices by distance is a key cleanup step, especially after mirroring or remeshing</li><li>Remeshing (Ctrl+R) is necessary after major sculpt changes to redistribute topology evenly for further detail work</li><li>Substance Modeler uses Signed Distance Fields (SDF) allowing loose, non-destructive Boolean combination of shapes without worrying about polygon topology</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=MAO2Ju30MNk&amp;t=4078s" target="_blank" rel="noopener"><span class="tc">1:07:58</span><span class="tt">Sculpting a Base Mesh Head</span><span class="wk">W07</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=2DE_1-hR4tI&amp;t=4094s" target="_blank" rel="noopener"><span class="tc">1:08:14</span><span class="tt">Remeshing with QuadriFlow</span><span class="wk">W13</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=2DE_1-hR4tI&amp;t=4984s" target="_blank" rel="noopener"><span class="tc">1:23:04</span><span class="tt">Creating a Clean Low-Poly Mesh</span><span class="wk">W13</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=l-y3iqjcvos&amp;t=4968s" target="_blank" rel="noopener"><span class="tc">1:22:48</span><span class="tt">Fixing Sculpt Topology with Remesh</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=MAO2Ju30MNk&amp;t=7556s" target="_blank" rel="noopener"><span class="tc">2:05:56</span><span class="tt">Exporting and Retopology to Quads</span><span class="wk">W07</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=reWTkCzPMQg&amp;t=6904s" target="_blank" rel="noopener"><span class="tc">1:55:04</span><span class="tt">Intro to Substance Modeler</span><span class="wk">W05</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch06.jpg" alt="Lecture still: Remeshing with QuadriFlow" loading="lazy"><figcaption>Remeshing with QuadriFlow <span>&middot; week 13</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch07"
+         style="--fam:#7A46C9;--fam-tint:#ECE6F8">
+  <header class="chapter-head">
+    <div class="chapter-num">07</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Flattening 3D onto a 2D image</p>
+      <h2 class="chapter-title">UV Unwrapping</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the surface</p>
+  </header>
+
+  <p class="blurb">A UV map tells every face which pixels belong to it. Seams, islands, texel density, and packing are the whole discipline — and the biggest source of texturing problems.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="unwrap" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="Four panels: a cube unfolding into UV islands in zero-to-one space, texel density compared, overlapping islands painting twice, and the cylinder seam"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">1 &#183; MARK SEAMS, THEN UNFOLD INTO 0&#8211;1 SPACE</text>
+<rect x="0" y="20" width="400" height="176" class="panel"/>
+<g transform="translate(26,44)">
+ <path d="M14 96 L14 44 L54 24 L94 44 L94 96 L54 116 Z" class="sf"/>
+ <path d="M14 44 L54 64 L94 44 M54 64 L54 116" class="s"/>
+ <path d="M14 44 L54 24 L94 44" class="m"/>
+ <text x="4" y="138" class="l">seams marked</text>
+ <text x="2" y="152" class="k">CTRL E</text>
+</g>
+<line x1="140" y1="112" x2="168" y2="112" class="s" marker-end="url(#ar)"/>
+<text x="130" y="100" class="k">U</text>
+<g transform="translate(186,50)">
+ <rect x="0" y="0" width="116" height="116" fill="#fff" stroke="#6B7280" stroke-width="1.2"/>
+ <g class="mf"><rect x="29" y="2" width="27" height="27"/><rect x="2" y="29" width="27" height="27"/>
+ <rect x="29" y="29" width="27" height="27"/><rect x="56" y="29" width="27" height="27"/>
+ <rect x="85" y="29" width="27" height="27"/><rect x="29" y="56" width="27" height="27"/></g>
+ <text x="-18" y="128" class="l">0,0</text><text x="96" y="-6" class="l">1,1</text>
+</g>
+<text x="318" y="86" class="l">one island</text>
+<text x="318" y="102" class="l">per connected</text>
+<text x="318" y="118" class="l">run of faces</text>
+<text x="318" y="144" class="l">pack to fill</text>
+<text x="318" y="160" class="l">the square</text>
+
+<text x="420" y="12" class="hd">2 &#183; TEXEL DENSITY</text>
+<rect x="420" y="20" width="220" height="176" class="panel"/>
+<rect x="440" y="44" width="72" height="54" class="mf"/>
+<g class="d"><path d="M458 44 L458 98 M476 44 L476 98 M494 44 L494 98
+ M440 62 L512 62 M440 80 L512 80"/></g>
+<text x="440" y="114" class="l">large island</text>
+<text x="440" y="128" class="t">fine checker</text>
+<rect x="556" y="58" width="40" height="30" class="mf"/>
+<g class="d"><path d="M576 58 L576 88 M556 73 L596 73"/></g>
+<text x="556" y="114" class="l">small</text>
+<text x="556" y="128" class="err">blurry</text>
+<text x="440" y="154" class="t">Average Island Scale</text>
+<text x="440" y="172" class="l">evens pixels per cm</text>
+<text x="440" y="188" class="l">before packing</text>
+
+<text x="0" y="228" class="hd">3 &#183; OVERLAPPING ISLANDS PAINT TWICE</text>
+<rect x="0" y="236" width="310" height="124" class="panel"/>
+<rect x="30" y="260" width="64" height="52" class="mf"/>
+<rect x="62" y="280" width="64" height="52" class="badf"/>
+<text x="26" y="350" class="err">two faces, one patch</text>
+<text x="150" y="276" class="l">paint a scratch on</text>
+<text x="150" y="292" class="l">one face and it</text>
+<text x="150" y="308" class="l">appears on the other.</text>
+<text x="150" y="330" class="l">Deliberate only for</text>
+<text x="150" y="346" class="l">repeated parts.</text>
+
+<text x="330" y="228" class="hd">4 &#183; CYLINDERS NEED A LENGTHWISE SEAM</text>
+<rect x="330" y="236" width="310" height="124" class="panel"/>
+<ellipse cx="398" cy="268" rx="30" ry="10" class="sf"/>
+<path d="M368 268 L368 322 Q398 334 428 322 L428 268" class="sf"/>
+<line x1="368" y1="268" x2="368" y2="322" class="m"/>
+<text x="356" y="350" class="l">seam down the side</text>
+<line x1="446" y1="296" x2="470" y2="296" class="s" marker-end="url(#ar)"/>
+<rect x="486" y="268" width="120" height="54" class="mf"/>
+<text x="486" y="350" class="l">unrolls flat, no stretch</text>
+<text x="486" y="258" class="l">"the toilet paper roll"</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>UV space is a normalized 2D coordinate system (0 to 1) describing where pixels map onto 3D faces</li><li>UV unwrapping is like wrapping Christmas presents or flattening a cardboard box - flat 2D paper onto 3D shapes causes distortion</li><li>A UV seam defines where geometry can separate in UV space while remaining connected in 3D space, creating UV islands</li><li>Good UV maps minimize distortion, avoid unwanted overlapping faces, and maximize pixel usage (texel density)</li><li>Overlapping UVs cause painting to appear simultaneously on multiple faces, which is usually undesirable except for repeating patterns</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=LSP-72l-tSg&amp;t=0s" target="_blank" rel="noopener"><span class="tc">0:00</span><span class="tt">Introduction to UV Unwrapping</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=LSP-72l-tSg&amp;t=56s" target="_blank" rel="noopener"><span class="tc">0:56</span><span class="tt">UV Space and Coordinate Basics</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=LSP-72l-tSg&amp;t=1925s" target="_blank" rel="noopener"><span class="tc">32:05</span><span class="tt">UV Seams and UV Islands</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=LSP-72l-tSg&amp;t=2210s" target="_blank" rel="noopener"><span class="tc">36:50</span><span class="tt">Overlapping UVs and Painting Problems</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=LSP-72l-tSg&amp;t=3966s" target="_blank" rel="noopener"><span class="tc">1:06:06</span><span class="tt">Texel Density Explained</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=LSP-72l-tSg&amp;t=4898s" target="_blank" rel="noopener"><span class="tc">1:21:38</span><span class="tt">UV Packing Concept</span><span class="wk">W08</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch07.jpg" alt="Lecture still: Unwrapping Suzanne with Live Unwrap" loading="lazy"><figcaption>Unwrapping Suzanne with Live Unwrap <span>&middot; week 8</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch08"
+         style="--fam:#7A46C9;--fam-tint:#ECE6F8">
+  <header class="chapter-head">
+    <div class="chapter-num">08</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Describing a surface with data</p>
+      <h2 class="chapter-title">Materials and Shader Networks</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the surface</p>
+  </header>
+
+  <p class="blurb">A material is a set of channels — color, roughness, normal, height — driven by images or math. Knowing which data is color and which is scalar is most of it.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="channels" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="A shader node graph showing colour space settings and the separate routing of normal maps through a Normal Map node and height maps through a Bump node"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">THE SHADER GRAPH &#8212; WHAT PLUGS INTO WHAT</text>
+<rect x="0" y="20" width="640" height="212" class="panel"/>
+
+<rect x="18" y="40" width="128" height="34" rx="3" class="sf"/>
+<text x="28" y="56" class="t">base colour</text><text x="28" y="68" class="k">sRGB</text>
+<rect x="18" y="84" width="128" height="34" rx="3" class="sf"/>
+<text x="28" y="100" class="t">roughness</text><text x="28" y="112" class="k">NON-COLOR</text>
+<rect x="18" y="128" width="128" height="34" rx="3" class="sf"/>
+<text x="28" y="144" class="t">normal map</text><text x="28" y="156" class="k">NON-COLOR</text>
+<rect x="18" y="172" width="128" height="34" rx="3" class="sf"/>
+<text x="28" y="188" class="t">height / bump</text><text x="28" y="200" class="k">NON-COLOR</text>
+
+<path d="M146 57 L300 57" class="s" marker-end="url(#ar)"/>
+<path d="M146 101 L300 101" class="s" marker-end="url(#ar)"/>
+<rect x="186" y="128" width="96" height="30" rx="3" class="mf"/>
+<text x="194" y="148" class="t">Normal Map</text>
+<path d="M146 145 L184 145" class="s" marker-end="url(#ar)"/>
+<path d="M282 145 L300 145 L300 134" class="s" marker-end="url(#ar)"/>
+<rect x="186" y="172" width="96" height="30" rx="3" class="mf"/>
+<text x="206" y="192" class="t">Bump</text>
+<path d="M146 189 L184 189" class="s" marker-end="url(#ar)"/>
+<path d="M282 189 L300 189 L300 160" class="s" marker-end="url(#ar)"/>
+
+<rect x="306" y="40" width="150" height="166" rx="3" class="mf"/>
+<text x="318" y="60" class="hd">PRINCIPLED BSDF</text>
+<text x="318" y="82" class="l">base colour</text>
+<text x="318" y="102" class="l">roughness</text>
+<text x="318" y="122" class="l">metallic</text>
+<text x="318" y="142" class="l">normal</text>
+<text x="318" y="162" class="l">transmission / IOR</text>
+<text x="318" y="190" class="l">one socket per channel</text>
+
+<path d="M456 122 L492 122" class="s" marker-end="url(#ar)"/>
+<circle cx="552" cy="122" r="48" class="mf"/>
+<path d="M520 96 Q552 82 586 102" class="m"/>
+<text x="516" y="190" class="t">shaded surface</text>
+
+<text x="0" y="262" class="hd">THE TWO RULES PEOPLE GET WRONG</text>
+<rect x="0" y="270" width="310" height="90" class="panel"/>
+<text x="20" y="294" class="t">1 &#183; Colour space is not cosmetic.</text>
+<text x="20" y="312" class="l">Scalar data (roughness, metallic,</text>
+<text x="20" y="328" class="l">height) set to sRGB is read through</text>
+<text x="20" y="344" class="l">a gamma curve &#8212; the values are wrong.</text>
+
+<rect x="330" y="270" width="310" height="90" class="panel"/>
+<text x="350" y="294" class="t">2 &#183; Never mix normal and height.</text>
+<text x="350" y="312" class="l">A normal map stores XYZ angles in RGB</text>
+<text x="350" y="328" class="l">and goes through Normal Map. A height</text>
+<text x="350" y="344" class="l">map is one channel and goes through Bump.</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Materials are composed of separate channels (color, roughness, metallic, normal, alpha) that can be driven by a single value, an image texture, or a procedural shader</li><li>Image textures require correct color space settings: sRGB for color data, Non-Color for scalar data like roughness or metallic maps</li><li>Normal maps store XYZ angle data in RGB channels to fake surface bumpiness without adding geometry, and must pass through a Normal Map node</li><li>Procedural shaders (noise, Voronoi, dent noise) generate infinitely scalable detail from code, unlike finite-resolution image textures</li><li>Color ramps and invert nodes let you remap and adjust scalar texture data without losing per-pixel detail, similar to adjustment layers in Photoshop</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=OuP0808K6gI&amp;t=120s" target="_blank" rel="noopener"><span class="tc">2:00</span><span class="tt">Introduction to Material Channels</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=OuP0808K6gI&amp;t=938s" target="_blank" rel="noopener"><span class="tc">15:38</span><span class="tt">Shaders vs Principled BSDF</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=OuP0808K6gI&amp;t=2640s" target="_blank" rel="noopener"><span class="tc">44:00</span><span class="tt">Color vs Scalar Data Conversion</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=OuP0808K6gI&amp;t=4740s" target="_blank" rel="noopener"><span class="tc">1:19:00</span><span class="tt">Color Space: sRGB vs Non-Color</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=OuP0808K6gI&amp;t=3930s" target="_blank" rel="noopener"><span class="tc">1:05:30</span><span class="tt">Understanding Normal Maps</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=OuP0808K6gI&amp;t=6835s" target="_blank" rel="noopener"><span class="tc">1:53:55</span><span class="tt">Procedural Noise Shaders Basics</span><span class="wk">W06</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch08.jpg" alt="Lecture still: Introduction to Material Channels" loading="lazy"><figcaption>Introduction to Material Channels <span>&middot; week 6</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://polyhaven.com/textures" target="_blank" rel="noopener">Poly Haven — textures</a></li><li><a href="https://www.blenderkit.com/" target="_blank" rel="noopener">BlenderKit</a></li><li><a href="https://svs.gsfc.nasa.gov/4720" target="_blank" rel="noopener">NASA Scientific Visualization Studio</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch09"
+         style="--fam:#7A46C9;--fam-tint:#ECE6F8">
+  <header class="chapter-head">
+    <div class="chapter-num">09</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Painting on the model</p>
+      <h2 class="chapter-title">Texturing in Substance Painter</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the surface</p>
+  </header>
+
+  <p class="blurb">Bake the detail, then paint it. Mesh maps drive smart materials and masks, anchor points link layers, and custom alphas stamp detail no library ships with.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="baking" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="The bake producing four mesh maps, how smart masks read those maps, and the anchor point linking two layers"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">1 &#183; THE BAKE PRODUCES MESH MAPS</text>
+<rect x="0" y="20" width="640" height="150" class="panel"/>
+<path d="M26 128 Q18 62 62 44 Q112 54 108 122 Q66 146 26 128 Z" class="sf"/>
+<g class="d"><path d="M30 96 L104 102 M44 48 L56 140 M86 46 L80 140"/></g>
+<text x="26" y="150" class="l">high poly</text>
+<rect x="128" y="62" width="60" height="52" class="sf" stroke-dasharray="4 3"/>
+<text x="124" y="150" class="l">low poly + cage</text>
+<text x="200" y="80" class="k">BAKE</text>
+<line x1="196" y1="88" x2="236" y2="88" class="s" marker-end="url(#ar)"/>
+<g>
+ <rect x="248" y="44" width="80" height="44" class="mf"/><text x="256" y="70" class="t">normal</text>
+ <rect x="248" y="96" width="80" height="44" class="mf"/><text x="256" y="122" class="t">curvature</text>
+ <rect x="336" y="44" width="80" height="44" class="mf"/><text x="344" y="70" class="t">ambient occ</text>
+ <rect x="336" y="96" width="80" height="44" class="mf"/><text x="344" y="122" class="t">thickness</text>
+</g>
+<text x="248" y="160" class="l">these four drive everything that follows</text>
+<line x1="424" y1="92" x2="452" y2="92" class="s" marker-end="url(#ar)"/>
+<rect x="464" y="48" width="150" height="88" class="mf"/>
+<text x="474" y="74" class="t">smart mask</text>
+<text x="474" y="94" class="l">edge wear reads</text>
+<text x="474" y="110" class="l">curvature; dirt</text>
+<text x="474" y="126" class="l">reads AO + thickness</text>
+
+<text x="0" y="202" class="hd">2 &#183; THE LAYER STACK</text>
+<rect x="0" y="210" width="310" height="150" class="panel"/>
+<rect x="24" y="232" width="180" height="26" class="mf"/><text x="34" y="250" class="t">edge wear  (mask)</text>
+<rect x="24" y="264" width="180" height="26" class="mf"/><text x="34" y="282" class="t">dirt  (mask)</text>
+<rect x="24" y="296" width="180" height="26" class="sf"/><text x="34" y="314" class="t">base metal  (fill)</text>
+<text x="216" y="248" class="l">top</text>
+<text x="216" y="312" class="l">bottom</text>
+<line x1="212" y1="256" x2="212" y2="300" class="d"/>
+<text x="24" y="344" class="l">fill + mask beats a paint layer &#8212; still editable</text>
+
+<text x="330" y="202" class="hd">3 &#183; ANCHOR POINTS</text>
+<rect x="330" y="210" width="310" height="150" class="panel"/>
+<rect x="354" y="232" width="170" height="30" class="mf"/>
+<text x="364" y="252" class="t">layer B reads A's height</text>
+<rect x="354" y="292" width="170" height="30" class="mf"/>
+<text x="364" y="312" class="t">layer A &#8212; painted rivets</text>
+<path d="M540 307 L560 307 L560 247 L530 247" class="m" marker-end="url(#arm)"/>
+<text x="354" y="278" class="l">anchor link</text>
+<text x="354" y="344" class="l">switch on micro height + micro normal</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Substance Painter requires baked mesh maps (normal, curvature, AO, thickness) for smart materials to interact correctly with mesh shape</li><li>High-to-low poly baking transfers sculpted detail from a heavy mesh into normal, curvature, and AO maps on a lightweight, game-ready mesh</li><li>A proper bake requires a sculpted high poly mesh, a matching-silhouette low poly mesh, and clean UVs with packed islands</li><li>The bake cage distance determines what high poly detail is captured; too small a cage causes errors and artifacts</li><li>Smart materials and smart masks use baked mesh map data (curvature, AO, world normals) to dynamically generate realistic wear and texture patterns</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=tixB2dz8iXs&amp;t=382s" target="_blank" rel="noopener"><span class="tc">6:22</span><span class="tt">High Poly vs Low Poly Overview</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=tixB2dz8iXs&amp;t=1274s" target="_blank" rel="noopener"><span class="tc">21:14</span><span class="tt">Baking High to Low Poly Detail</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=tixB2dz8iXs&amp;t=1743s" target="_blank" rel="noopener"><span class="tc">29:03</span><span class="tt">Understanding the Bake Cage</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=tixB2dz8iXs&amp;t=6291s" target="_blank" rel="noopener"><span class="tc">1:44:51</span><span class="tt">Mask Builder Using Curvature and AO</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=tixB2dz8iXs&amp;t=2796s" target="_blank" rel="noopener"><span class="tc">46:36</span><span class="tt">Smart Materials and World Coordinates</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=5YsJsOgPqbM&amp;t=5079s" target="_blank" rel="noopener"><span class="tc">1:24:39</span><span class="tt">Introducing Anchor Points</span><span class="wk">W11</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch09.jpg" alt="Lecture still: Baking High to Low Poly Detail" loading="lazy"><figcaption>Baking High to Low Poly Detail <span>&middot; week 9</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://substance3d.adobe.com/community-assets" target="_blank" rel="noopener">Substance 3D community assets</a></li><li><a href="https://github.com/jeinselen/Blender-DeliveryKit" target="_blank" rel="noopener">Blender DeliveryKit</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch10"
+         style="--fam:#1E7FC2;--fam-tint:#E2F0F9">
+  <header class="chapter-head">
+    <div class="chapter-num">10</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Light makes form readable</p>
+      <h2 class="chapter-title">Lighting, Rendering, and Compositing</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the image</p>
+  </header>
+
+  <p class="blurb">Light is what makes geometry readable. Engine choice, HDRI environments, volumetrics, and a short compositing pass separate a render from a screenshot.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="lighting" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="A three point lighting plan, the HDRI environment, a volumetric cone, and the compositing chain from render to final image"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">1 &#183; LIGHTING PLAN</text>
+<rect x="0" y="20" width="310" height="180" class="panel"/>
+<circle cx="150" cy="118" r="26" class="sf"/>
+<text x="130" y="122" class="l">subject</text>
+<circle cx="66" cy="62" r="11" class="mf"/><text x="40" y="48" class="t">key</text>
+<line x1="76" y1="72" x2="128" y2="104" class="d"/>
+<circle cx="244" cy="76" r="9" class="sf"/><text x="226" y="60" class="t">fill</text>
+<line x1="236" y1="86" x2="174" y2="108" class="d"/>
+<circle cx="150" cy="178" r="9" class="sf"/><text x="166" y="184" class="t">rim</text>
+<line x1="150" y1="168" x2="150" y2="148" class="d"/>
+<text x="20" y="196" class="l">sun = directional, rotate it &#183; point = a bulb, move it</text>
+
+<text x="330" y="12" class="hd">2 &#183; HDRI ENVIRONMENT</text>
+<rect x="330" y="20" width="310" height="180" class="panel"/>
+<rect x="352" y="48" width="112" height="56" class="mf"/>
+<g class="d"><path d="M352 76 L464 76 M380 48 L380 104 M408 48 L408 104 M436 48 L436 104"/></g>
+<text x="352" y="120" class="l">equirectangular 2:1</text>
+<line x1="474" y1="76" x2="498" y2="76" class="s" marker-end="url(#ar)"/>
+<circle cx="562" cy="80" r="40" class="sf"/>
+<g class="m" opacity=".6" fill="none"><path d="M522 80 L602 80"/>
+<ellipse cx="562" cy="80" rx="18" ry="40"/><ellipse cx="562" cy="80" rx="34" ry="40"/></g>
+<text x="352" y="150" class="t">One image gives light AND reflections.</text>
+<text x="352" y="170" class="l">Material preview uses a default sky; the</text>
+<text x="352" y="186" class="l">render does not unless you add one.</text>
+
+<text x="0" y="232" class="hd">3 &#183; VOLUMETRICS</text>
+<rect x="0" y="240" width="240" height="120" class="panel"/>
+<circle cx="60" cy="268" r="9" class="mf"/>
+<path d="M60 277 L24 338 L140 338 Z" fill="var(--fam-tint,#F7E3F2)" opacity=".75"/>
+<path d="M60 277 L24 338 M60 277 L140 338" class="m" opacity=".55"/>
+<text x="150" y="282" class="l">a cube with a</text>
+<text x="150" y="298" class="l">Volume Scatter</text>
+<text x="150" y="314" class="l">shader, low density</text>
+<text x="150" y="334" class="err">costs render time</text>
+
+<text x="260" y="232" class="hd">4 &#183; THE COMPOSITING CHAIN</text>
+<rect x="260" y="240" width="380" height="120" class="panel"/>
+<rect x="278" y="276" width="68" height="34" rx="3" class="sf"/><text x="288" y="298" class="t">render</text>
+<line x1="350" y1="293" x2="368" y2="293" class="s" marker-end="url(#ar)"/>
+<rect x="372" y="276" width="62" height="34" rx="3" class="mf"/><text x="382" y="298" class="t">glare</text>
+<line x1="438" y1="293" x2="456" y2="293" class="s" marker-end="url(#ar)"/>
+<rect x="460" y="276" width="70" height="34" rx="3" class="mf"/><text x="468" y="298" class="t">colour</text>
+<line x1="534" y1="293" x2="552" y2="293" class="s" marker-end="url(#ar)"/>
+<rect x="556" y="276" width="66" height="34" rx="3" class="sf"/><text x="566" y="298" class="t">output</text>
+<text x="278" y="336" class="l">bloom, light wrap and a waveform check are what sell it</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>EEVEE is a real-time render engine (what you see is what you get), while Cycles is an offline ray-traced engine with higher fidelity but slower render times</li><li>HDR environment images use equirectangular projection to wrap light and reflections around a scene</li><li>Volumetric lighting is achieved by adding a volume scatter material to a cube to visualize light rays</li><li>Compositing glow (bloom) works by blurring bright pixels above a threshold and adding them back onto the image</li><li>Compositing (bloom, glare, light wrap, chromatic fringing) is essential for selling the realism of 3D renders</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=uC3cWrpsH_U&amp;t=2972s" target="_blank" rel="noopener"><span class="tc">49:32</span><span class="tt">Render Engines: EEVEE vs Cycles</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=reWTkCzPMQg&amp;t=5182s" target="_blank" rel="noopener"><span class="tc">1:26:22</span><span class="tt">HDR Skies and World Setup</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=reWTkCzPMQg&amp;t=5667s" target="_blank" rel="noopener"><span class="tc">1:34:27</span><span class="tt">Creating Volumetric Light Boxes</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=MAO2Ju30MNk&amp;t=3228s" target="_blank" rel="noopener"><span class="tc">53:48</span><span class="tt">Volumetric Fog Setup Walkthrough</span><span class="wk">W07</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=vvyRMhHuimc&amp;t=2461s" target="_blank" rel="noopener"><span class="tc">41:01</span><span class="tt">Compositing Bloom and Glare Effects</span><span class="wk">W07</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=MAO2Ju30MNk&amp;t=1305s" target="_blank" rel="noopener"><span class="tc">21:45</span><span class="tt">Compositing: Scopes and Color Correction</span><span class="wk">W07</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch10.jpg" alt="Lecture still: HDR Skies and World Setup" loading="lazy"><figcaption>HDR Skies and World Setup <span>&middot; week 5</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://polyhaven.com/hdris" target="_blank" rel="noopener">Poly Haven — HDRIs</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch11"
+         style="--fam:#1E7FC2;--fam-tint:#E2F0F9">
+  <header class="chapter-head">
+    <div class="chapter-num">11</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Putting it in motion</p>
+      <h2 class="chapter-title">Animation, Camera, and Cinematography</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the image</p>
+  </header>
+
+  <p class="blurb">Keyframes, drivers, and camera moves — plus the habit of studying how real films shoot the thing you are trying to shoot.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="camera" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="A timeline comparing linear and eased interpolation, a driver expression, and camera switching with markers"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">1 &#183; INTERPOLATION &#8212; LINEAR IS THE CINEMATIC DEFAULT</text>
+<rect x="0" y="20" width="400" height="180" class="panel"/>
+<line x1="30" y1="166" x2="370" y2="166" class="s"/>
+<g class="s" opacity=".35"><path d="M30 162 L30 170 M115 162 L115 170 M200 162 L200 170
+ M285 162 L285 170 M370 162 L370 170"/></g>
+<text x="24" y="186" class="l">frame 1</text><text x="330" y="186" class="l">frame 120</text>
+<line x1="30" y1="140" x2="370" y2="56" class="m"/>
+<polygon points="30,134 36,140 30,146 24,140" class="v"/>
+<polygon points="370,50 376,56 370,62 364,56" class="v"/>
+<text x="150" y="86" class="t">linear &#8212; constant speed</text>
+<path d="M30 140 Q200 136 370 56" class="d"/>
+<text x="150" y="130" class="l">eased &#8212; reads as organic, wrong for ships</text>
+<text x="30" y="44" class="k">T &#8594; interpolation &#8594; linear</text>
+
+<text x="420" y="12" class="hd">2 &#183; DRIVERS</text>
+<rect x="420" y="20" width="220" height="180" class="panel"/>
+<rect x="440" y="48" width="180" height="34" rx="3" class="mf"/>
+<text x="452" y="70" class="k">#frame / 24</text>
+<text x="440" y="104" class="l">no keyframes at all &#8212;</text>
+<text x="440" y="120" class="l">a value computed per frame</text>
+<text x="440" y="146" class="t">divide = slower</text>
+<text x="440" y="164" class="t">multiply = faster</text>
+<text x="440" y="188" class="l">good for water, rotation, fans</text>
+
+<text x="0" y="232" class="hd">3 &#183; MULTIPLE CAMERAS ON ONE TIMELINE</text>
+<rect x="0" y="240" width="640" height="120" class="panel"/>
+<line x1="30" y1="306" x2="610" y2="306" class="s"/>
+<g><polygon points="30,300 38,306 30,312 22,306" class="v"/>
+<polygon points="222,300 230,306 222,312 214,306" class="v"/>
+<polygon points="414,300 422,306 414,312 406,306" class="v"/></g>
+<text x="22" y="286" class="t">CAM 1</text><text x="214" y="286" class="t">CAM 2</text><text x="406" y="286" class="t">CAM 3</text>
+<text x="22" y="330" class="l">wide</text><text x="214" y="330" class="l">close</text><text x="406" y="330" class="l">tracking</text>
+<text x="22" y="350" class="k">M to add marker &#183; CTRL B to bind the active camera</text>
+<text x="470" y="286" class="l">contrast the move</text>
+<text x="470" y="302" class="l">direction between</text>
+<text x="470" y="318" class="l">shots; bigger subject</text>
+<text x="470" y="334" class="l">= slower move</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Drivers using #frame create continuous automatic animation without manual keyframes, ideal for constant-speed motion like water or windmills</li><li>Dividing the frame number in a driver expression slows animation speed; multiplying speeds it up</li><li>Cinematic camera moves should be slow and linear; contrasting direction between shots improves visual flow</li><li>Always use linear interpolation (no easing) for spaceship and camera motion to achieve a cinematic look</li><li>Shot pacing should match real-world scale: larger structures require slower camera movement to feel believable</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=nr5V4JrCqGw&amp;t=448s" target="_blank" rel="noopener"><span class="tc">7:28</span><span class="tt">Animating Water with Drivers</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=nr5V4JrCqGw&amp;t=664s" target="_blank" rel="noopener"><span class="tc">11:04</span><span class="tt">Editing Drivers and Expressions</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=nr5V4JrCqGw&amp;t=3363s" target="_blank" rel="noopener"><span class="tc">56:03</span><span class="tt">Keyframing Linear Camera Movement</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=nr5V4JrCqGw&amp;t=3705s" target="_blank" rel="noopener"><span class="tc">1:01:45</span><span class="tt">Switching Cameras with Markers</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=5dCU4VrdMG0&amp;t=2167s" target="_blank" rel="noopener"><span class="tc">36:07</span><span class="tt">Animating Ship and Camera Motion</span><span class="wk">W16</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=RwLpS6hdleY&amp;t=6152s" target="_blank" rel="noopener"><span class="tc">1:42:32</span><span class="tt">Film Reference: Gravity VFX Breakdown</span><span class="wk">W12</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch11.jpg" alt="Lecture still: Keyframing Linear Camera Movement" loading="lazy"><figcaption>Keyframing Linear Camera Movement <span>&middot; week 6</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch12"
+         style="--fam:#1E7FC2;--fam-tint:#E2F0F9">
+  <header class="chapter-head">
+    <div class="chapter-num">12</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">From mesh to physical object</p>
+      <h2 class="chapter-title">3D Printing and Digital Fabrication</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the image</p>
+  </header>
+
+  <p class="blurb">A printable mesh is a watertight solid, not a shell. Manifold geometry, slicing, supports, and the hard limits of print resolution.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="manifold" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="Manifold versus non-manifold geometry, the export pipeline to G-code, overhang angle and supports, and the layer height detail limit"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">1 &#183; A PRINTABLE MESH IS A SOLID, NOT A SHELL</text>
+<rect x="0" y="20" width="310" height="184" class="panel"/>
+<path d="M40 130 L40 60 L86 40 L132 60 L132 130 L86 150 Z" class="mf"/>
+<text x="42" y="172" class="t">manifold</text>
+<text x="30" y="190" class="l">could hold water</text>
+<path d="M176 130 L176 60 L222 40 L268 60 L268 130 L222 150 Z" class="sf"/>
+<path d="M196 74 L252 74 L252 112 L196 112 Z" fill="#FBECEB" stroke="#B5302F"
+ stroke-width="1.8" stroke-dasharray="3 3"/>
+<text x="178" y="172" class="err">non-manifold</text>
+<text x="172" y="190" class="l">a hole, or an inside face</text>
+
+<text x="330" y="12" class="hd">2 &#183; THE EXPORT PIPELINE</text>
+<rect x="330" y="20" width="310" height="184" class="panel"/>
+<rect x="350" y="48" width="78" height="32" rx="3" class="sf"/><text x="360" y="68" class="t">Blender</text>
+<line x1="432" y1="64" x2="452" y2="64" class="s" marker-end="url(#ar)"/>
+<rect x="456" y="48" width="78" height="32" rx="3" class="mf"/><text x="476" y="68" class="t">STL</text>
+<line x1="494" y1="84" x2="494" y2="100" class="s" marker-end="url(#ar)"/>
+<rect x="456" y="104" width="78" height="32" rx="3" class="mf"/><text x="464" y="124" class="t">slicer</text>
+<line x1="452" y1="120" x2="432" y2="120" class="s" marker-end="url(#ar)"/>
+<rect x="350" y="104" width="78" height="32" rx="3" class="sf"/><text x="360" y="124" class="t">G-code</text>
+<text x="350" y="158" class="l">STL = shape only</text>
+<text x="350" y="172" class="l">G-code = head movements</text>
+<text x="548" y="64" class="l">apply all</text>
+<text x="548" y="80" class="l">modifiers</text>
+<text x="548" y="96" class="l">first</text>
+
+<text x="0" y="208" class="hd">3 &#183; OVERHANGS NEED SUPPORT</text>
+<rect x="0" y="216" width="310" height="144" class="panel"/>
+<path d="M40 330 L40 258 L104 258 L104 330 Z" class="sf"/>
+<path d="M104 258 L170 236 L170 330 L104 330 Z" class="mf"/>
+<g class="d"><path d="M112 330 L112 268 M126 330 L126 264 M140 330 L140 260 M154 330 L154 254"/></g>
+<text x="106" y="350" class="l">support</text>
+<path d="M40 258 L72 240" class="d"/>
+<text x="196" y="258" class="t">beyond ~45&#176;</text>
+<text x="196" y="276" class="l">the layer has</text>
+<text x="196" y="292" class="l">nothing to sit on</text>
+<text x="196" y="316" class="l">organic &#183; snug &#183; grid</text>
+<text x="196" y="332" class="l">trade speed against</text>
+<text x="196" y="348" class="l">ease of removal</text>
+
+<text x="330" y="208" class="hd">4 &#183; RESOLUTION IS A HARD FLOOR</text>
+<rect x="330" y="216" width="310" height="144" class="panel"/>
+<g stroke="#6B7280" stroke-width="1.1" opacity=".65">
+ <path d="M352 250 L470 250 M352 262 L470 262 M352 274 L470 274
+ M352 286 L470 286 M352 298 L470 298 M352 310 L470 310"/></g>
+<line x1="340" y1="250" x2="340" y2="262" class="m"/>
+<text x="352" y="240" class="l">layer height</text>
+<text x="352" y="330" class="t">smallest detail &#8776; 2 &#215; layer height</text>
+<text x="352" y="348" class="l">needs material, gap, material</text>
+<text x="490" y="234" class="l">everything</text>
+<text x="490" y="250" class="l">digital is</text>
+<text x="490" y="266" class="l">quantised &#8212;</text>
+<text x="490" y="282" class="l">it stops</text>
+<text x="490" y="298" class="l">mattering</text>
+<text x="490" y="314" class="l">past perception</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>A manifold mesh must be fully enclosed with no holes, like a shape that could hold water</li><li>Normals define face direction; inverted normals (shown in red) must be fixed before printing</li><li>The 3D printing pipeline flows from Blender (STL export) to PrusaSlicer (slicing) to G-code (printer instructions)</li><li>Infill density and brim settings affect print strength, bed adhesion, and print time</li><li>Additive manufacturing builds objects layer by layer while subtractive manufacturing (like CNC milling) carves material away from a block</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=wTtmRwjVJxE&amp;t=494s" target="_blank" rel="noopener"><span class="tc">8:14</span><span class="tt">Manifold vs Non-Manifold Geometry</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=wTtmRwjVJxE&amp;t=1798s" target="_blank" rel="noopener"><span class="tc">29:58</span><span class="tt">Cleaning Up Non-Manifold Mesh Issues</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=7AMsCq8FzjY&amp;t=197s" target="_blank" rel="noopener"><span class="tc">3:17</span><span class="tt">Blender to STL Workflow</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=7AMsCq8FzjY&amp;t=410s" target="_blank" rel="noopener"><span class="tc">6:50</span><span class="tt">Prusa Slicer Walkthrough</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=wTtmRwjVJxE&amp;t=4600s" target="_blank" rel="noopener"><span class="tc">1:16:40</span><span class="tt">Infill, Supports, and Print Settings</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=5dCU4VrdMG0&amp;t=241s" target="_blank" rel="noopener"><span class="tc">4:01</span><span class="tt">Organic vs Snug Supports</span><span class="wk">W16</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch12.jpg" alt="Lecture still: Cleaning Up Non-Manifold Mesh Issues" loading="lazy"><figcaption>Cleaning Up Non-Manifold Mesh Issues <span>&middot; week 10</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch13"
+         style="--fam:#1E7FC2;--fam-tint:#E2F0F9">
+  <header class="chapter-head">
+    <div class="chapter-num">13</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Getting it off your hard drive</p>
+      <h2 class="chapter-title">VR, 360, and Publishing</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the image</p>
+  </header>
+
+  <p class="blurb">Viewing work at scale in VR, rendering 360 panoramas, and exporting to a format other people can actually open.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="stereo" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 380" class="dgm" role="img" aria-label="Equirectangular panorama wrapping to a sphere, stereoscopic rendering of two eyes, and a table of export formats and their destinations"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">1 &#183; 360 PANORAMA</text>
+<rect x="0" y="20" width="310" height="164" class="panel"/>
+<rect x="24" y="52" width="112" height="56" class="mf"/>
+<g class="d"><path d="M24 80 L136 80 M52 52 L52 108 M80 52 L80 108 M108 52 L108 108"/></g>
+<text x="24" y="124" class="l">equirectangular 2:1</text>
+<line x1="146" y1="80" x2="170" y2="80" class="s" marker-end="url(#ar)"/>
+<circle cx="234" cy="84" r="42" class="sf"/>
+<g class="m" opacity=".6" fill="none"><path d="M192 84 L276 84"/>
+<ellipse cx="234" cy="84" rx="19" ry="42"/><ellipse cx="234" cy="84" rx="35" ry="42"/></g>
+<text x="24" y="152" class="l">the viewer looks around a</text>
+<text x="24" y="168" class="l">pre-rendered scene &#8212; no Blender needed</text>
+
+<text x="330" y="12" class="hd">2 &#183; STEREOSCOPIC = TWO RENDERS</text>
+<rect x="330" y="20" width="310" height="164" class="panel"/>
+<circle cx="396" cy="70" r="12" class="mf"/><text x="378" y="50" class="l">left eye</text>
+<circle cx="396" cy="124" r="12" class="mf"/><text x="370" y="152" class="l">right eye</text>
+<line x1="410" y1="74" x2="470" y2="92" class="d"/>
+<line x1="410" y1="120" x2="470" y2="100" class="d"/>
+<rect x="476" y="70" width="52" height="52" class="sf"/>
+<text x="484" y="142" class="l">subject</text>
+<text x="548" y="86" class="err">2&#215; the</text>
+<text x="548" y="102" class="err">render time</text>
+<text x="548" y="124" class="l">depth comes</text>
+<text x="548" y="140" class="l">from parallax</text>
+
+<text x="0" y="216" class="hd">3 &#183; EXPORT &#8212; PICK THE FORMAT FOR THE DESTINATION</text>
+<rect x="0" y="224" width="640" height="136" class="panel"/>
+<line x1="24" y1="256" x2="616" y2="256" class="s"/>
+<text x="24" y="248" class="hd">FORMAT</text><text x="150" y="248" class="hd">CARRIES</text>
+<text x="360" y="248" class="hd">GOES TO</text>
+<text x="24" y="280" class="k">glTF / GLB</text><text x="150" y="280" class="t">mesh + textures, compressed</text>
+<text x="360" y="280" class="t">Sketchfab, web, portfolio</text>
+<text x="24" y="306" class="k">USD</text><text x="150" y="306" class="t">mesh + materials, round trips</text>
+<text x="360" y="306" class="t">Blender &#8596; Substance Painter</text>
+<text x="24" y="332" class="k">FBX</text><text x="150" y="332" class="t">mesh only, widely supported</text>
+<text x="360" y="332" class="t">baking, game engines</text>
+<text x="24" y="354" class="k">STL</text><text x="150" y="354" class="t">raw geometry, no colour</text>
+<text x="360" y="354" class="t">the slicer, 3D printing</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Stereoscopic vision requires rendering two separate camera views (one per eye), doubling computation cost</li><li>360 panoramas and videos let viewers look around pre-rendered scenes without needing Blender or a live VR session</li><li>Sketchfab enables portfolio-ready, interactive 3D model sharing without requiring Blender or Substance Painter</li><li>Exporting as glTF/GLB with JPEG texture compression keeps file sizes manageable for uploading large textured models to SketchFab</li><li>Grease Pencil can draw connected 3D curves in draw/stroke mode, then be converted to mesh and curve objects for organic shapes like tree branches</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=60SvDoCumJw&amp;t=838s" target="_blank" rel="noopener"><span class="tc">13:58</span><span class="tt">Launching Blender VR Add-on</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=60SvDoCumJw&amp;t=2046s" target="_blank" rel="noopener"><span class="tc">34:06</span><span class="tt">Stereoscopic Vision Explained</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=60SvDoCumJw&amp;t=3004s" target="_blank" rel="noopener"><span class="tc">50:04</span><span class="tt">360 Panorama Rendering Demo</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=dO9LLqMFArc&amp;t=3097s" target="_blank" rel="noopener"><span class="tc">51:37</span><span class="tt">Drawing Curves in 3D with Grease Pencil</span><span class="wk">W03</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=5dCU4VrdMG0&amp;t=5766s" target="_blank" rel="noopener"><span class="tc">1:36:06</span><span class="tt">Exporting Model to Sketchfab</span><span class="wk">W16</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=XAqtj84kZeI&amp;t=6454s" target="_blank" rel="noopener"><span class="tc">1:47:34</span><span class="tt">Exporting to SketchFab via glTF</span><span class="wk">W16</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch13.jpg" alt="Lecture still: Navigating and Rendering in VR" loading="lazy"><figcaption>Navigating and Rendering in VR <span>&middot; week 4</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://sketchfab.com/" target="_blank" rel="noopener">Sketchfab</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch14"
+         style="--fam:#1E7FC2;--fam-tint:#E2F0F9">
+  <header class="chapter-head">
+    <div class="chapter-num">14</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">How the work gets better</p>
+      <h2 class="chapter-title">Studio Practice</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the image</p>
+  </header>
+
+  <p class="blurb">Critique, presentation, and the arguments about what the work is for — the parts of the course that are not a button in Blender.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="abstraction" aria-hidden="true"></div><div class="dgm-svg"><svg viewBox="0 0 640 360" class="dgm" role="img" aria-label="The abstraction to representation spectrum with surrealism shown off-axis, and the critique loop"><style>
+.s{fill:none;stroke:#141018;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sf{fill:#fff;stroke:#141018;stroke-width:1.5;stroke-linejoin:round}
+.m{fill:none;stroke:var(--fam,#D904A0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mf{fill:var(--fam-tint,#F7E3F2);stroke:var(--fam,#D904A0);stroke-width:1.6;stroke-linejoin:round}
+.d{fill:none;stroke:#6B7280;stroke-width:1.1;stroke-dasharray:3 3}
+.bad{fill:none;stroke:#B5302F;stroke-width:1.8;stroke-linejoin:round}
+.badf{fill:#FBECEB;stroke:#B5302F;stroke-width:1.6}
+.v{fill:var(--fam,#D904A0)}
+.hd{font:700 11px 'Archivo Narrow',sans-serif;fill:#141018;letter-spacing:.04em}
+.t{font:600 10.5px 'Archivo Narrow',sans-serif;fill:#141018}
+.l{font:500 9.5px 'JetBrains Mono',monospace;fill:#6B7280;letter-spacing:.02em}
+.k{font:700 9.5px 'JetBrains Mono',monospace;fill:var(--fam,#D904A0)}
+.err{font:600 9.5px 'Archivo Narrow',sans-serif;fill:#B5302F}
+.panel{fill:none;stroke:#DCD6DA;stroke-width:1}
+</style><defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+<marker id="arm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0.5 L7.5 4 L0 7.5 z" fill="context-stroke"/></marker>
+</defs>
+<text x="0" y="12" class="hd">1 &#183; THE SPECTRUM &#8212; AND WHY SURREALISM IS NOT ON IT</text>
+<rect x="0" y="20" width="640" height="170" class="panel"/>
+<defs><linearGradient id="sp" x1="0" x2="1">
+<stop offset="0" stop-color="var(--fam,#D904A0)"/><stop offset="1" stop-color="#141018"/>
+</linearGradient></defs>
+<rect x="40" y="92" width="560" height="14" rx="7" fill="url(#sp)"/>
+<circle cx="40" cy="99" r="7" fill="#fff" stroke="var(--fam,#D904A0)" stroke-width="2.4"/>
+<circle cx="600" cy="99" r="7" fill="#fff" stroke="#141018" stroke-width="2.4"/>
+<text x="40" y="78" class="hd">ABSTRACTION</text>
+<text x="486" y="78" class="hd">REPRESENTATION</text>
+<text x="40" y="130" class="l">shape, colour and rhythm</text>
+<text x="40" y="146" class="l">carry the meaning</text>
+<text x="452" y="130" class="l">you recognise the thing</text>
+<text x="452" y="146" class="l">being depicted</text>
+<g>
+ <rect x="252" y="36" width="136" height="30" rx="3" class="mf"/>
+ <text x="262" y="56" class="t">surrealism</text>
+ <line x1="320" y1="68" x2="320" y2="86" class="d"/>
+</g>
+<text x="214" y="176" class="l">it distorts something recognisable &#8212; a different question entirely</text>
+
+<text x="0" y="222" class="hd">2 &#183; THE CRITIQUE LOOP</text>
+<rect x="0" y="230" width="640" height="130" class="panel"/>
+<rect x="30" y="266" width="96" height="40" rx="3" class="sf"/><text x="48" y="290" class="t">make</text>
+<line x1="130" y1="286" x2="156" y2="286" class="s" marker-end="url(#ar)"/>
+<rect x="160" y="266" width="96" height="40" rx="3" class="mf"/><text x="172" y="290" class="t">present</text>
+<line x1="260" y1="286" x2="286" y2="286" class="s" marker-end="url(#ar)"/>
+<rect x="290" y="266" width="96" height="40" rx="3" class="mf"/><text x="300" y="290" class="t">critique</text>
+<line x1="390" y1="286" x2="416" y2="286" class="s" marker-end="url(#ar)"/>
+<rect x="420" y="266" width="96" height="40" rx="3" class="sf"/><text x="436" y="290" class="t">revise</text>
+<path d="M468 310 L468 336 L78 336 L78 310" class="m" marker-end="url(#arm)"/>
+<text x="200" y="332" class="l">iterate &#8212; repeating the whole workflow beats polishing one object</text>
+<text x="540" y="282" class="l">ask questions</text>
+<text x="540" y="298" class="l">first, not last</text>
+</svg></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Abstraction and representation are opposite ends of a spectrum for conveying meaning in art</li><li>Abstraction means non-representational work, distinct from surrealism which distorts recognizable objects</li><li>Iteration (repeating full workflows) is more valuable for skill-building than perfecting a single object</li><li>Design decisions should be driven by a vehicle&#x27;s narrative purpose, letting form follow function</li><li>The AI policy requires full transparency: instructors and students must disclose any use of AI tools in coursework</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=i78v7mKEu7A&amp;t=1612s" target="_blank" rel="noopener"><span class="tc">26:52</span><span class="tt">Critique Culture and Communication Rules</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=uC3cWrpsH_U&amp;t=362s" target="_blank" rel="noopener"><span class="tc">6:02</span><span class="tt">Presentation Videos: Purpose and Expectations</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=8tzHUQjRtEQ&amp;t=6787s" target="_blank" rel="noopener"><span class="tc">1:53:07</span><span class="tt">Abstraction vs Representation in Art</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=uC3cWrpsH_U&amp;t=4774s" target="_blank" rel="noopener"><span class="tc">1:19:34</span><span class="tt">Abstraction vs Surrealism Debate</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=i78v7mKEu7A&amp;t=1736s" target="_blank" rel="noopener"><span class="tc">28:56</span><span class="tt">AI Tools and Transparency Policy</span><span class="wk">W01</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills/ch14.jpg" alt="Lecture still: Log Cabin and Forest Render Reviews" loading="lazy"><figcaption>Log Cabin and Forest Render Reviews <span>&middot; week 3</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://caseyfarina.github.io/classLectureSearch/" target="_blank" rel="noopener">Animation Lecture Search</a></li><li><a href="https://obsproject.com/download" target="_blank" rel="noopener">OBS Studio</a></li><li><a href="https://discord.com/download" target="_blank" rel="noopener">Discord</a></li></ul></div></div>
+  </div>
+</article></main>
+
+  <footer class="closing">
+    <h2>Course Competencies</h2>
+    <ol class="comp"><li>Apply basic geometry principles for construction of 3D models.</li><li>Build models using one or more shapes and apply Boolean operations.</li><li>Create 3D shapes using linear interpolation and polygonal construction.</li><li>Demonstrate ability to modify shape appearance through the use of lights and camera angles.</li><li>Execute finished models by employing materials, environmental effects, and rendering.</li><li>Apply basic animation principles to models.</li></ol>
+    <p class="colophon">
+      AVC 185 &mdash; 3D Modeling and Animation I &mdash; Fall 2026<br>
+      Compiled from 30 lecture recordings and their chapter markers.<br>
+      Searchable archive: <a href="https://caseyfarina.github.io/classLectureSearch/">caseyfarina.github.io/classLectureSearch</a>
+    </p>
+  </footer>
+
+</div>
+<script type="module" src="handbook3d.js"></script>
+</body>
+</html>

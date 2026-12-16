@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVC 240 Handbook &mdash; Cinematography and Directing for 2D/3D Animation &mdash; Fall 2026</title>
+<meta name="description" content="A subject-by-subject index of everything covered in AVC 240, Fall 2026, with direct links into the lecture recordings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Martian+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A1714; --paper:#E9E6E0; --card:#F4F2ED; --magenta:#FF7A00;
+  --slate:#6E675E; --tint:#F7E3F2; --rule:#CFC9BF;
+  --display:'Martian Mono','Archivo Narrow',system-ui,sans-serif;
+  --head:'Archivo Narrow',system-ui,sans-serif;
+  --body:'Archivo',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+
+/* masthead */
+.masthead{padding:40px 0 0}
+.mast-stage{position:relative;display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:20px;min-height:min(62vh,540px)}
+.mast-3d{position:absolute;inset:-4% 32% -4% -14%;z-index:0}
+.mast-type{grid-column:2;position:relative;z-index:1;text-align:right;
+  justify-self:end}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--magenta);font-weight:700;line-height:1.7}
+.mast-title{font-family:var(--display);font-weight:800;text-transform:lowercase;
+  font-size:clamp(2.1rem,6.6vw,5.1rem);line-height:.98;letter-spacing:-.045em;
+  margin:.22em 0 0}
+.mast-title span{display:block}
+.mast-title .thin{color:var(--magenta);font-weight:600;
+  font-size:.62em;letter-spacing:-.03em;margin-top:.12em}
+.mast-note{position:absolute;left:0;bottom:4%;z-index:1;font-family:var(--mono);
+  font-size:.68rem;line-height:1.8;letter-spacing:.06em;color:var(--slate);
+  text-transform:uppercase}
+.mast-note span{color:var(--magenta);font-weight:700}
+.mast-sub{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;
+  margin-top:26px;padding-top:16px;border-top:3px solid var(--ink)}
+.mast-sub p{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--slate)}
+.mast-sub b{color:var(--ink);font-weight:700;font-size:1.05rem}
+.mast-foot{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:30px}
+@media (max-width:820px){
+  .mast-stage{grid-template-columns:1fr;min-height:0}
+  .mast-3d{position:relative;inset:auto;height:260px;margin-bottom:14px}
+  .mast-type{grid-column:1;text-align:left;justify-self:start}
+  .mast-note{position:static;margin-top:14px}
+  .mast-foot{grid-template-columns:1fr;gap:18px}
+}
+.lede{font-size:1.06rem;line-height:1.6}
+.howto{padding:15px 19px;background:var(--card);
+  border-left:4px solid var(--magenta);font-size:.88rem}
+.howto a{text-decoration-color:var(--magenta);text-underline-offset:2px}
+
+/* contents */
+.contents{margin:56px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
+.sec-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:12px}
+.toc{list-style:none;columns:2;column-gap:48px}
+@media (max-width:760px){.toc{columns:1}}
+.toc-row{break-inside:avoid}
+.toc-row a{display:grid;grid-template-columns:2.4rem 1fr;gap:2px 12px;
+  align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule);
+  text-decoration:none}
+.toc-num{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--fam)}
+.toc-title{font-family:var(--head);font-weight:600;font-size:1.1rem;line-height:1.15}
+.toc-kicker{grid-column:2;font-size:.8rem;color:var(--slate)}
+.toc-row a:hover .toc-title{color:var(--fam)}
+.toc-family{break-inside:avoid;break-after:avoid;display:flex;align-items:center;
+  gap:8px;margin:18px 0 6px;font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.toc-family:first-child{margin-top:0}
+.swatch{width:11px;height:11px;border-radius:50%;background:var(--fam);
+  flex-shrink:0;display:inline-block}
+
+/* chapter */
+.chapters{margin-top:72px}
+.chapter{padding-top:34px;margin-bottom:64px;border-top:3px solid var(--ink)}
+.chapter-head{display:grid;grid-template-columns:auto 1fr auto;gap:24px;
+  align-items:center;margin-bottom:22px}
+.chapter-num{font-family:var(--display);font-weight:800;font-size:3.5rem;
+  line-height:.82;color:var(--fam);letter-spacing:-.06em}
+.chapter-family{display:flex;align-items:center;gap:8px;font-family:var(--mono);
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--slate);white-space:nowrap;align-self:start;padding-top:6px}
+.chapter-kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate)}
+.chapter-title{font-family:var(--head);font-weight:700;
+  font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.0;letter-spacing:-.018em;
+  margin-top:.06em;text-transform:uppercase}
+
+.chapter-body{display:grid;grid-template-columns:1fr 1fr 300px;gap:34px;
+  align-items:start}
+@media (max-width:1040px){.chapter-body{grid-template-columns:1fr 1fr}
+  .side{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:start}}
+@media (max-width:720px){.chapter-body{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr}}
+.blurb{font-size:1.04rem;color:#312a35;max-width:60ch;margin-bottom:26px}
+.col-head{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate);padding-bottom:8px;
+  border-bottom:1px solid var(--ink);margin-bottom:12px}
+.points{list-style:none;display:grid;gap:9px}
+.points li{position:relative;padding-left:20px;font-size:.93rem;line-height:1.5}
+.points li::before{content:"";position:absolute;left:0;top:.52em;width:9px;
+  height:2px;background:var(--fam)}
+.diagram{border:1px solid var(--rule);background:var(--card);padding:22px 24px;
+  margin-bottom:30px;position:relative}
+.dgm{width:100%;height:auto;display:block}
+.fig3d{display:none}
+.fig3d.is-live{display:block;width:100%;height:clamp(300px,42vh,430px);
+  cursor:grab;touch-action:pan-y}
+.fig3d.is-live.no-orbit{cursor:default}
+.fig3d.is-live.grabbing{cursor:grabbing}
+.fig3d canvas{display:block;width:100%;height:100%}
+.diagram.has-live .dgm-svg{display:none}
+/* CSS hex escapes run up to SIX digits, so "\2014\0020DRAG" parses the D as
+   part of the escape. A literal em dash sidesteps the whole problem. */
+.diagram.has-live::after{content:attr(data-badge);position:absolute;
+  top:10px;right:14px;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;
+  color:var(--slate)}
+.v-labels{position:absolute;inset:auto 0 auto 0;top:12px;display:grid;
+  grid-template-columns:1fr 1fr;pointer-events:none}
+.v-labels span{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
+  color:var(--slate);text-align:center}
+.v-labels span+span{border-left:1px solid var(--rule)}
+.fig3d.is-live{position:relative}
+.d3-controls{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;
+  margin-top:14px;padding-top:13px;border-top:1px solid var(--rule)}
+.d3-ctl{display:flex;align-items:center;gap:9px;font-family:var(--mono);
+  font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.d3-ctl b{color:var(--fam);font-weight:700;font-size:.66rem;
+  min-width:11ch;text-transform:none;letter-spacing:.04em}
+.d3-ctl input[type=range]{-webkit-appearance:none;appearance:none;width:150px;
+  height:3px;background:var(--rule);outline:none;border-radius:2px}
+.d3-ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;
+  width:15px;height:15px;border-radius:50%;background:var(--fam);cursor:pointer;
+  border:2px solid var(--card)}
+.d3-ctl input[type=range]::-moz-range-thumb{width:13px;height:13px;border:none;
+  border-radius:50%;background:var(--fam);cursor:pointer}
+.d3-ctl input[type=range]:focus-visible{outline:2px solid var(--fam);
+  outline-offset:4px}
+.d3-ctl.is-toggle input{accent-color:var(--fam);width:14px;height:14px;
+  cursor:pointer}
+
+.topics{list-style:none;margin-top:-8px}
+.topic-link{display:grid;grid-template-columns:4.4rem 1fr 2.4rem;gap:10px;
+  align-items:baseline;padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);
+  text-decoration:none}
+.tc{font-family:var(--mono);font-size:.8rem;color:var(--fam);
+  font-weight:500;text-align:right}
+.tt{font-size:.97rem}
+.wk{font-family:var(--mono);font-size:.68rem;color:var(--slate);text-align:right}
+.topic-link:hover{background:var(--fam-tint)}
+.topic-link:hover .tt{text-decoration:underline;text-underline-offset:2px}
+.topic-link:focus-visible{outline:2px solid var(--fam);outline-offset:2px}
+
+.side{display:grid;gap:18px}
+.still img{border:1px solid var(--rule)}
+.still figcaption{font-family:var(--mono);font-size:.68rem;color:var(--ink);
+  margin-top:7px;line-height:1.45}
+.still figcaption span{color:var(--slate)}
+.resources{border:1px solid var(--rule);background:var(--card);padding:15px 17px}
+.resources h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+.resources ul{list-style:none;display:grid;gap:8px}
+.resources a{font-size:.88rem;text-decoration:none;
+  border-bottom:1px solid var(--fam);padding-bottom:1px}
+.resources a:hover{color:var(--fam)}
+
+/* closing */
+.closing{border-top:3px solid var(--ink);padding-top:36px;margin-bottom:80px}
+.closing h2{font-family:var(--head);font-weight:700;text-transform:uppercase;
+  font-size:clamp(1.7rem,3.8vw,2.4rem);line-height:1.02;margin-bottom:22px}
+.comp{list-style:none;counter-reset:c;display:grid;gap:11px;max-width:70ch}
+.comp li{counter-increment:c;display:grid;grid-template-columns:2rem 1fr;gap:14px;
+  padding-bottom:11px;border-bottom:1px solid var(--rule)}
+.comp li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);
+  font-size:.78rem;font-weight:700;color:var(--magenta)}
+.colophon{margin-top:34px;font-family:var(--mono);font-size:.72rem;
+  color:var(--slate);line-height:1.8;letter-spacing:.04em}
+.colophon a{color:var(--ink)}
+
+/* print */
+@media print{
+  @page{size:letter;margin:13mm 12mm 14mm}
+  body{background:#fff;font-size:9.8pt;line-height:1.38}
+  .wrap{max-width:none;padding:0}
+  .masthead{padding-top:0}
+  /* the live canvases cannot print; fall back to the SVG figures everywhere */
+  .fig3d,.fig3d.is-live,.mast-3d,.d3-controls{display:none!important}
+  .diagram.has-live .dgm-svg{display:block}
+  .diagram.has-live::after{content:none}
+  .mast-stage{display:block;min-height:0}
+  .mast-type{text-align:left}
+  .mast-note{position:static;margin-top:8px}
+  .mast-title{font-size:34pt;letter-spacing:-.04em}
+  .mast-foot{grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+  .lede{font-size:10.4pt}
+  .howto{background:#F7E3F2!important;-webkit-print-color-adjust:exact;
+    print-color-adjust:exact;font-size:8.6pt}
+  .contents{margin-top:26px;break-after:page}
+  .chapters{margin-top:0}
+  .chapter{break-inside:avoid;break-before:page;margin-bottom:0;padding-top:0;
+    border-top:none}
+  .chapter:first-of-type{break-before:auto}
+  .diagram{padding:10pt 12pt;margin-bottom:14pt;break-inside:avoid}
+  .chapter-head{margin-bottom:14px;padding-bottom:10px;
+    border-bottom:2px solid var(--ink)}
+  .chapter-num{font-size:34pt}
+  .chapter-title{font-size:21pt}
+  .chapter-body{grid-template-columns:1fr 1fr 172px;gap:18px}
+  /* the narrow-viewport rules above also match the print page width, so the
+     sidebar has to be put back into its own column explicitly */
+  .side{grid-column:3;grid-template-columns:1fr}
+  .blurb{margin-bottom:12px}
+  .chapter-family{font-size:7pt}
+  .col-head{font-size:7.4pt;padding-bottom:5px;margin-bottom:8px}
+  .side{gap:8px}
+  .diagram{padding:5px}
+  .points{gap:6px;margin-top:12px}
+  .chapter-num{font-size:28pt}
+  .chapter-title{font-size:18pt}
+  .blurb{font-size:9.8pt}
+  .points li{font-size:8.8pt;line-height:1.4}
+  .tt{font-size:9pt} .tc{font-size:8.2pt}
+  .topic-link{padding:3pt 0;grid-template-columns:4rem 1fr 2.1rem}
+  .diagram,.still img,.resources{break-inside:avoid}
+  .still figcaption{font-size:7.4pt}
+  .resources a{font-size:8.4pt}
+  .closing{break-before:page;margin-bottom:0}
+  a{text-decoration:none}
+  .toc-row a:hover,.topic-link:hover{background:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="mast-stage">
+      <div class="fig3d mast-3d" data-fig="hero" aria-hidden="true"
+           style="--fam:#FF7A00"></div>
+      <div class="mast-type">
+        <p class="eyebrow">AVC 240 &middot; Fall 2026<br>GCC Digital Media Arts</p>
+        <h1 class="mast-title"><span>Cinematography</span><span class="thin">&amp; Directing</span></h1>
+      </div>
+      <p class="mast-note">A cage, and the surface it defines.<br>
+        <span>Drag it.</span></p>
+    </div>
+
+    <div class="mast-sub">
+      <p><b>30</b> lectures</p>
+      <p><b>~61</b> hours</p>
+      <p><b>14</b> subjects</p>
+      <p><b>84</b> places to start</p>
+    </div>
+
+    <div class="mast-foot">
+      <p class="lede">The whole semester, reorganised by <strong>subject</strong> instead of
+      by week. Each subject gets what it is, what to remember, a figure you can take apart,
+      and a short list of moments worth rewatching.</p>
+
+      <p class="howto">Every timecode opens the lecture at that exact second. 3 of the figures are live 3D &mdash; drag to orbit, pull the sliders. They are screen-only and do not print.
+      On paper the links go dead, so search the same material at
+      <a href="https://caseyfarina.github.io/classLectureSearch/">caseyfarina.github.io/classLectureSearch</a>.</p>
+    </div>
+  </header>
+
+  <nav class="contents" aria-label="Contents">
+    <p class="sec-label">Contents</p>
+    <ol class="toc"><li class="toc-family" style="--fam:#C2690A"><span class="swatch"></span>Working the camera</li>
+<li class="toc-row" style="--fam:#C2690A"><a href="#ch01"><span class="toc-num">01</span><span class="toc-title">Lenses and Focal Length</span><span class="toc-kicker">The first decision</span></a></li>
+<li class="toc-row" style="--fam:#C2690A"><a href="#ch02"><span class="toc-num">02</span><span class="toc-title">Depth of Field and Focus</span><span class="toc-kicker">What is sharp, and what is not</span></a></li>
+<li class="toc-row" style="--fam:#C2690A"><a href="#ch03"><span class="toc-num">03</span><span class="toc-title">Shutter Speed and Motion Blur</span><span class="toc-kicker">Time inside one frame</span></a></li>
+<li class="toc-row" style="--fam:#C2690A"><a href="#ch04"><span class="toc-num">04</span><span class="toc-title">Frame Rate</span><span class="toc-kicker">How many frames a second</span></a></li>
+<li class="toc-row" style="--fam:#C2690A"><a href="#ch05"><span class="toc-num">05</span><span class="toc-title">Aspect Ratio and Format</span><span class="toc-kicker">The shape of the frame</span></a></li>
+<li class="toc-row" style="--fam:#C2690A"><a href="#ch06"><span class="toc-num">06</span><span class="toc-title">Camera Movement</span><span class="toc-kicker">Moving the camera</span></a></li>
+<li class="toc-family" style="--fam:#B02E86"><span class="swatch"></span>Building the shot</li>
+<li class="toc-row" style="--fam:#B02E86"><a href="#ch07"><span class="toc-num">07</span><span class="toc-title">Composition</span><span class="toc-kicker">Where things sit in the frame</span></a></li>
+<li class="toc-row" style="--fam:#B02E86"><a href="#ch08"><span class="toc-num">08</span><span class="toc-title">Lighting for Camera</span><span class="toc-kicker">Mood is mostly light</span></a></li>
+<li class="toc-row" style="--fam:#B02E86"><a href="#ch09"><span class="toc-num">09</span><span class="toc-title">Continuity and the 180° Rule</span><span class="toc-kicker">Keeping the audience oriented</span></a></li>
+<li class="toc-family" style="--fam:#2563C9"><span class="swatch"></span>Making the film</li>
+<li class="toc-row" style="--fam:#2563C9"><a href="#ch10"><span class="toc-num">10</span><span class="toc-title">Storyboards and Animatics</span><span class="toc-kicker">Planning the cut</span></a></li>
+<li class="toc-row" style="--fam:#2563C9"><a href="#ch11"><span class="toc-num">11</span><span class="toc-title">Pre-Production and Workflow</span><span class="toc-kicker">Decide before you render</span></a></li>
+<li class="toc-row" style="--fam:#2563C9"><a href="#ch12"><span class="toc-num">12</span><span class="toc-title">Character Animation</span><span class="toc-kicker">Putting people in the shot</span></a></li>
+<li class="toc-row" style="--fam:#2563C9"><a href="#ch13"><span class="toc-num">13</span><span class="toc-title">Non-Photorealistic Rendering</span><span class="toc-kicker">Not trying to look real</span></a></li>
+<li class="toc-row" style="--fam:#2563C9"><a href="#ch14"><span class="toc-num">14</span><span class="toc-title">Rendering and Compositing</span><span class="toc-kicker">Getting the image out</span></a></li></ol>
+  </nav>
+
+  <main class="chapters">
+<article class="chapter" id="ch01"
+         style="--fam:#C2690A;--fam-tint:#F8EADB">
+  <header class="chapter-head">
+    <div class="chapter-num">01</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">The first decision</p>
+      <h2 class="chapter-title">Lenses and Focal Length</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Working the camera</p>
+  </header>
+
+  <p class="blurb">Focal length sets the framing and, more importantly, how space itself reads. Long lenses compress it; wide lenses stretch it.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="focal" aria-hidden="true"></div><div class="dgm-svg"></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Focal length determines both framing and the perceived compression or expansion of space</li><li>50-55mm focal length approximates the natural perspective of the human eye</li><li>Longer (telephoto) lenses compress space; shorter (wide-angle) lenses expand it</li><li>35mm is the traditional Hollywood film standard used as the baseline for digital lens equivalence</li><li>When changing focal length while keeping framing consistent, the camera position must also be offset</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=rHUltirkb7k&amp;t=673s" target="_blank" rel="noopener"><span class="tc">11:13</span><span class="tt">Introducing Focal Length</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=rHUltirkb7k&amp;t=741s" target="_blank" rel="noopener"><span class="tc">12:21</span><span class="tt">Focal Length Visualizer Demo</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=rHUltirkb7k&amp;t=1023s" target="_blank" rel="noopener"><span class="tc">17:03</span><span class="tt">35mm Standard and Sensor Size</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=rHUltirkb7k&amp;t=1204s" target="_blank" rel="noopener"><span class="tc">20:04</span><span class="tt">Long vs Short Lenses</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=rHUltirkb7k&amp;t=1972s" target="_blank" rel="noopener"><span class="tc">32:52</span><span class="tt">Compression and Expansion of Space</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=Be8gedgk2CI&amp;t=2336s" target="_blank" rel="noopener"><span class="tc">38:56</span><span class="tt">The Dolly Zoom Explained</span><span class="wk">W02</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch01.jpg" alt="Lecture still: Focal Length Visualizer Demo" loading="lazy"><figcaption>Focal Length Visualizer Demo <span>&middot; week 1</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://www.blender.org/download/" target="_blank" rel="noopener">Blender download</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch02"
+         style="--fam:#C2690A;--fam-tint:#F8EADB">
+  <header class="chapter-head">
+    <div class="chapter-num">02</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">What is sharp, and what is not</p>
+      <h2 class="chapter-title">Depth of Field and Focus</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Working the camera</p>
+  </header>
+
+  <p class="blurb">Focus distance picks the subject; f-stop decides how hard everything else falls away. Pulling focus moves attention without a cut.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>The f-stop is a ratio of aperture size to focal length: a smaller number means a larger opening and shallower depth of field, while a larger number means a smaller opening and deeper focus</li><li>Aperture size (f-stop) and focus distance are separate controls: f-stop sets depth of field, focus distance sets what is sharp</li><li>Lower f-stop numbers create shallow depth of field (blurry backgrounds); higher numbers create deep focus (everything sharp)</li><li>Pulling focus is a cinematography technique that shifts viewer attention between subjects without cutting to a new shot</li><li>Bokeh quality depends on aperture blade shape, light source intensity, and distance between out-of-focus elements</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=Be8gedgk2CI&amp;t=5091s" target="_blank" rel="noopener"><span class="tc">1:24:51</span><span class="tt">Introducing Aperture and F-Stop</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=Be8gedgk2CI&amp;t=7312s" target="_blank" rel="noopener"><span class="tc">2:01:52</span><span class="tt">Depth of Field and Focus Distance</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=pmwGPbD7G9c&amp;t=5019s" target="_blank" rel="noopener"><span class="tc">1:23:39</span><span class="tt">Setting Up Depth of Field Shots</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=pmwGPbD7G9c&amp;t=5837s" target="_blank" rel="noopener"><span class="tc">1:37:17</span><span class="tt">Animating Pulling Focus</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=pmwGPbD7G9c&amp;t=6781s" target="_blank" rel="noopener"><span class="tc">1:53:01</span><span class="tt">Exploring Bokeh and Iris Shapes</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=pmwGPbD7G9c&amp;t=0s" target="_blank" rel="noopener"><span class="tc">0:00</span><span class="tt">Iris Mechanism Demo and Setup</span><span class="wk">W02</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch02.jpg" alt="Lecture still: Depth of Field and Focus Distance" loading="lazy"><figcaption>Depth of Field and Focus Distance <span>&middot; week 2</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch03"
+         style="--fam:#C2690A;--fam-tint:#F8EADB">
+  <header class="chapter-head">
+    <div class="chapter-num">03</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Time inside one frame</p>
+      <h2 class="chapter-title">Shutter Speed and Motion Blur</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Working the camera</p>
+  </header>
+
+  <p class="blurb">A frame is an exposure with duration. Longer shutter means more light and more blur — and the viewport cannot show you any of it.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Shutter speed controls motion blur and is not visible in the viewport—must render (F12) to preview results</li><li>The viewport cannot accurately display motion blur because it only shows a single frame in time; motion blur requires rendering across multiple frames</li><li>Longer shutter speed values let in more light and increase motion blur, communicating faster velocity of moving objects</li><li>Motion blur can convey speed either from a moving object&#x27;s POV (background blurred) or a stationary observer&#x27;s POV (object blurred)</li><li>Key render settings like motion blur steps, shutter length, and volume resolution significantly affect render quality and time</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=Kx3P7brI5S8&amp;t=7541s" target="_blank" rel="noopener"><span class="tc">2:05:41</span><span class="tt">Introducing Shutter Speed Concepts</span><span class="wk">W03</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=Kx3P7brI5S8&amp;t=8099s" target="_blank" rel="noopener"><span class="tc">2:14:59</span><span class="tt">Blender Motion Blur Demonstration</span><span class="wk">W03</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=YcPLPRkKrYo&amp;t=3716s" target="_blank" rel="noopener"><span class="tc">1:01:56</span><span class="tt">Shutter Speed and Motion Blur Overview</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=YcPLPRkKrYo&amp;t=5855s" target="_blank" rel="noopener"><span class="tc">1:37:35</span><span class="tt">Motion Blur Steps and Ray Tracing</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=YcPLPRkKrYo&amp;t=6973s" target="_blank" rel="noopener"><span class="tc">1:56:13</span><span class="tt">Stationary Camera Blur Shot</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=YcPLPRkKrYo&amp;t=8194s" target="_blank" rel="noopener"><span class="tc">2:16:34</span><span class="tt">Real-World Long Exposure Examples</span><span class="wk">W04</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch03.jpg" alt="Lecture still: Blender Motion Blur Demonstration" loading="lazy"><figcaption>Blender Motion Blur Demonstration <span>&middot; week 3</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch04"
+         style="--fam:#C2690A;--fam-tint:#F8EADB">
+  <header class="chapter-head">
+    <div class="chapter-num">04</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">How many frames a second</p>
+      <h2 class="chapter-title">Frame Rate</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Working the camera</p>
+  </header>
+
+  <p class="blurb">Frame rate is a style choice before it is a technical one. 24 reads as film, 12 reads as hand-drawn, 60 reads as video — all learned associations.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Frame rate is an artistic/stylistic decision, not just a technical one</li><li>Hand-drawn animation historically used lower FPS (12 fps &#x27;on the twos&#x27;, 8 fps &#x27;on the threes&#x27;) to reduce drawing workload</li><li>An image sequence has no inherent frame rate; it must be interpreted correctly in compositing software</li><li>Quantization (stepped keyframes) can simulate lower frame rates without changing underlying keyframe data</li><li>Cultural associations with frame rate (24fps as &#x27;cinematic&#x27;, 30/60fps as &#x27;soap opera&#x27; or &#x27;video game&#x27; smoothness) are learned, not inherent</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=JSlHvltLpjg&amp;t=320s" target="_blank" rel="noopener"><span class="tc">5:20</span><span class="tt">Introducing Frame Rate Concepts</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JSlHvltLpjg&amp;t=420s" target="_blank" rel="noopener"><span class="tc">7:00</span><span class="tt">Hand-Drawn Animation and FPS History</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JSlHvltLpjg&amp;t=1200s" target="_blank" rel="noopener"><span class="tc">20:00</span><span class="tt">Scaling Keyframes for 12 FPS</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JSlHvltLpjg&amp;t=1358s" target="_blank" rel="noopener"><span class="tc">22:38</span><span class="tt">Interpreting Footage in After Effects</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JSlHvltLpjg&amp;t=2394s" target="_blank" rel="noopener"><span class="tc">39:54</span><span class="tt">Combining Multiple Frame Rates in One Scene</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JSlHvltLpjg&amp;t=2972s" target="_blank" rel="noopener"><span class="tc">49:32</span><span class="tt">Quantization and Stepped Keyframes</span><span class="wk">W06</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch04.jpg" alt="Lecture still: Combining Multiple Frame Rates in One Scene" loading="lazy"><figcaption>Combining Multiple Frame Rates in One Scene <span>&middot; week 6</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch05"
+         style="--fam:#C2690A;--fam-tint:#F8EADB">
+  <header class="chapter-head">
+    <div class="chapter-num">05</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">The shape of the frame</p>
+      <h2 class="chapter-title">Aspect Ratio and Format</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Working the camera</p>
+  </header>
+
+  <p class="blurb">Wider frames feel epic because they sit closer to peripheral vision. Changing the ratio means reframing the shot, not cropping the render.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Aspect ratio has both a perceptual basis (matching human peripheral vision, which favors wider formats) and a historical/technological basis driven by camera and display capabilities plus commercial competition.</li><li>Wider aspect ratios feel more cinematic because they mimic human peripheral vision and evoke grandiose, epic scale</li><li>Delivered video should only have black bars on top/bottom OR left/right—never on all four sides—when fitting a different aspect ratio into a 16:9 frame.</li><li>Pixel aspect ratio should always remain 1:1 (square pixels); changing it distorts the image, unlike the frame aspect ratio which is an intentional creative choice.</li><li>Changing aspect ratio requires reframing and relighting shots, not just cropping the image</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=JpCwo93qksw&amp;t=3974s" target="_blank" rel="noopener"><span class="tc">1:06:14</span><span class="tt">History and Perception of Aspect Ratio</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JpCwo93qksw&amp;t=5345s" target="_blank" rel="noopener"><span class="tc">1:29:05</span><span class="tt">Aspect Ratio Shifts in Film Examples</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JpCwo93qksw&amp;t=6226s" target="_blank" rel="noopener"><span class="tc">1:43:46</span><span class="tt">Resolution Standards: HD, 4K, NTSC/PAL</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JpCwo93qksw&amp;t=6661s" target="_blank" rel="noopener"><span class="tc">1:51:01</span><span class="tt">Rendering Multiple Aspect Ratio Versions</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JpCwo93qksw&amp;t=7153s" target="_blank" rel="noopener"><span class="tc">1:59:13</span><span class="tt">Combining Aspect Ratios in After Effects</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JpCwo93qksw&amp;t=7737s" target="_blank" rel="noopener"><span class="tc">2:08:57</span><span class="tt">Pixel Aspect Ratio Pitfalls Explained</span><span class="wk">W05</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch05.jpg" alt="Lecture still: History and Perception of Aspect Ratio" loading="lazy"><figcaption>History and Perception of Aspect Ratio <span>&middot; week 5</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch06"
+         style="--fam:#C2690A;--fam-tint:#F8EADB">
+  <header class="chapter-head">
+    <div class="chapter-num">06</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Moving the camera</p>
+      <h2 class="chapter-title">Camera Movement</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Working the camera</p>
+  </header>
+
+  <p class="blurb">Shot size and camera height are a shared vocabulary. Pushing in and zooming in look nothing alike, and every rig in history has shaped what was shootable.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="camera" aria-hidden="true"></div><div class="dgm-svg"></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Shot sizes (extreme close-up through full shot) and camera height form a standardized visual language for communicating framing decisions</li><li>Pushing in (moving the camera) and zooming in (changing focal length) produce visually distinct effects, especially regarding depth compression</li><li>Camera stabilization technology (tripods, dollies, steadicams, gimbals, drones) has historically shaped what camera movements are feasible, influencing cinematic style over time</li><li>Dolly shots move the camera through space without changing focal length, preserving the viewer&#x27;s sense of depth, while zoom shots alter focal length and compress/expand spatial relationships</li><li>Stylized transitions like whip pans and crash zooms function as transitional effects rather than moments meant to be visually processed</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=xONFHm18uWM&amp;t=1149s" target="_blank" rel="noopener"><span class="tc">19:09</span><span class="tt">Shot Size Cheat Sheet Explained</span><span class="wk">W11</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=xONFHm18uWM&amp;t=1797s" target="_blank" rel="noopener"><span class="tc">29:57</span><span class="tt">Camera Movement Categories Overview</span><span class="wk">W11</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=xONFHm18uWM&amp;t=2209s" target="_blank" rel="noopener"><span class="tc">36:49</span><span class="tt">History of Camera Stabilization Hardware</span><span class="wk">W11</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=xONFHm18uWM&amp;t=3412s" target="_blank" rel="noopener"><span class="tc">56:52</span><span class="tt">Zoom vs Push and Crash Zooms</span><span class="wk">W11</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=xONFHm18uWM&amp;t=3578s" target="_blank" rel="noopener"><span class="tc">59:38</span><span class="tt">Roll, Tracking, and Crane Shots</span><span class="wk">W11</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=xONFHm18uWM&amp;t=4054s" target="_blank" rel="noopener"><span class="tc">1:07:34</span><span class="tt">Building a Virtual Crane in Blender</span><span class="wk">W11</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch06.jpg" alt="Lecture still: Camera Movement Categories Overview" loading="lazy"><figcaption>Camera Movement Categories Overview <span>&middot; week 11</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://www.studiobinder.com/blog/types-of-camera-shots-sizes-in-film/" target="_blank" rel="noopener">Types of camera shots (StudioBinder)</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch07"
+         style="--fam:#B02E86;--fam-tint:#F8E4F1">
+  <header class="chapter-head">
+    <div class="chapter-num">07</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Where things sit in the frame</p>
+      <h2 class="chapter-title">Composition</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Building the shot</p>
+  </header>
+
+  <p class="blurb">Point, line, shape, texture, pattern, space, depth, balance, colour. Guides like thirds and the golden ratio are starting points, not rules.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Nine elements of composition: point, line, shape, texture, pattern, space, depth, balance, contrast, color, and angle</li><li>Rule of thirds and golden ratio/Fibonacci sequence provide starting points for framing compositions</li><li>Avoid placing subjects or their heads directly against the frame edge (tangents); headroom and lead room matter</li><li>Lines in a shot should point toward the important subject to reinforce focal attention</li><li>Balance in composition is about understanding visual weight distribution, not strict symmetry</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=HYuZLGaYSBE&amp;t=448s" target="_blank" rel="noopener"><span class="tc">7:28</span><span class="tt">Intro to Composition Elements</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=HYuZLGaYSBE&amp;t=1014s" target="_blank" rel="noopener"><span class="tc">16:54</span><span class="tt">Rule of Thirds in Blender</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=HYuZLGaYSBE&amp;t=1083s" target="_blank" rel="noopener"><span class="tc">18:03</span><span class="tt">Golden Ratio and Fibonacci Sequence</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=HYuZLGaYSBE&amp;t=2703s" target="_blank" rel="noopener"><span class="tc">45:03</span><span class="tt">Line as Compositional Element</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=HYuZLGaYSBE&amp;t=4595s" target="_blank" rel="noopener"><span class="tc">1:16:35</span><span class="tt">Space, Headroom, and Framing</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=HYuZLGaYSBE&amp;t=5452s" target="_blank" rel="noopener"><span class="tc">1:30:52</span><span class="tt">Balance in Composition</span><span class="wk">W08</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch07.jpg" alt="Lecture still: Rule of Thirds in Blender" loading="lazy"><figcaption>Rule of Thirds in Blender <span>&middot; week 8</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://filmnosis.com/interviews/alex-roman-on-the-making-of-the-third-the-seventh/" target="_blank" rel="noopener">The Third &amp; The Seventh — making of</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch08"
+         style="--fam:#B02E86;--fam-tint:#F8E4F1">
+  <header class="chapter-head">
+    <div class="chapter-num">08</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Mood is mostly light</p>
+      <h2 class="chapter-title">Lighting for Camera</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Building the shot</p>
+  </header>
+
+  <p class="blurb">Key, fill and edge, then the decisions that carry mood: hard or soft, high key or low, warm or cool, and what the light has to travel through.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="lighting" aria-hidden="true"></div><div class="dgm-svg"></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>The inverse square law means light intensity falls off exponentially, not linearly, with distance</li><li>Key, fill, and edge (rim) lights form the foundation of classic three-point lighting</li><li>Area lights produce more realistic soft shadows and specular highlights than point/spot lights, since light comes from a surface rather than a single point</li><li>Color temperature in Kelvin: lower numbers appear orange/warm, higher numbers appear blue/cool, with 6500K as neutral white</li><li>High-key lighting evenly illuminates a scene with minimal shadows for a positive mood, while low-key lighting uses strong contrast for a darker, moodier tone</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=hh95m9Bg-n0&amp;t=1492s" target="_blank" rel="noopener"><span class="tc">24:52</span><span class="tt">Inverse Square Law Explained</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=hh95m9Bg-n0&amp;t=4440s" target="_blank" rel="noopener"><span class="tc">1:14:00</span><span class="tt">Key, Fill, and Edge Lighting Setup</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=hh95m9Bg-n0&amp;t=5809s" target="_blank" rel="noopener"><span class="tc">1:36:49</span><span class="tt">Color Temperature and Kelvin Scale</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=D6yaUNpfRHA&amp;t=1103s" target="_blank" rel="noopener"><span class="tc">18:23</span><span class="tt">Hard vs Soft Light Shadows</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=D6yaUNpfRHA&amp;t=1394s" target="_blank" rel="noopener"><span class="tc">23:14</span><span class="tt">High Key vs Low Key Lighting</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=D6yaUNpfRHA&amp;t=4752s" target="_blank" rel="noopener"><span class="tc">1:19:12</span><span class="tt">Gobos and Cookies for Shadows</span><span class="wk">W10</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch08.jpg" alt="Lecture still: Key, Fill, and Edge Lighting Setup" loading="lazy"><figcaption>Key, Fill, and Edge Lighting Setup <span>&middot; week 10</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://polyhaven.com/hdris" target="_blank" rel="noopener">Poly Haven — HDRIs</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch09"
+         style="--fam:#B02E86;--fam-tint:#F8E4F1">
+  <header class="chapter-head">
+    <div class="chapter-num">09</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Keeping the audience oriented</p>
+      <h2 class="chapter-title">Continuity and the 180° Rule</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Building the shot</p>
+  </header>
+
+  <p class="blurb">Stay on one side of the line between two characters and screen direction holds. Cross it deliberately and the audience feels it.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>The 180 degree rule keeps the camera on one side of an imaginary line between characters to prevent audience disorientation</li><li>Breaking the 180 degree rule can be used intentionally to create disorientation as a narrative effect</li><li>A typical dialogue scene uses an establishing two-shot plus over-the-shoulder shots for each character</li><li>Depth of field and longer focal lengths help focus attention on the speaking character during cuts</li><li>Over-the-shoulder shots should prioritize the character being viewed, using proper rule-of-thirds framing</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=gJDf325jJt4&amp;t=206s" target="_blank" rel="noopener"><span class="tc">3:26</span><span class="tt">Introducing the 180 Degree Rule</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=gJDf325jJt4&amp;t=473s" target="_blank" rel="noopener"><span class="tc">7:53</span><span class="tt">Setting Up Cameras in Blender</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=gJDf325jJt4&amp;t=720s" target="_blank" rel="noopener"><span class="tc">12:00</span><span class="tt">Breaking the Rule: Disorientation Example</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=gJDf325jJt4&amp;t=3611s" target="_blank" rel="noopener"><span class="tc">1:00:11</span><span class="tt">Staging the Scene and Cinematography</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=gJDf325jJt4&amp;t=4056s" target="_blank" rel="noopener"><span class="tc">1:07:36</span><span class="tt">Depth of Field and Camera Cuts</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=wy1QphP_jOQ&amp;t=6404s" target="_blank" rel="noopener"><span class="tc">1:46:44</span><span class="tt">New Assignment: 180 Degree Rule</span><span class="wk">W09</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch09.jpg" alt="Lecture still: Introducing the 180 Degree Rule" loading="lazy"><figcaption>Introducing the 180 Degree Rule <span>&middot; week 9</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch10"
+         style="--fam:#2563C9;--fam-tint:#E3EBF9">
+  <header class="chapter-head">
+    <div class="chapter-num">10</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Planning the cut</p>
+      <h2 class="chapter-title">Storyboards and Animatics</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the film</p>
+  </header>
+
+  <p class="blurb">A storyboard communicates an idea, not artwork. An animatic adds the one thing a board cannot show: how long each shot is actually on screen.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Storyboarding is a core part of pre-production, occurring before filming or animation begins</li><li>Arrows are essential in storyboards to communicate motion and camera movement in a static medium</li><li>Storyboard fidelity should prioritize clear communication of ideas over polished artwork</li><li>An animatic is a moving storyboard focused on timing and shot duration, not final polish</li><li>Edit tempo should match the energy and tempo of the music, using faster cuts for high energy and slower cuts for narrative clarity</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=LM7xUy41kwc&amp;t=720s" target="_blank" rel="noopener"><span class="tc">12:00</span><span class="tt">Storyboarding as Pre-Production</span><span class="wk">W12</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=LM7xUy41kwc&amp;t=1190s" target="_blank" rel="noopener"><span class="tc">19:50</span><span class="tt">Using Arrows to Show Motion</span><span class="wk">W12</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=LM7xUy41kwc&amp;t=1500s" target="_blank" rel="noopener"><span class="tc">25:00</span><span class="tt">Storyboard Templates and Assignment Requirements</span><span class="wk">W12</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=KmdWPbBP3YQ&amp;t=393s" target="_blank" rel="noopener"><span class="tc">6:33</span><span class="tt">Introduction to Animatics</span><span class="wk">W14</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=KmdWPbBP3YQ&amp;t=602s" target="_blank" rel="noopener"><span class="tc">10:02</span><span class="tt">Wall-E Animatic Example</span><span class="wk">W14</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=KmdWPbBP3YQ&amp;t=3230s" target="_blank" rel="noopener"><span class="tc">53:50</span><span class="tt">Edit Tempo and Time Ramping</span><span class="wk">W14</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch10.jpg" alt="Lecture still: Wall-E Animatic Example" loading="lazy"><figcaption>Wall-E Animatic Example <span>&middot; week 14</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://archive.org/details/jododrowskys-dune-alexandro-jodorowsky-z-library/page/n415/mode/2up" target="_blank" rel="noopener">Jodorowsky&#x27;s Dune (archive.org)</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch11"
+         style="--fam:#2563C9;--fam-tint:#E3EBF9">
+  <header class="chapter-head">
+    <div class="chapter-num">11</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Decide before you render</p>
+      <h2 class="chapter-title">Pre-Production and Workflow</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the film</p>
+  </header>
+
+  <p class="blurb">Mood boards, style frames, an audio map. Digital production blurs pre, pro and post together — which makes deciding early more valuable, not less.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Concept art and style frames help visualize the final look and feel before full production begins</li><li>Digital production blurs the traditional lines between pre-production, production, and post-production</li><li>High-fidelity pre-production work improves chances of attracting collaborators and funding</li><li>Workflow choice (single scene, flexible single scene, or multi-scene collage) affects flexibility versus clarity in editing</li><li>Think like both artist and producer: time-box work per shot so all shots get attention rather than overworking early ones</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=LM7xUy41kwc&amp;t=4046s" target="_blank" rel="noopener"><span class="tc">1:07:26</span><span class="tt">Concept Art and Style Frames</span><span class="wk">W12</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=Vf-tMbdd3Yk&amp;t=960s" target="_blank" rel="noopener"><span class="tc">16:00</span><span class="tt">Pre-Visualization and Pitching Concepts</span><span class="wk">W13</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=-1P0mc10Lb8&amp;t=305s" target="_blank" rel="noopener"><span class="tc">5:05</span><span class="tt">Audio Editing in Audition</span><span class="wk">W13</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=-1P0mc10Lb8&amp;t=1141s" target="_blank" rel="noopener"><span class="tc">19:01</span><span class="tt">Building an Audio Map in Miro</span><span class="wk">W13</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=-1P0mc10Lb8&amp;t=1354s" target="_blank" rel="noopener"><span class="tc">22:34</span><span class="tt">Mood Boards and Style References</span><span class="wk">W13</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=KmdWPbBP3YQ&amp;t=1540s" target="_blank" rel="noopener"><span class="tc">25:40</span><span class="tt">Single Scene Workflow Option</span><span class="wk">W14</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch11.jpg" alt="Lecture still: Mood Boards and Style References" loading="lazy"><figcaption>Mood Boards and Style References <span>&middot; week 13</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://motionographer.com/2023/06/15/5-storytelling-questions-to-consider-when-creating-styleframes/" target="_blank" rel="noopener">5 storytelling questions for style frames</a></li><li><a href="https://cineversity.maxon.net/en/series/cineversity_rewinds?tutorial=siggraph_2013_rewind_imaginary_forces" target="_blank" rel="noopener">Imaginary Forces (Cineversity rewind)</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch12"
+         style="--fam:#2563C9;--fam-tint:#E3EBF9">
+  <header class="chapter-head">
+    <div class="chapter-num">12</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Putting people in the shot</p>
+      <h2 class="chapter-title">Character Animation</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the film</p>
+  </header>
+
+  <p class="blurb">Mixamo supplies the rig and the motion; the work is mixing clips, cycling them cleanly, and thinning mocap down to something editable.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Mixamo provides separate character models and motion-capture animation clips that can be mixed and matched, then exported as FBX files with mesh, bones, and animation combined.</li><li>Motion capture data has a keyframe on every frame using forward kinematics (FK); the Decimate tool in the Graph Editor reduces keyframe density to make editing easier.</li><li>Cyclic animations (Make Cyclic in the Graph Editor) allow looping and repeat in both directions around the original keyframes.</li><li>In Blender&#x27;s NLE, animations must be pushed down into strips and placed on separate tracks to mix multiple actions on one character</li><li>Custom meshes must be joined into a single continuous mesh before uploading to Mixamo for auto-rigging</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=JpCwo93qksw&amp;t=630s" target="_blank" rel="noopener"><span class="tc">10:30</span><span class="tt">Introducing Mixamo for Character Animation</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JpCwo93qksw&amp;t=931s" target="_blank" rel="noopener"><span class="tc">15:31</span><span class="tt">Understanding FK vs IK Animation</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JpCwo93qksw&amp;t=1313s" target="_blank" rel="noopener"><span class="tc">21:53</span><span class="tt">Making Animations Loop Cyclically</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JpCwo93qksw&amp;t=1721s" target="_blank" rel="noopener"><span class="tc">28:41</span><span class="tt">Simplifying Motion Capture With Decimate</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=gJDf325jJt4&amp;t=2559s" target="_blank" rel="noopener"><span class="tc">42:39</span><span class="tt">Mixing Animations with Tracks and Blending</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=gJDf325jJt4&amp;t=4621s" target="_blank" rel="noopener"><span class="tc">1:17:01</span><span class="tt">Uploading Custom Meshes to Mixamo</span><span class="wk">W09</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch12.jpg" alt="Lecture still: Introducing Mixamo for Character Animation" loading="lazy"><figcaption>Introducing Mixamo for Character Animation <span>&middot; week 5</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://www.mixamo.com/" target="_blank" rel="noopener">Mixamo</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch13"
+         style="--fam:#2563C9;--fam-tint:#E3EBF9">
+  <header class="chapter-head">
+    <div class="chapter-num">13</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Not trying to look real</p>
+      <h2 class="chapter-title">Non-Photorealistic Rendering</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the film</p>
+  </header>
+
+  <p class="blurb">Three ways to get an outline — inverted hull, grease pencil line art, Fresnel — and a shader that steps light instead of ramping it.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Three NPR toon-outline techniques: reverse hull (inverted normals mesh), grease pencil line art, and Fresnel-based shader outlines</li><li>Screen space lines maintain constant thickness regardless of camera distance, unlike world space geometry</li><li>Cell shading uses a Shader to RGB node with a color ramp set to constant interpolation for stepped light values</li><li>The Fresnel shader effect is always camera-dependent and cannot be baked into a texture, unlike in Substance Painter</li><li>Unlit shaders simply feed a color directly into the surface input, ignoring scene lighting</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=JSlHvltLpjg&amp;t=3875s" target="_blank" rel="noopener"><span class="tc">1:04:35</span><span class="tt">Toon Shading: Reverse Hull Method</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JSlHvltLpjg&amp;t=4602s" target="_blank" rel="noopener"><span class="tc">1:16:42</span><span class="tt">Grease Pencil Line Art Outlines</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=JSlHvltLpjg&amp;t=4845s" target="_blank" rel="noopener"><span class="tc">1:20:45</span><span class="tt">Fresnel Shader Outline Technique</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=1aWn8hTm8Rw&amp;t=439s" target="_blank" rel="noopener"><span class="tc">7:19</span><span class="tt">Custom Inverted Hull Modifier</span><span class="wk">W07</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=1aWn8hTm8Rw&amp;t=5166s" target="_blank" rel="noopener"><span class="tc">1:26:06</span><span class="tt">Cell Shading Material Recipe</span><span class="wk">W07</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=XHTWl95mwQk&amp;t=4604s" target="_blank" rel="noopener"><span class="tc">1:16:44</span><span class="tt">Posterizing Colors with Nodes</span><span class="wk">W07</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch13.jpg" alt="Lecture still: Cell Shading Material Recipe" loading="lazy"><figcaption>Cell Shading Material Recipe <span>&middot; week 7</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://download.blender.org/archive/gallery/blender-splash-screens/blender-2-82/" target="_blank" rel="noopener">Blender splash screen archive</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch14"
+         style="--fam:#2563C9;--fam-tint:#E3EBF9">
+  <header class="chapter-head">
+    <div class="chapter-num">14</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Getting the image out</p>
+      <h2 class="chapter-title">Rendering and Compositing</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making the film</p>
+  </header>
+
+  <p class="blurb">Expose to use the whole range, denoise instead of brute-forcing samples, and do the last 10% in the compositor where it costs almost nothing.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Proper exposure stretches pixel values to use the full zero-to-one range, giving more flexibility in post-processing</li><li>Low bit depth combined with heavy color correction causes banding/dithering artifacts</li><li>Cycles renders can be extremely slow at default settings; using GPU rendering with denoising and low sample counts drastically improves speed</li><li>Cryptomatte masks allow isolating individual objects in compositing for separate color grading, blur, and stylistic effects</li><li>Compositing nodes in Blender (bloom, grain, chromatic aberration) can mimic real camera artifacts without heavy render costs</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=hh95m9Bg-n0&amp;t=1838s" target="_blank" rel="noopener"><span class="tc">30:38</span><span class="tt">Render Setup and Image Scopes</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=hh95m9Bg-n0&amp;t=2221s" target="_blank" rel="noopener"><span class="tc">37:01</span><span class="tt">Exposure, Bit Depth, and Banding</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=hh95m9Bg-n0&amp;t=3184s" target="_blank" rel="noopener"><span class="tc">53:04</span><span class="tt">Proper Exposure and Waveform Reading</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=hh95m9Bg-n0&amp;t=3389s" target="_blank" rel="noopener"><span class="tc">56:29</span><span class="tt">Cycles Samples and Denoising</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=1aWn8hTm8Rw&amp;t=6694s" target="_blank" rel="noopener"><span class="tc">1:51:34</span><span class="tt">Cryptomatte Masking Basics</span><span class="wk">W07</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=r4g0tvEn_Ng&amp;t=7283s" target="_blank" rel="noopener"><span class="tc">2:01:23</span><span class="tt">Compositing: Bloom, Grain, Chromatic Aberration</span><span class="wk">W05</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_240/ch14.jpg" alt="Lecture still: Proper Exposure and Waveform Reading" loading="lazy"><figcaption>Proper Exposure and Waveform Reading <span>&middot; week 10</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://caseyfarina.github.io/classLectureSearch/" target="_blank" rel="noopener">Animation Lecture Search</a></li></ul></div></div>
+  </div>
+</article></main>
+
+  <footer class="closing">
+    <h2>Course Competencies</h2>
+    <ol class="comp"><li>Compare and contrast the visualization process in traditional arts vs. directing a shot in a digital environment.</li><li>Manipulate aperture, depth of field, lenses, and attributes needed to control a virtual camera in various environments.</li><li>Create conceptual sketches, plans and storyboards for a project.</li><li>Apply lighting and compositional concepts to create a mood in a digital environment.</li><li>Determine appropriate camera attributes and shot flow using plans and storyboards.</li><li>Apply shot flow and directing techniques to a project.</li><li>Stage a scene for a character and/or product shot.</li><li>Apply the appropriate lines of action to virtual cameras in various environments.</li><li>Select appropriate sound for the shot.</li><li>Render a project using appropriate project specifications and output methods.</li><li>Use post-production techniques to edit in a nonlinear environment.</li></ol>
+    <p class="colophon">
+      AVC 240 &mdash; Cinematography and Directing for 2D/3D Animation &mdash; Fall 2026<br>
+      Compiled from 30 lecture recordings and their chapter markers.<br>
+      Searchable archive: <a href="https://caseyfarina.github.io/classLectureSearch/">caseyfarina.github.io/classLectureSearch</a>
+    </p>
+  </footer>
+
+</div>
+<script type="module" src="handbook3d.js"></script>
+</body>
+</html>

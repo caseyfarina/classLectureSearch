@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVC 200 Handbook &mdash; Animation and Interactivity &mdash; Fall 2026</title>
+<meta name="description" content="A subject-by-subject index of everything covered in AVC 200, Fall 2026, with direct links into the lecture recordings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Martian+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A1714; --paper:#E9E6E0; --card:#F4F2ED; --magenta:#04B2D9;
+  --slate:#6E675E; --tint:#F7E3F2; --rule:#CFC9BF;
+  --display:'Martian Mono','Archivo Narrow',system-ui,sans-serif;
+  --head:'Archivo Narrow',system-ui,sans-serif;
+  --body:'Archivo',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+
+/* masthead */
+.masthead{padding:40px 0 0}
+.mast-stage{position:relative;display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:20px;min-height:min(62vh,540px)}
+.mast-3d{position:absolute;inset:-4% 32% -4% -14%;z-index:0}
+.mast-type{grid-column:2;position:relative;z-index:1;text-align:right;
+  justify-self:end}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--magenta);font-weight:700;line-height:1.7}
+.mast-title{font-family:var(--display);font-weight:800;text-transform:lowercase;
+  font-size:clamp(2.1rem,6.6vw,5.1rem);line-height:.98;letter-spacing:-.045em;
+  margin:.22em 0 0}
+.mast-title span{display:block}
+.mast-title .thin{color:var(--magenta);font-weight:600;
+  font-size:.62em;letter-spacing:-.03em;margin-top:.12em}
+.mast-note{position:absolute;left:0;bottom:4%;z-index:1;font-family:var(--mono);
+  font-size:.68rem;line-height:1.8;letter-spacing:.06em;color:var(--slate);
+  text-transform:uppercase}
+.mast-note span{color:var(--magenta);font-weight:700}
+.mast-sub{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;
+  margin-top:26px;padding-top:16px;border-top:3px solid var(--ink)}
+.mast-sub p{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--slate)}
+.mast-sub b{color:var(--ink);font-weight:700;font-size:1.05rem}
+.mast-foot{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:30px}
+@media (max-width:820px){
+  .mast-stage{grid-template-columns:1fr;min-height:0}
+  .mast-3d{position:relative;inset:auto;height:260px;margin-bottom:14px}
+  .mast-type{grid-column:1;text-align:left;justify-self:start}
+  .mast-note{position:static;margin-top:14px}
+  .mast-foot{grid-template-columns:1fr;gap:18px}
+}
+.lede{font-size:1.06rem;line-height:1.6}
+.howto{padding:15px 19px;background:var(--card);
+  border-left:4px solid var(--magenta);font-size:.88rem}
+.howto a{text-decoration-color:var(--magenta);text-underline-offset:2px}
+
+/* contents */
+.contents{margin:56px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
+.sec-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:12px}
+.toc{list-style:none;columns:2;column-gap:48px}
+@media (max-width:760px){.toc{columns:1}}
+.toc-row{break-inside:avoid}
+.toc-row a{display:grid;grid-template-columns:2.4rem 1fr;gap:2px 12px;
+  align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule);
+  text-decoration:none}
+.toc-num{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--fam)}
+.toc-title{font-family:var(--head);font-weight:600;font-size:1.1rem;line-height:1.15}
+.toc-kicker{grid-column:2;font-size:.8rem;color:var(--slate)}
+.toc-row a:hover .toc-title{color:var(--fam)}
+.toc-family{break-inside:avoid;break-after:avoid;display:flex;align-items:center;
+  gap:8px;margin:18px 0 6px;font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.toc-family:first-child{margin-top:0}
+.swatch{width:11px;height:11px;border-radius:50%;background:var(--fam);
+  flex-shrink:0;display:inline-block}
+
+/* chapter */
+.chapters{margin-top:72px}
+.chapter{padding-top:34px;margin-bottom:64px;border-top:3px solid var(--ink)}
+.chapter-head{display:grid;grid-template-columns:auto 1fr auto;gap:24px;
+  align-items:center;margin-bottom:22px}
+.chapter-num{font-family:var(--display);font-weight:800;font-size:3.5rem;
+  line-height:.82;color:var(--fam);letter-spacing:-.06em}
+.chapter-family{display:flex;align-items:center;gap:8px;font-family:var(--mono);
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--slate);white-space:nowrap;align-self:start;padding-top:6px}
+.chapter-kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate)}
+.chapter-title{font-family:var(--head);font-weight:700;
+  font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.0;letter-spacing:-.018em;
+  margin-top:.06em;text-transform:uppercase}
+
+.chapter-body{display:grid;grid-template-columns:1fr 1fr 300px;gap:34px;
+  align-items:start}
+@media (max-width:1040px){.chapter-body{grid-template-columns:1fr 1fr}
+  .side{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:start}}
+@media (max-width:720px){.chapter-body{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr}}
+.blurb{font-size:1.04rem;color:#312a35;max-width:60ch;margin-bottom:26px}
+.col-head{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate);padding-bottom:8px;
+  border-bottom:1px solid var(--ink);margin-bottom:12px}
+.points{list-style:none;display:grid;gap:9px}
+.points li{position:relative;padding-left:20px;font-size:.93rem;line-height:1.5}
+.points li::before{content:"";position:absolute;left:0;top:.52em;width:9px;
+  height:2px;background:var(--fam)}
+.diagram{border:1px solid var(--rule);background:var(--card);padding:22px 24px;
+  margin-bottom:30px;position:relative}
+.dgm{width:100%;height:auto;display:block}
+.fig3d{display:none}
+.fig3d.is-live{display:block;width:100%;height:clamp(300px,42vh,430px);
+  cursor:grab;touch-action:pan-y}
+.fig3d.is-live.no-orbit{cursor:default}
+.fig3d.is-live.grabbing{cursor:grabbing}
+.fig3d canvas{display:block;width:100%;height:100%}
+.diagram.has-live .dgm-svg{display:none}
+/* CSS hex escapes run up to SIX digits, so "\2014\0020DRAG" parses the D as
+   part of the escape. A literal em dash sidesteps the whole problem. */
+.diagram.has-live::after{content:attr(data-badge);position:absolute;
+  top:10px;right:14px;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;
+  color:var(--slate)}
+.v-labels{position:absolute;inset:auto 0 auto 0;top:12px;display:grid;
+  grid-template-columns:1fr 1fr;pointer-events:none}
+.v-labels span{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
+  color:var(--slate);text-align:center}
+.v-labels span+span{border-left:1px solid var(--rule)}
+.fig3d.is-live{position:relative}
+.d3-controls{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;
+  margin-top:14px;padding-top:13px;border-top:1px solid var(--rule)}
+.d3-ctl{display:flex;align-items:center;gap:9px;font-family:var(--mono);
+  font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.d3-ctl b{color:var(--fam);font-weight:700;font-size:.66rem;
+  min-width:11ch;text-transform:none;letter-spacing:.04em}
+.d3-ctl input[type=range]{-webkit-appearance:none;appearance:none;width:150px;
+  height:3px;background:var(--rule);outline:none;border-radius:2px}
+.d3-ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;
+  width:15px;height:15px;border-radius:50%;background:var(--fam);cursor:pointer;
+  border:2px solid var(--card)}
+.d3-ctl input[type=range]::-moz-range-thumb{width:13px;height:13px;border:none;
+  border-radius:50%;background:var(--fam);cursor:pointer}
+.d3-ctl input[type=range]:focus-visible{outline:2px solid var(--fam);
+  outline-offset:4px}
+.d3-ctl.is-toggle input{accent-color:var(--fam);width:14px;height:14px;
+  cursor:pointer}
+
+.topics{list-style:none;margin-top:-8px}
+.topic-link{display:grid;grid-template-columns:4.4rem 1fr 2.4rem;gap:10px;
+  align-items:baseline;padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);
+  text-decoration:none}
+.tc{font-family:var(--mono);font-size:.8rem;color:var(--fam);
+  font-weight:500;text-align:right}
+.tt{font-size:.97rem}
+.wk{font-family:var(--mono);font-size:.68rem;color:var(--slate);text-align:right}
+.topic-link:hover{background:var(--fam-tint)}
+.topic-link:hover .tt{text-decoration:underline;text-underline-offset:2px}
+.topic-link:focus-visible{outline:2px solid var(--fam);outline-offset:2px}
+
+.side{display:grid;gap:18px}
+.still img{border:1px solid var(--rule)}
+.still figcaption{font-family:var(--mono);font-size:.68rem;color:var(--ink);
+  margin-top:7px;line-height:1.45}
+.still figcaption span{color:var(--slate)}
+.resources{border:1px solid var(--rule);background:var(--card);padding:15px 17px}
+.resources h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+.resources ul{list-style:none;display:grid;gap:8px}
+.resources a{font-size:.88rem;text-decoration:none;
+  border-bottom:1px solid var(--fam);padding-bottom:1px}
+.resources a:hover{color:var(--fam)}
+
+/* closing */
+.closing{border-top:3px solid var(--ink);padding-top:36px;margin-bottom:80px}
+.closing h2{font-family:var(--head);font-weight:700;text-transform:uppercase;
+  font-size:clamp(1.7rem,3.8vw,2.4rem);line-height:1.02;margin-bottom:22px}
+.comp{list-style:none;counter-reset:c;display:grid;gap:11px;max-width:70ch}
+.comp li{counter-increment:c;display:grid;grid-template-columns:2rem 1fr;gap:14px;
+  padding-bottom:11px;border-bottom:1px solid var(--rule)}
+.comp li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);
+  font-size:.78rem;font-weight:700;color:var(--magenta)}
+.colophon{margin-top:34px;font-family:var(--mono);font-size:.72rem;
+  color:var(--slate);line-height:1.8;letter-spacing:.04em}
+.colophon a{color:var(--ink)}
+
+/* print */
+@media print{
+  @page{size:letter;margin:13mm 12mm 14mm}
+  body{background:#fff;font-size:9.8pt;line-height:1.38}
+  .wrap{max-width:none;padding:0}
+  .masthead{padding-top:0}
+  /* the live canvases cannot print; fall back to the SVG figures everywhere */
+  .fig3d,.fig3d.is-live,.mast-3d,.d3-controls{display:none!important}
+  .diagram.has-live .dgm-svg{display:block}
+  .diagram.has-live::after{content:none}
+  .mast-stage{display:block;min-height:0}
+  .mast-type{text-align:left}
+  .mast-note{position:static;margin-top:8px}
+  .mast-title{font-size:34pt;letter-spacing:-.04em}
+  .mast-foot{grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+  .lede{font-size:10.4pt}
+  .howto{background:#F7E3F2!important;-webkit-print-color-adjust:exact;
+    print-color-adjust:exact;font-size:8.6pt}
+  .contents{margin-top:26px;break-after:page}
+  .chapters{margin-top:0}
+  .chapter{break-inside:avoid;break-before:page;margin-bottom:0;padding-top:0;
+    border-top:none}
+  .chapter:first-of-type{break-before:auto}
+  .diagram{padding:10pt 12pt;margin-bottom:14pt;break-inside:avoid}
+  .chapter-head{margin-bottom:14px;padding-bottom:10px;
+    border-bottom:2px solid var(--ink)}
+  .chapter-num{font-size:34pt}
+  .chapter-title{font-size:21pt}
+  .chapter-body{grid-template-columns:1fr 1fr 172px;gap:18px}
+  /* the narrow-viewport rules above also match the print page width, so the
+     sidebar has to be put back into its own column explicitly */
+  .side{grid-column:3;grid-template-columns:1fr}
+  .blurb{margin-bottom:12px}
+  .chapter-family{font-size:7pt}
+  .col-head{font-size:7.4pt;padding-bottom:5px;margin-bottom:8px}
+  .side{gap:8px}
+  .diagram{padding:5px}
+  .points{gap:6px;margin-top:12px}
+  .chapter-num{font-size:28pt}
+  .chapter-title{font-size:18pt}
+  .blurb{font-size:9.8pt}
+  .points li{font-size:8.8pt;line-height:1.4}
+  .tt{font-size:9pt} .tc{font-size:8.2pt}
+  .topic-link{padding:3pt 0;grid-template-columns:4rem 1fr 2.1rem}
+  .diagram,.still img,.resources{break-inside:avoid}
+  .still figcaption{font-size:7.4pt}
+  .resources a{font-size:8.4pt}
+  .closing{break-before:page;margin-bottom:0}
+  a{text-decoration:none}
+  .toc-row a:hover,.topic-link:hover{background:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="mast-stage">
+      <div class="fig3d mast-3d" data-fig="hero" aria-hidden="true"
+           style="--fam:#04B2D9"></div>
+      <div class="mast-type">
+        <p class="eyebrow">AVC 200 &middot; Fall 2026<br>GCC Digital Media Arts</p>
+        <h1 class="mast-title"><span>Animation</span><span class="thin">&amp; Interactivity</span></h1>
+      </div>
+      <p class="mast-note">A cage, and the surface it defines.<br>
+        <span>Drag it.</span></p>
+    </div>
+
+    <div class="mast-sub">
+      <p><b>30</b> lectures</p>
+      <p><b>~70</b> hours</p>
+      <p><b>14</b> subjects</p>
+      <p><b>84</b> places to start</p>
+    </div>
+
+    <div class="mast-foot">
+      <p class="lede">The whole semester, reorganised by <strong>subject</strong> instead of
+      by week. Each subject gets what it is, what to remember, a figure you can take apart,
+      and a short list of moments worth rewatching.</p>
+
+      <p class="howto">Every timecode opens the lecture at that exact second. 5 of the figures are live 3D &mdash; drag to orbit, pull the sliders. They are screen-only and do not print.
+      On paper the links go dead, so search the same material at
+      <a href="https://caseyfarina.github.io/classLectureSearch/">caseyfarina.github.io/classLectureSearch</a>.</p>
+    </div>
+  </header>
+
+  <nav class="contents" aria-label="Contents">
+    <p class="sec-label">Contents</p>
+    <ol class="toc"><li class="toc-family" style="--fam:#0E8CAE"><span class="swatch"></span>Building the world</li>
+<li class="toc-row" style="--fam:#0E8CAE"><a href="#ch01"><span class="toc-num">01</span><span class="toc-title">Unity Fundamentals</span><span class="toc-kicker">Real-time, not rendered</span></a></li>
+<li class="toc-row" style="--fam:#0E8CAE"><a href="#ch02"><span class="toc-num">02</span><span class="toc-title">Importing Assets</span><span class="toc-kicker">Blender to Unity</span></a></li>
+<li class="toc-row" style="--fam:#0E8CAE"><a href="#ch03"><span class="toc-num">03</span><span class="toc-title">Materials and Shaders</span><span class="toc-kicker">Describing a surface</span></a></li>
+<li class="toc-row" style="--fam:#0E8CAE"><a href="#ch04"><span class="toc-num">04</span><span class="toc-title">Particle Systems and VFX</span><span class="toc-kicker">Fire, steam, electricity</span></a></li>
+<li class="toc-row" style="--fam:#0E8CAE"><a href="#ch05"><span class="toc-num">05</span><span class="toc-title">Lighting in Unity</span><span class="toc-kicker">Real-time light has a budget</span></a></li>
+<li class="toc-row" style="--fam:#0E8CAE"><a href="#ch06"><span class="toc-num">06</span><span class="toc-title">Asset Creation for Real-Time</span><span class="toc-kicker">Sculpt high, ship low</span></a></li>
+<li class="toc-family" style="--fam:#6A4BD0"><span class="swatch"></span>Making it interactive</li>
+<li class="toc-row" style="--fam:#6A4BD0"><a href="#ch07"><span class="toc-num">07</span><span class="toc-title">Animation and State Machines</span><span class="toc-kicker">States, not clips</span></a></li>
+<li class="toc-row" style="--fam:#6A4BD0"><a href="#ch08"><span class="toc-num">08</span><span class="toc-title">Physics, Colliders, and Controllers</span><span class="toc-kicker">What touches what</span></a></li>
+<li class="toc-row" style="--fam:#6A4BD0"><a href="#ch09"><span class="toc-num">09</span><span class="toc-title">Scripting and Game State</span><span class="toc-kicker">Holding the game&#x27;s state</span></a></li>
+<li class="toc-row" style="--fam:#6A4BD0"><a href="#ch10"><span class="toc-num">10</span><span class="toc-title">Cameras, UI, and Interaction</span><span class="toc-kicker">Telling the player</span></a></li>
+<li class="toc-family" style="--fam:#C2156F"><span class="swatch"></span>Shipping it</li>
+<li class="toc-row" style="--fam:#C2156F"><a href="#ch11"><span class="toc-num">11</span><span class="toc-title">VR Development</span><span class="toc-kicker">Two eyes, twice the cost</span></a></li>
+<li class="toc-row" style="--fam:#C2156F"><a href="#ch12"><span class="toc-num">12</span><span class="toc-title">Pre-Production</span><span class="toc-kicker">Decide before you build</span></a></li>
+<li class="toc-row" style="--fam:#C2156F"><a href="#ch13"><span class="toc-num">13</span><span class="toc-title">Building, Performance, and Playtesting</span><span class="toc-kicker">It has to run somewhere else</span></a></li>
+<li class="toc-row" style="--fam:#C2156F"><a href="#ch14"><span class="toc-num">14</span><span class="toc-title">Studio Practice</span><span class="toc-kicker">How the work gets better</span></a></li></ol>
+  </nav>
+
+  <main class="chapters">
+<article class="chapter" id="ch01"
+         style="--fam:#0E8CAE;--fam-tint:#E0F0F5">
+  <header class="chapter-head">
+    <div class="chapter-num">01</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Real-time, not rendered</p>
+      <h2 class="chapter-title">Unity Fundamentals</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Building the world</p>
+  </header>
+
+  <p class="blurb">Unity builds applications instead of rendering videos. Everything else in this course follows from that one difference.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="axes" aria-hidden="true"></div><div class="dgm-svg"></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Unity enables non-linear, interactive experiences (games, VR/AR) unlike linear animation tools like Blender or After Effects</li><li>Real-time rendering (measured in frames per second) differs fundamentally from offline rendering (measured in seconds per frame) used in animation</li><li>Changes made while in Play Mode are not saved and will be lost when exiting Play Mode</li><li>Packages extend Unity&#x27;s functionality similarly to add-ons in Blender</li><li>Perspective view shows realistic depth while isometric/orthographic view preserves true scale for precise placement</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=FRMA3-LxjLI&amp;t=5381s" target="_blank" rel="noopener"><span class="tc">1:29:41</span><span class="tt">Why Learn Unity Software</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=FRMA3-LxjLI&amp;t=7680s" target="_blank" rel="noopener"><span class="tc">2:08:00</span><span class="tt">Real-Time vs Offline Rendering</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=FRMA3-LxjLI&amp;t=6979s" target="_blank" rel="noopener"><span class="tc">1:56:19</span><span class="tt">Unity Interface Walkthrough</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=q6WJSgStS1A&amp;t=4260s" target="_blank" rel="noopener"><span class="tc">1:11:00</span><span class="tt">Scene Navigation and Transform Tools</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=q6WJSgStS1A&amp;t=2111s" target="_blank" rel="noopener"><span class="tc">35:11</span><span class="tt">Unity Project Folder Structure</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=q6WJSgStS1A&amp;t=7742s" target="_blank" rel="noopener"><span class="tc">2:09:02</span><span class="tt">Play Mode Changes Are Not Saved</span><span class="wk">W01</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch01.jpg" alt="Lecture still: Scene Navigation and Transform Tools" loading="lazy"><figcaption>Scene Navigation and Transform Tools <span>&middot; week 1</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://unity.com/download" target="_blank" rel="noopener">Unity download</a></li><li><a href="https://assetstore.unity.com/" target="_blank" rel="noopener">Unity Asset Store</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch02"
+         style="--fam:#0E8CAE;--fam-tint:#E0F0F5">
+  <header class="chapter-head">
+    <div class="chapter-num">02</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Blender to Unity</p>
+      <h2 class="chapter-title">Importing Assets</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Building the world</p>
+  </header>
+
+  <p class="blurb">Meshes, sprites and audio all arrive with their own conventions. Most import problems are axis, scale, or an anchor point set in the wrong program.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Blender uses Z-up while Unity uses Y-up, requiring axis correction on export</li><li>Always apply scale in Blender so imported meshes have a relative scale of 1,1,1</li><li>The Delivery Kit Blender add-on simplifies correct FBX export for Unity</li><li>3D mesh anchor points must be set before export, while sprite anchor points (pivots) can be changed anytime in Unity</li><li>Sorting layers control front/back rendering of sprites independent of camera distance</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=DCdo0ZI9sIs&amp;t=622s" target="_blank" rel="noopener"><span class="tc">10:22</span><span class="tt">Blender to Unity Axis and Scale Issues</span><span class="wk">W03</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=DCdo0ZI9sIs&amp;t=1102s" target="_blank" rel="noopener"><span class="tc">18:22</span><span class="tt">Installing the Delivery Kit Add-on</span><span class="wk">W03</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=DCdo0ZI9sIs&amp;t=2415s" target="_blank" rel="noopener"><span class="tc">40:15</span><span class="tt">Exporting FBX to Unity</span><span class="wk">W03</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=DCdo0ZI9sIs&amp;t=4320s" target="_blank" rel="noopener"><span class="tc">1:12:00</span><span class="tt">Fixing Extracted Materials</span><span class="wk">W03</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=DCdo0ZI9sIs&amp;t=4481s" target="_blank" rel="noopener"><span class="tc">1:14:41</span><span class="tt">Importing Sprites as PNGs</span><span class="wk">W03</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=DCdo0ZI9sIs&amp;t=5207s" target="_blank" rel="noopener"><span class="tc">1:26:47</span><span class="tt">Sorting Layers and Depth</span><span class="wk">W03</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch02.jpg" alt="Lecture still: Building a Modular Tree Asset" loading="lazy"><figcaption>Building a Modular Tree Asset <span>&middot; week 3</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://www.blender.org/download/" target="_blank" rel="noopener">Blender download</a></li><li><a href="https://sketchfab.com/" target="_blank" rel="noopener">Sketchfab</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch03"
+         style="--fam:#0E8CAE;--fam-tint:#E0F0F5">
+  <header class="chapter-head">
+    <div class="chapter-num">03</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Describing a surface</p>
+      <h2 class="chapter-title">Materials and Shaders</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Building the world</p>
+  </header>
+
+  <p class="blurb">A material is a shader plus textures on named channels. Shader Graph then lets you build the shader itself without writing code.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="channels" aria-hidden="true"></div><div class="dgm-svg"></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Unity uses the Universal Render Pipeline (URP); mismatched pipeline materials appear pink/magenta as an error</li><li>A material combines a shader (code) with textures placed on channels like color, normal, and smoothness</li><li>Diffuse/albedo textures provide base color while normal maps store XYZ surface angle data in RGB channels to fake surface detail</li><li>Triplanar projection maps textures in world space, avoiding stretching regardless of object scale, ideal for walls, floors, and columns</li><li>Shader Graph allows building custom shaders with inputs for metallic, smoothness, emission, and alpha that mimic Blender&#x27;s node system</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=HbrZMoXtnaQ&amp;t=629s" target="_blank" rel="noopener"><span class="tc">10:29</span><span class="tt">Understanding Unity Render Pipelines</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=HbrZMoXtnaQ&amp;t=960s" target="_blank" rel="noopener"><span class="tc">16:00</span><span class="tt">What is a Material and Shader</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=HbrZMoXtnaQ&amp;t=2140s" target="_blank" rel="noopener"><span class="tc">35:40</span><span class="tt">Normal Maps Explained</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=HbrZMoXtnaQ&amp;t=4140s" target="_blank" rel="noopener"><span class="tc">1:09:00</span><span class="tt">Triplanar Shading Solution</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=1m2rXEYy5Qc&amp;t=1459s" target="_blank" rel="noopener"><span class="tc">24:19</span><span class="tt">Shader Graph and Map Packing Basics</span><span class="wk">W14</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=1m2rXEYy5Qc&amp;t=1006s" target="_blank" rel="noopener"><span class="tc">16:46</span><span class="tt">Understanding Transparency in Unity</span><span class="wk">W14</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch03.jpg" alt="Lecture still: What is a Material and Shader" loading="lazy"><figcaption>What is a Material and Shader <span>&middot; week 5</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://polyhaven.com/textures" target="_blank" rel="noopener">Poly Haven — textures</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch04"
+         style="--fam:#0E8CAE;--fam-tint:#E0F0F5">
+  <header class="chapter-head">
+    <div class="chapter-num">04</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Fire, steam, electricity</p>
+      <h2 class="chapter-title">Particle Systems and VFX</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Building the world</p>
+  </header>
+
+  <p class="blurb">Emitters with randomised lifetime, speed and size. Glow is never just a bright colour — it needs an emissive material and a bloom pass.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Particle systems use emitters, lifetime, speed, and size ranges with randomization to create realistic effects like sparkles, fire, or dust; shadows and lighting settings are critical for making interior spaces feel real</li><li>Glowing particle effects require three components: an emissive material, a post-processing Volume with Bloom, and post-processing enabled on the main camera</li><li>When parenting a moving particle system to an object, switch Simulation Space from Local to World to avoid unnatural particle motion</li><li>Particle systems need emission/glow, color-over-lifetime, noise, and trails to convincingly simulate effects like fire, electricity, or steam</li><li>Custom particle sprites (simple soft blobs made in Photoshop) look far more professional than Unity&#x27;s default particle image</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=HbrZMoXtnaQ&amp;t=8183s" target="_blank" rel="noopener"><span class="tc">2:16:23</span><span class="tt">Introduction to Particle Systems</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=HbrZMoXtnaQ&amp;t=8496s" target="_blank" rel="noopener"><span class="tc">2:21:36</span><span class="tt">Randomizing Particle Variation</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=fb85x4V-fAo&amp;t=3306s" target="_blank" rel="noopener"><span class="tc">55:06</span><span class="tt">Building Electricity Particles</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=fb85x4V-fAo&amp;t=4436s" target="_blank" rel="noopener"><span class="tc">1:13:56</span><span class="tt">Steam and Fire Particles</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=fb85x4V-fAo&amp;t=4804s" target="_blank" rel="noopener"><span class="tc">1:20:04</span><span class="tt">Creating Custom Particle Sprites</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=O7YOVSnmLmI&amp;t=2431s" target="_blank" rel="noopener"><span class="tc">40:31 · pt 2</span><span class="tt">Surreal Environments with Particle Systems</span><span class="wk">W14</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch04.jpg" alt="Lecture still: Steam and Fire Particles" loading="lazy"><figcaption>Steam and Fire Particles <span>&middot; week 6</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch05"
+         style="--fam:#0E8CAE;--fam-tint:#E0F0F5">
+  <header class="chapter-head">
+    <div class="chapter-num">05</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Real-time light has a budget</p>
+      <h2 class="chapter-title">Lighting in Unity</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Building the world</p>
+  </header>
+
+  <p class="blurb">Unity lights a scene by default, which is why your dark room is never dark. Baked lighting buys bounce and occlusion without paying for it every frame.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="lighting" aria-hidden="true"></div><div class="dgm-svg"></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Unity&#x27;s default scene has ambient/environment lighting that must be manually disabled to achieve true darkness</li><li>Always disable default skybox lighting and reflections to achieve true darkness and full control over scene lighting</li><li>Configure URP additional lights settings (per-pixel) so point and spot lights render correctly</li><li>Baked lighting (global illumination) requires marking static objects and setting lights to &#x27;mixed&#x27; or &#x27;baked&#x27; to get realistic bounce lighting and ambient occlusion without runtime cost</li><li>Outdoor lighting relies on directional light rotation, skybox settings, and bloom for a &#x27;golden hour&#x27; look</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=60ftQ3a-DnA&amp;t=1508s" target="_blank" rel="noopener"><span class="tc">25:08</span><span class="tt">Lighting Basics: Darkness and Point Lights</span><span class="wk">W07</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=B9JhvbDBCdU&amp;t=2749s" target="_blank" rel="noopener"><span class="tc">45:49 · pt 2</span><span class="tt">Achieving Darkness and Colored Lighting</span><span class="wk">W15</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=B9JhvbDBCdU&amp;t=3204s" target="_blank" rel="noopener"><span class="tc">53:24 · pt 2</span><span class="tt">Fixing URP Additional Lights Settings</span><span class="wk">W15</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=B9JhvbDBCdU&amp;t=6910s" target="_blank" rel="noopener"><span class="tc">1:55:10 · pt 2</span><span class="tt">Introduction to Baked Lighting</span><span class="wk">W15</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=5NaG-iFCrho&amp;t=1672s" target="_blank" rel="noopener"><span class="tc">27:52</span><span class="tt">Outdoor Lighting Techniques Demonstration</span><span class="wk">W15</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=5NaG-iFCrho&amp;t=2231s" target="_blank" rel="noopener"><span class="tc">37:11</span><span class="tt">Building a Custom Skybox</span><span class="wk">W15</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch05.jpg" alt="Lecture still: Outdoor Lighting Techniques Demonstration" loading="lazy"><figcaption>Outdoor Lighting Techniques Demonstration <span>&middot; week 15</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch06"
+         style="--fam:#0E8CAE;--fam-tint:#E0F0F5">
+  <header class="chapter-head">
+    <div class="chapter-num">06</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Sculpt high, ship low</p>
+      <h2 class="chapter-title">Asset Creation for Real-Time</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Building the world</p>
+  </header>
+
+  <p class="blurb">Sculpting, retopology, UVs and baking — the same pipeline as a modelling class, but with a hard polygon budget at the end of it.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="retopo" aria-hidden="true"></div><div class="dgm-svg"></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Organic sculpting requires dense, even topology, achieved by remeshing (R then Ctrl+R) before using sculpt brushes</li><li>High poly sculpts must be decimated or remeshed to a low poly version before exporting for real-time rendering</li><li>Baking transfers high poly sculpted detail onto a low poly mesh by overlaying both meshes at the same location in Substance Painter</li><li>Substance Painter workflow: import FBX, auto-unwrap UVs, bake mesh maps, then build materials with fill layers and masks</li><li>Apply scale (Ctrl+A) before unwrapping or exporting, especially within hierarchies, to avoid UV and export errors</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=NjnC6S0hWh0&amp;t=1108s" target="_blank" rel="noopener"><span class="tc">18:28</span><span class="tt">Intro to Organic Sculpting Workflow</span><span class="wk">W12</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=NjnC6S0hWh0&amp;t=1588s" target="_blank" rel="noopener"><span class="tc">26:28</span><span class="tt">Remeshing for Sculpt-Ready Topology</span><span class="wk">W12</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=NjnC6S0hWh0&amp;t=2646s" target="_blank" rel="noopener"><span class="tc">44:06</span><span class="tt">High Poly vs Low Poly for Real-Time</span><span class="wk">W12</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=NjnC6S0hWh0&amp;t=7278s" target="_blank" rel="noopener"><span class="tc">2:01:18</span><span class="tt">Baking High Poly Detail to Low Poly</span><span class="wk">W12</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=w-uW_PcYm2Q&amp;t=404s" target="_blank" rel="noopener"><span class="tc">6:44 · pt 2</span><span class="tt">Substance Painter Import and UV Unwrap</span><span class="wk">W11</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=tPxnNsrFjzc&amp;t=269s" target="_blank" rel="noopener"><span class="tc">4:29</span><span class="tt">UV Unwrapping Algorithms Explained</span><span class="wk">W13</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch06.jpg" alt="Lecture still: Baking High Poly Detail to Low Poly" loading="lazy"><figcaption>Baking High Poly Detail to Low Poly <span>&middot; week 12</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch07"
+         style="--fam:#6A4BD0;--fam-tint:#EAE5F9">
+  <header class="chapter-head">
+    <div class="chapter-num">07</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">States, not clips</p>
+      <h2 class="chapter-title">Animation and State Machines</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making it interactive</p>
+  </header>
+
+  <p class="blurb">An Animator is a state machine driven by parameters. The craft is in the transitions — and in matching animation speed to actual movement.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Animator state machines switch between animation clips based on parameters like speed (float) and grounded (bool)</li><li>Uncheck &#x27;Has Exit Time&#x27; for responsive transitions; use it only when animations must finish before switching</li><li>Looping animations should have matching beginning and end key frames to avoid a visual glitch/snap on repeat</li><li>Squash and stretch animations must preserve volume by compensating scale changes in perpendicular axes</li><li>Character movement speed (gameplay) and animation playback speed (visual) are separate values that must be balanced to avoid a &#x27;skating&#x27; look</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=isnc0WkS52U&amp;t=2959s" target="_blank" rel="noopener"><span class="tc">49:19</span><span class="tt">Setting Up the Animation Controller</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=isnc0WkS52U&amp;t=6101s" target="_blank" rel="noopener"><span class="tc">1:41:41</span><span class="tt">Squash and Stretch Fundamentals</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=_EVRcuk-Q3c&amp;t=573s" target="_blank" rel="noopener"><span class="tc">9:33</span><span class="tt">Controller-to-Animator Communication</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=_EVRcuk-Q3c&amp;t=867s" target="_blank" rel="noopener"><span class="tc">14:27</span><span class="tt">Setting Up Animator Parameters</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=_EVRcuk-Q3c&amp;t=1926s" target="_blank" rel="noopener"><span class="tc">32:06</span><span class="tt">Building Animation Transitions</span><span class="wk">W08</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=_EVRcuk-Q3c&amp;t=3153s" target="_blank" rel="noopener"><span class="tc">52:33</span><span class="tt">Adjusting Animation Playback Speed</span><span class="wk">W08</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch07.jpg" alt="Lecture still: Building Animation Transitions" loading="lazy"><figcaption>Building Animation Transitions <span>&middot; week 8</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch08"
+         style="--fam:#6A4BD0;--fam-tint:#EAE5F9">
+  <header class="chapter-head">
+    <div class="chapter-num">08</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">What touches what</p>
+      <h2 class="chapter-title">Physics, Colliders, and Controllers</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making it interactive</p>
+  </header>
+
+  <p class="blurb">Colliders either collide or report a trigger, never both. Tags and layers are two different ways to answer “what kind of thing is this?”</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Box and sphere colliders cover most collision needs; mesh colliders are more expensive and used only for irregular shapes</li><li>A collider&#x27;s &#x27;Is Trigger&#x27; checkbox determines whether it&#x27;s used for interaction detection or physics collision, not both at once</li><li>Tags (like Player) and Layers (like Ground) are two distinct ways to categorize game objects in Unity</li><li>Character controllers need colliders and layer masks to correctly detect ground contact for jumping</li><li>Input Trigger Zones with colliders marked &#x27;Is Trigger&#x27; let objects send Enter/Exit/Stay events to control gameplay logic</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=uoY6tWsGmQI&amp;t=1882s" target="_blank" rel="noopener"><span class="tc">31:22</span><span class="tt">Colliders: Sphere, Box, and Mesh</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=uoY6tWsGmQI&amp;t=5552s" target="_blank" rel="noopener"><span class="tc">1:32:32</span><span class="tt">Rigid Bodies and Physics Colliders</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=uoY6tWsGmQI&amp;t=5916s" target="_blank" rel="noopener"><span class="tc">1:38:36</span><span class="tt">Trigger vs Physics Collider Behavior</span><span class="wk">W02</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=yV6Uax2T50o&amp;t=5502s" target="_blank" rel="noopener"><span class="tc">1:31:42</span><span class="tt">Understanding Tags and Layers</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=yV6Uax2T50o&amp;t=5940s" target="_blank" rel="noopener"><span class="tc">1:39:00</span><span class="tt">Character Controller and Jump Mechanics</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=yV6Uax2T50o&amp;t=6264s" target="_blank" rel="noopener"><span class="tc">1:44:24</span><span class="tt">Building Trigger Zones and Prefabs</span><span class="wk">W04</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch08.jpg" alt="Lecture still: Trigger vs Physics Collider Behavior" loading="lazy"><figcaption>Trigger vs Physics Collider Behavior <span>&middot; week 2</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch09"
+         style="--fam:#6A4BD0;--fam-tint:#EAE5F9">
+  <header class="chapter-head">
+    <div class="chapter-num">09</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Holding the game&#x27;s state</p>
+      <h2 class="chapter-title">Scripting and Game State</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making it interactive</p>
+  </header>
+
+  <p class="blurb">Variables, methods, and a few reusable managers. Decoupled scripts that know nothing about each other are what make a project survive its own growth.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Variables (int, float, string, bool) store different types of data in memory and must be properly named and typed</li><li>Methods/functions are verb-like actions that can take parameters to perform operations with data</li><li>A Collection Manager pattern tracks persistent game state like coins or health using increment/decrement functions</li><li>Thresholds trigger Unity events when a tracked value crosses a set point, enabling doors, bridges, and other gated content</li><li>Decoupling means scripts don&#x27;t depend on each other, making systems more flexible and less fragile</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=c5TqZL1WVi4&amp;t=3948s" target="_blank" rel="noopener"><span class="tc">1:05:48</span><span class="tt">Intro to C# Scripts in Visual Studio</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=c5TqZL1WVi4&amp;t=4817s" target="_blank" rel="noopener"><span class="tc">1:20:17</span><span class="tt">Understanding Start and Update Functions</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=bLkJTS-573E&amp;t=412s" target="_blank" rel="noopener"><span class="tc">6:52</span><span class="tt">Variables: Int, Float, String, Bool</span><span class="wk">W07</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=bLkJTS-573E&amp;t=1399s" target="_blank" rel="noopener"><span class="tc">23:19</span><span class="tt">Collection Manager and Variables in Code</span><span class="wk">W07</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=bLkJTS-573E&amp;t=2806s" target="_blank" rel="noopener"><span class="tc">46:46</span><span class="tt">Thresholds and Door Unlock Logic</span><span class="wk">W07</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=ThC3moPe25g&amp;t=527s" target="_blank" rel="noopener"><span class="tc">8:47</span><span class="tt">Decoupling and Modular Design Explained</span><span class="wk">W16</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch09.jpg" alt="Lecture still: Intro to C# Scripts in Visual Studio" loading="lazy"><figcaption>Intro to C# Scripts in Visual Studio <span>&middot; week 6</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://github.com/caseyfarina/eventGameToolKit" target="_blank" rel="noopener">Event Game Toolkit</a></li><li><a href="https://github.com/caseyfarina/eventGameToolKit/tree/main/Documentation" target="_blank" rel="noopener">EGTK documentation</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch10"
+         style="--fam:#6A4BD0;--fam-tint:#EAE5F9">
+  <header class="chapter-head">
+    <div class="chapter-num">10</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Telling the player</p>
+      <h2 class="chapter-title">Cameras, UI, and Interaction</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Making it interactive</p>
+  </header>
+
+  <p class="blurb">Cinemachine handles the camera. The harder question is where information lives — in the world, on the screen, or in the player&#x27;s ear.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>The Cinemachine package handles camera-follow logic with adjustable damping (springiness) and dead zones</li><li>Unity&#x27;s UI canvas separates screen space (2D overlay) from world space (3D scene), and &#x27;Screen Space Camera&#x27; with scale set to 1920x1080 keeps UI elements stable</li><li>Diegetic elements exist within the game world and can be seen by characters; non-diegetic elements are only visible to the player</li><li>Choose between world-space info panels, screen-space dialogue, and voiceover audio deliberately based on where information should be perceived</li><li>Choose conservative, readable fonts for on-screen text rather than overly stylized ones, since the goal is readability</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=gRn-bq4Joqo&amp;t=6719s" target="_blank" rel="noopener"><span class="tc">1:51:59</span><span class="tt">Introducing Cinemachine Follow Camera</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=gRn-bq4Joqo&amp;t=7673s" target="_blank" rel="noopener"><span class="tc">2:07:53</span><span class="tt">Setting Up Unity Canvas UI</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=gRn-bq4Joqo&amp;t=8357s" target="_blank" rel="noopener"><span class="tc">2:19:17</span><span class="tt">Dynamic Dialogue System Setup</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=vMYZfgNIMoY&amp;t=782s" target="_blank" rel="noopener"><span class="tc">13:02</span><span class="tt">Cinemachine Camera Switching Demo</span><span class="wk">W05</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=60ftQ3a-DnA&amp;t=4801s" target="_blank" rel="noopener"><span class="tc">1:20:01</span><span class="tt">Diegetic vs Non-Diegetic Design</span><span class="wk">W07</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=O7YOVSnmLmI&amp;t=4699s" target="_blank" rel="noopener"><span class="tc">1:18:19 · pt 2</span><span class="tt">Exploration Pattern and Info Panels</span><span class="wk">W14</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch10.jpg" alt="Lecture still: Setting Up Unity Canvas UI" loading="lazy"><figcaption>Setting Up Unity Canvas UI <span>&middot; week 4</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></li><li><a href="https://gangles.ca/2009/08/21/mda/" target="_blank" rel="noopener">MDA framework</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch11"
+         style="--fam:#C2156F;--fam-tint:#FAE3EF">
+  <header class="chapter-head">
+    <div class="chapter-num">11</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Two eyes, twice the cost</p>
+      <h2 class="chapter-title">VR Development</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Shipping it</p>
+  </header>
+
+  <p class="blurb">Every frame is rendered twice. Comfort drives the design: teleport rather than glide, and build around a handful of proven interaction patterns.</p>
+
+  <figure class="diagram"><div class="fig3d" data-fig="stereo" aria-hidden="true"></div><div class="dgm-svg"></div></figure>
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>VR rendering is twice as expensive since each eye needs a separately rendered image, creating stereoscopic depth perception</li><li>Motion sickness in VR occurs when visual input doesn&#x27;t match the body&#x27;s spatial/balance senses, making teleportation preferable to joystick movement</li><li>Teleportation (cast and teleport) is preferred over direct movement in VR to reduce motion sickness risk</li><li>Four reusable design patterns—exploration, assembly, step sequences, and sorting—serve as templates for educational VR experiences</li><li>Perceived object weight in VR can be simulated through movement delay (grab weight) rather than true physics</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=yV6Uax2T50o&amp;t=3357s" target="_blank" rel="noopener"><span class="tc">55:57</span><span class="tt">Why VR Rendering Is Expensive</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=yV6Uax2T50o&amp;t=4376s" target="_blank" rel="noopener"><span class="tc">1:12:56</span><span class="tt">Stereoscopic Vision Explained</span><span class="wk">W04</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=mhCmA9dUKnM&amp;t=1711s" target="_blank" rel="noopener"><span class="tc">28:31</span><span class="tt">Teleportation to Avoid Motion Sickness</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=mhCmA9dUKnM&amp;t=3279s" target="_blank" rel="noopener"><span class="tc">54:39</span><span class="tt">Setting Up Teleport Areas</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=mhCmA9dUKnM&amp;t=4250s" target="_blank" rel="noopener"><span class="tc">1:10:50</span><span class="tt">XR Trigger Zones and Key Patterns</span><span class="wk">W09</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=mhCmA9dUKnM&amp;t=5581s" target="_blank" rel="noopener"><span class="tc">1:33:01</span><span class="tt">Four VR Educational Design Patterns</span><span class="wk">W09</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch11.jpg" alt="Lecture still: Four VR Educational Design Patterns" loading="lazy"><figcaption>Four VR Educational Design Patterns <span>&middot; week 9</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch12"
+         style="--fam:#C2156F;--fam-tint:#FAE3EF">
+  <header class="chapter-head">
+    <div class="chapter-num">12</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">Decide before you build</p>
+      <h2 class="chapter-title">Pre-Production</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Shipping it</p>
+  </header>
+
+  <p class="blurb">Storyboards and style frames are how an idea gets argued with before it gets expensive. Good pre-production turns production into execution.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Pre-production is about visualizing and pitching an idea as convincingly as possible before implementation</li><li>Strong pre-production (storyboarding and style frames) leads to smoother production later</li><li>Style frames pre-visualize the final look and feel of a VR scene, informing decisions about 2D vs 3D assets and shading</li><li>Style frames, concept art, previsualization, and photo bashing are conceptually synonymous terms for the same previsualization process</li><li>Solid pre-production reduces decision fatigue during production, turning production into straightforward execution</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=0v0K0qn1ysI&amp;t=453s" target="_blank" rel="noopener"><span class="tc">7:33</span><span class="tt">Pre-Production Phase Explained</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=0v0K0qn1ysI&amp;t=780s" target="_blank" rel="noopener"><span class="tc">13:00</span><span class="tt">Elevator Pitch Concept Discussion</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=w-uW_PcYm2Q&amp;t=2244s" target="_blank" rel="noopener"><span class="tc">37:24</span><span class="tt">Introducing Style Frames Assignment</span><span class="wk">W11</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=w-uW_PcYm2Q&amp;t=2416s" target="_blank" rel="noopener"><span class="tc">40:16</span><span class="tt">Pacific Rim Title Sequence Case Study</span><span class="wk">W11</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=sX7fZ18iG0Y&amp;t=522s" target="_blank" rel="noopener"><span class="tc">8:42</span><span class="tt">Style Frames as Concept Art</span><span class="wk">W11</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=sX7fZ18iG0Y&amp;t=1114s" target="_blank" rel="noopener"><span class="tc">18:34</span><span class="tt">Photo Bashing Technique Demo</span><span class="wk">W11</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch12.jpg" alt="Lecture still: Pacific Rim Title Sequence Case Study" loading="lazy"><figcaption>Pacific Rim Title Sequence Case Study <span>&middot; week 11</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://motionographer.com/2023/06/15/5-storytelling-questions-to-consider-when-creating-styleframes/" target="_blank" rel="noopener">Style frames — 5 storytelling questions</a></li><li><a href="https://gamescrye.com/resources/game-design-documents/" target="_blank" rel="noopener">Game design documents</a></li><li><a href="https://gdcvault.com/play/1012356/One-Page" target="_blank" rel="noopener">One-page design (GDC Vault)</a></li></ul></div></div>
+  </div>
+</article>
+<article class="chapter" id="ch13"
+         style="--fam:#C2156F;--fam-tint:#FAE3EF">
+  <header class="chapter-head">
+    <div class="chapter-num">13</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">It has to run somewhere else</p>
+      <h2 class="chapter-title">Building, Performance, and Playtesting</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Shipping it</p>
+  </header>
+
+  <p class="blurb">A build is a compiled program, not a render. 60 fps means every frame has about 17 milliseconds — the profiler tells you where they went.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Building a game compiles C# code into a standalone Windows executable (.exe)</li><li>Test building early helps catch build-specific errors before deadlines</li><li>Distributing a built game requires zipping the entire build folder, not just the executable</li><li>60 FPS requires each frame to compute in about 17 milliseconds</li><li>Build errors are often caused by missing build support modules or scripting backend mismatches (IL2CPP vs Mono), not code errors</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=c5TqZL1WVi4&amp;t=825s" target="_blank" rel="noopener"><span class="tc">13:45</span><span class="tt">Intro to Building the Game</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=c5TqZL1WVi4&amp;t=1202s" target="_blank" rel="noopener"><span class="tc">20:02</span><span class="tt">Build Errors and Test Builds</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=c5TqZL1WVi4&amp;t=1464s" target="_blank" rel="noopener"><span class="tc">24:24</span><span class="tt">Walkthrough: Build Profiles Setup</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=c5TqZL1WVi4&amp;t=3223s" target="_blank" rel="noopener"><span class="tc">53:43</span><span class="tt">Frame Budgets and Milliseconds</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=c5TqZL1WVi4&amp;t=3348s" target="_blank" rel="noopener"><span class="tc">55:48</span><span class="tt">Using the Unity Profiler</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=ThC3moPe25g&amp;t=3944s" target="_blank" rel="noopener"><span class="tc">1:05:44</span><span class="tt">Switching Scripting Backend to Mono</span><span class="wk">W16</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch13.jpg" alt="Lecture still: Using the Unity Profiler" loading="lazy"><figcaption>Using the Unity Profiler <span>&middot; week 6</span></figcaption></figure></div>
+  </div>
+</article>
+<article class="chapter" id="ch14"
+         style="--fam:#C2156F;--fam-tint:#FAE3EF">
+  <header class="chapter-head">
+    <div class="chapter-num">14</div>
+    <div class="chapter-id">
+      <p class="chapter-kicker">How the work gets better</p>
+      <h2 class="chapter-title">Studio Practice</h2>
+    </div>
+    <p class="chapter-family"><span class="swatch"></span>Shipping it</p>
+  </header>
+
+  <p class="blurb">Taste, scope, and the habit of finishing. The parts of the course that are not a component in the inspector.</p>
+
+  
+
+  <div class="chapter-body">
+    <div class="summary">
+      <h3 class="col-head">What to remember</h3>
+      <ul class="points"><li>Development of personal taste and aesthetic matters more than technical skill, since tools make execution increasingly easy</li><li>The creative process is nonlinear and full of necessary detours, not a straight path from idea to finished work</li><li>Oblique strategies encourage going around creative blocks rather than forcing through them</li><li>Consistency matters more than raw talent; incremental, regular progress beats sporadic bursts of effort</li><li>Scope management is critical: prioritize core functionality before adding polish, since project time is always limited</li></ul>
+    </div>
+    <div class="watch">
+      <h3 class="col-head">Watch it again</h3>
+      <ol class="topics"><li><a class="topic-link" href="https://www.youtube.com/watch?v=FRMA3-LxjLI&amp;t=3050s" target="_blank" rel="noopener"><span class="tc">50:50</span><span class="tt">Feedback and Critique Culture</span><span class="wk">W01</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=fb85x4V-fAo&amp;t=423s" target="_blank" rel="noopener"><span class="tc">7:03</span><span class="tt">Creative Decisions and Developing Taste</span><span class="wk">W06</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=0v0K0qn1ysI&amp;t=2041s" target="_blank" rel="noopener"><span class="tc">34:01</span><span class="tt">Embracing the Nonlinear Creative Process</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=0v0K0qn1ysI&amp;t=2308s" target="_blank" rel="noopener"><span class="tc">38:28</span><span class="tt">Oblique Strategies and Creative Blocks</span><span class="wk">W10</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=sX7fZ18iG0Y&amp;t=1510s" target="_blank" rel="noopener"><span class="tc">25:10</span><span class="tt">Consistency Over Talent Philosophy</span><span class="wk">W11</span></a></li><li><a class="topic-link" href="https://www.youtube.com/watch?v=vMYZfgNIMoY&amp;t=2520s" target="_blank" rel="noopener"><span class="tc">42:00</span><span class="tt">Strategy: The 15-Minute Rule</span><span class="wk">W05</span></a></li></ol>
+    </div>
+    <div class="side"><figure class="still"><img src="handbook_stills_200/ch14.jpg" alt="Lecture still: Creative Decisions and Developing Taste" loading="lazy"><figcaption>Creative Decisions and Developing Taste <span>&middot; week 6</span></figcaption></figure><div class="resources"><h4>Go further</h4><ul><li><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a></li><li><a href="https://caseyfarina.github.io/classLectureSearch/" target="_blank" rel="noopener">Animation Lecture Search</a></li><li><a href="https://discord.com/download" target="_blank" rel="noopener">Discord</a></li></ul></div></div>
+  </div>
+</article></main>
+
+  <footer class="closing">
+    <h2>Course Competencies</h2>
+    <ol class="comp"><li>Navigate program interface and tools.</li><li>Use animation techniques to create linear experiences.</li><li>Create storyboards, develop concepts, visual style.</li><li>Use principles of animation.</li><li>Create non-linear experiences.</li><li>Create and use advanced buttons for user input.</li><li>Create movie clips, navigate timelines.</li><li>Manipulate text and related objects, variables and expressions.</li><li>Use sound in production.</li><li>Optimize performance.</li><li>Distribute various output formats.</li></ol>
+    <p class="colophon">
+      AVC 200 &mdash; Animation and Interactivity &mdash; Fall 2026<br>
+      Compiled from 30 lecture recordings and their chapter markers.<br>
+      Searchable archive: <a href="https://caseyfarina.github.io/classLectureSearch/">caseyfarina.github.io/classLectureSearch</a>
+    </p>
+  </footer>
+
+</div>
+<script type="module" src="handbook3d.js"></script>
+</body>
+</html>

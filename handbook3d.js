@@ -936,6 +936,7 @@ function lighting(host) {
    actually sees. Linear interpolation on the left looks mechanical; on the
    right it is the only thing that reads as cinematic. */
 function camera(host) {
+  host.dataset.hint = 'LIVE — SPLIT VIEW';
   const plan = new THREE.OrthographicCamera(-4, 4, 4, -4, 0.1, 100);
   plan.userData.frustum = 4.2;
   plan.position.set(0, 12, 0.001);
@@ -1025,6 +1026,7 @@ function camera(host) {
    far ones barely move -- that disparity is the depth cue. */
 
 function stereo(host) {
+  host.dataset.hint = 'LIVE — ONE RENDER PER EYE';
   const eyeL = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   const eyeR = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   const split = splitView(host, eyeL, eyeR, 'LEFT EYE', 'RIGHT EYE');
@@ -1153,11 +1155,72 @@ function abstraction(host) {
   ]);
 }
 
+/* ============================================ AVC240 · 01 focal length + dolly zoom */
+/* The view IS the figure here, so there is nothing to orbit -- you are looking
+   through the lens. Changing focal length alone zooms. Changing it while the
+   camera walks in or out to hold the subject the same size is the dolly zoom:
+   the subject is pinned and the world behind it compresses or stretches. */
+
+function focal(host) {
+  host.classList.add('no-orbit');
+  host.dataset.hint = 'LIVE — THROUGH THE LENS';
+  const S = makeScene(host, { camera: [0, 1.1, 6], yaw: 0, pitch: 0, noOrbit: true });
+
+  const SENSOR_H = 24;                       // mm, full frame
+  const SUBJECT_H = 1.8;
+
+  const subject = new THREE.Mesh(
+    new THREE.CapsuleGeometry(0.34, 1.0, 8, 20),
+    new THREE.MeshStandardMaterial({ color: new THREE.Color(S.fam), roughness: 0.45 }));
+  subject.position.y = SUBJECT_H / 2 - 0.9;
+  S.pivot.add(subject);
+
+  // a receding colonnade: the thing that actually shows compression
+  for (let i = 0; i < 9; i++) {
+    const z = -2.4 - i * 2.6;
+    [-2.3, 2.3].forEach(x => {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 3.4, 16),
+        new THREE.MeshStandardMaterial({
+          color: i % 2 ? 0xe8e2d7 : 0xd9d2c5, roughness: 0.8 }));
+      p.position.set(x, 0.8, z);
+      S.pivot.add(p);
+    });
+  }
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 70),
+    new THREE.MeshStandardMaterial({ color: 0xded8cd, roughness: 0.95 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(0, -0.9, -14);
+  S.pivot.add(floor);
+
+  let mm = 50, dolly = true;
+  const apply = () => {
+    const fov = 2 * Math.atan(SENSOR_H / 2 / mm) * 180 / Math.PI;
+    S.camera.fov = fov;
+    // hold the subject the same height in frame => distance scales with focal length
+    const d = dolly
+      ? (SUBJECT_H * 1.45) / (2 * Math.tan(fov / 2 * Math.PI / 180))
+      : 6;
+    S.camera.position.set(0, 1.0, d);
+    S.camera.lookAt(0, 0.35, 0);
+    S.camera.updateProjectionMatrix();
+  };
+  apply();
+
+  controls(host, [
+    { type: 'range', label: 'Focal length', min: 14, max: 200, step: 1, value: 50,
+      readout: v => `${v}mm${v < 35 ? ' · wide' : v > 85 ? ' · telephoto' : v >= 45 && v <= 58 ? ' · ≈ the eye' : ''}`,
+      onInput: v => { mm = v; apply(); } },
+    { type: 'check', label: 'Dolly zoom (hold subject size)', value: true,
+      onInput: v => { dolly = v; apply(); } }
+  ]);
+}
+
 /* ==================================================================== mount */
 
 const FIGURES = {
   hero, axes, topology, array, subdivision, bevel, retopo, unwrap,
-  channels, baking, lighting, camera, manifold, stereo, abstraction
+  channels, baking, lighting, camera, manifold, stereo, abstraction,
+  focal
 };
 
 function boot() {
@@ -1172,8 +1235,9 @@ function boot() {
       if (fig) {
         fig.classList.add('has-live');
         // the badge has to tell the truth about what this figure affords
-        fig.dataset.badge = host.classList.contains('no-orbit')
-          ? 'LIVE — SPLIT VIEW' : 'LIVE — DRAG TO ORBIT';
+        fig.dataset.badge = host.dataset.hint
+          || (host.classList.contains('no-orbit')
+                ? 'LIVE — FIXED VIEW' : 'LIVE — DRAG TO ORBIT');
       }
     } catch (err) {
       console.warn('[handbook3d] figure failed, SVG kept:', host.dataset.fig, err);

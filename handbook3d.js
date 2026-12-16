@@ -1155,6 +1155,101 @@ function abstraction(host) {
   ]);
 }
 
+/* ===================================================== masthead · AVC 200 */
+/* Squash and stretch, with volume actually conserved: the perpendicular axes
+   compensate for the squashed one. That is week two's first real note, and the
+   whole course is animation that reacts to something. */
+
+function heroBounce(host) {
+  const S = makeScene(host, { camera: [0, 0.9, 7.2], yaw: 0.35, pitch: 0.1 });
+  const R = 0.95, FLOOR = -1.7;
+
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 32),
+    new THREE.MeshStandardMaterial({ color: new THREE.Color(S.fam), roughness: 0.38 }));
+  S.pivot.add(ball);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16),
+    new THREE.MeshStandardMaterial({ color: 0xded8cd, roughness: 0.95 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = FLOOR;
+  S.pivot.add(floor);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(R * 1.05, 40),
+    new THREE.MeshBasicMaterial({ color: 0x1a1714, transparent: true, opacity: 0.12 }));
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = FLOOR + 0.01;
+  S.pivot.add(shadow);
+
+  let t = 0;
+  const APEX = 2.6, PERIOD = 1.35;
+  const orig = S.renderer.render.bind(S.renderer);
+  S.renderer.render = (sc, cam) => {
+    if (!REDUCED) t += 1 / 60;
+    // a parabola per bounce, so the arc reads as gravity rather than a sine
+    const u = (t % PERIOD) / PERIOD;
+    const h = APEX * 4 * u * (1 - u);
+    let y = FLOOR + R + h, sq = 1;
+    const CONTACT = 0.16;
+    if (h < CONTACT) {
+      const k = 1 - h / CONTACT;
+      sq = 1 - 0.34 * k * k;                   // squashed on the way in and out
+      y = FLOOR + R * sq;
+    }
+    ball.position.y = y;
+    // volume holds: shrink one axis, grow the other two by its square root
+    ball.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq));
+    const near = Math.max(0, 1 - h / APEX);
+    shadow.scale.setScalar(0.55 + near * 0.55);
+    shadow.material.opacity = 0.05 + near * 0.13;
+    orig(sc, cam);
+  };
+}
+
+/* ===================================================== masthead · AVC 240 */
+/* The dolly zoom, running on its own: focal length climbs while the camera
+   walks back far enough to hold the subject exactly the same size. Nothing
+   about the subject changes; the whole world behind it does. */
+
+function heroDolly(host) {
+  host.classList.add('no-orbit');
+  const S = makeScene(host, { camera: [0, 1.0, 6], yaw: 0, pitch: 0, noOrbit: true });
+  const SENSOR_H = 24, SUBJECT_H = 1.8;
+
+  const subject = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 1.0, 8, 20),
+    new THREE.MeshStandardMaterial({ color: new THREE.Color(S.fam), roughness: 0.45 }));
+  subject.position.y = SUBJECT_H / 2 - 0.9;
+  S.pivot.add(subject);
+
+  for (let i = 0; i < 10; i++) {
+    const z = -2.4 - i * 2.6;
+    [-2.3, 2.3].forEach(x => {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 3.4, 16),
+        new THREE.MeshStandardMaterial({
+          color: i % 2 ? 0xe8e2d7 : 0xd9d2c5, roughness: 0.8 }));
+      p.position.set(x, 0.8, z);
+      S.pivot.add(p);
+    });
+  }
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 80),
+    new THREE.MeshStandardMaterial({ color: 0xded8cd, roughness: 0.95 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(0, -0.9, -16);
+  S.pivot.add(floor);
+
+  let t = 0;
+  const orig = S.renderer.render.bind(S.renderer);
+  S.renderer.render = (sc, cam) => {
+    if (!REDUCED) t += 0.0042;
+    const mm = 28 + (Math.sin(t) * 0.5 + 0.5) * 120;      // 28mm .. 148mm
+    const fov = 2 * Math.atan(SENSOR_H / 2 / mm) * 180 / Math.PI;
+    S.camera.fov = fov;
+    S.camera.position.set(
+      0, 1.0, (SUBJECT_H * 1.45) / (2 * Math.tan(fov / 2 * Math.PI / 180)));
+    S.camera.lookAt(0, 0.35, 0);
+    S.camera.updateProjectionMatrix();
+    orig(sc, cam);
+  };
+}
+
 /* ============================================ AVC240 · 01 focal length + dolly zoom */
 /* The view IS the figure here, so there is nothing to orbit -- you are looking
    through the lens. Changing focal length alone zooms. Changing it while the
@@ -1220,7 +1315,7 @@ function focal(host) {
 const FIGURES = {
   hero, axes, topology, array, subdivision, bevel, retopo, unwrap,
   channels, baking, lighting, camera, manifold, stereo, abstraction,
-  focal
+  focal, heroBounce, heroDolly
 };
 
 function boot() {
